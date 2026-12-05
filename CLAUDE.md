@@ -2,11 +2,11 @@
 
 This repo is a **template engine for project kits**. A kit is the set of instruction and context files (CLAUDE.md, brief, requirements, architecture, security baseline, plan, decisions) that a new Claude Code project starts from. Kits contain no application code.
 
-Read first: `docs/spec.md`, `docs/plan.md`, `DECISIONS.md`. Source material: `reference/example-kit/` (one real project's hand-written kit, to extract templates from; deleted after Phase 2).
+Read first: `docs/spec.md`, `docs/plan.md`, `DECISIONS.md`, `docs/standards-source.md` (standards every kit must carry; wins over the example kit). Source material: `reference/example-kit/` (one real project's hand-written kit, to extract templates from; deleted after Phase 2).
 
 ## Hard rules
 1. **Tools over tokens.** Generating a kit is a deterministic command (Copier). No AI or network calls at generate time. Tokens are used only to fill `CUSTOMIZE` slots, outside the engine.
-2. **Layers never write the same file.** `base`, `nature/<n>`, `stack/<s>` each own their files (see spec, File ownership).
+2. **Layers never write the same file.** `base`, `nature/<n>`, `stack/<s>`, `capability/<c>` each own their files (see spec, File ownership).
 3. **Template-owned vs project-owned** is explicit for every file; project-owned files use `_skip_if_exists` so `copier update` never overwrites customization.
 4. **Security baseline** content in templates is never weakened to simplify a template.
 5. **Simplest thing that works.** Add a nature or stack only for a concrete project.

@@ -19,5 +19,6 @@ Specification only; built by Claude Code following `docs/kickoff-prompt.md`.
 | `docs/spec.md` | Layers, file ownership, slots, questionnaire, commands, verification |
 | `docs/plan.md` | Phases with acceptance criteria |
 | `DECISIONS.md` | Proposed decisions |
+| `docs/standards-source.md` | Standards every kit must carry (principles, architecture, security baseline, DX) |
 | `docs/project-instructions.md` | Suggested replacement for the claude.ai Project instructions |
 | `reference/example-kit/` | One real project's hand-written kit; source material for the first templates, deleted after extraction |

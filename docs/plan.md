@@ -18,6 +18,7 @@
 - [ ] Capability options (`backend`, `auth`, `sync`, `offline_first`, `data_sensitivity`, `permission_budget`) as small conditional files; validators for invalid combinations.
 - [ ] Project-specific text → CUSTOMIZE slots with guidance.
 - [ ] Answers files and golden snapshots for the v1 combinations (spec, Verification).
+- [ ] Every item in `docs/standards-source.md` is covered by a template for the applicable nature/stack (checklist in the PR).
 - [ ] Delete `reference/example-kit/`.
 **AC:** `app-mobile-flutter-local` + filled slots yields a kit equivalent in content to the reference; the `baas-oidc` combination renders its auth/backend/sync sections and omits local-only ones; `make verify` green.
 

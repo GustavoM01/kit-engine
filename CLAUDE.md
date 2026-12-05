@@ -2,7 +2,7 @@
 
 This repo is a **template engine for project kits**. A kit is the set of instruction and context files (CLAUDE.md, brief, requirements, architecture, security baseline, plan, decisions) that a new Claude Code project starts from. Kits contain no application code.
 
-Read first: `docs/spec.md`, `docs/plan.md`, `DECISIONS.md`. Reference kit: `fixtures/chore-tracker/`.
+Read first: `docs/spec.md`, `docs/plan.md`, `DECISIONS.md`. Source material: `reference/example-kit/` (one real project's hand-written kit, to extract templates from; deleted after Phase 2).
 
 ## Hard rules
 1. **Tools over tokens.** Generating a kit is a deterministic command (Copier). No AI or network calls at generate time. Tokens are used only to fill `CUSTOMIZE` slots, outside the engine.
@@ -19,5 +19,5 @@ Read first: `docs/spec.md`, `docs/plan.md`, `DECISIONS.md`. Reference kit: `fixt
 - One change = one branch = one small PR. Never push to `main`.
 - A template change is done only when `make verify` passes (generates every combination, runs kit checks, golden test).
 - Record decisions in `DECISIONS.md` / `docs/adr/`.
-- When extracting from `fixtures/chore-tracker/`: generic text goes to `base`, app-generic to `nature/app`, Flutter-specific to `stack/flutter`, chore-specific text becomes a `CUSTOMIZE` slot with guidance.
+- When extracting from `reference/example-kit/`: generic text goes to `base`, app-generic to `nature/app`, Flutter-specific to `stack/flutter`, feature-dependent text (backend, auth, sync, data sensitivity, permissions) to `capability/<c>`, project-specific text becomes a `CUSTOMIZE` slot with guidance.
 - Never put real credentials or personal data in templates or fixtures.

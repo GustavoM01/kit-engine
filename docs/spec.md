@@ -19,14 +19,15 @@ make kit-check  ──►  fails while slots remain / links broken / leftovers  
 new repo → Claude Code session → paste docs/kickoff-prompt.md
 ```
 
-## Three layers
+## Layers
 | Layer | Applies to | Examples of content |
 |---|---|---|
 | `base` | every kit | `CLAUDE.md` skeleton (hard rules, working rules), `DECISIONS.md`, ADR template, threat-model template, `SECURITY.md`, PR template, plan skeleton, open-questions format, kickoff prompt, customize prompt, `.claude/settings.json` |
 | `nature/<n>` | one project nature | `app`: requirements + architecture (DDD / ports & adapters) + app security baseline. `research`: question, protocol, source log, citation rules. `data`: pipeline architecture, raw-data immutability, data security/privacy. `planning`: goals, milestones, risks, stakeholder map. `other`: minimal |
 | `stack/<s>` | one technology stack | `flutter`: layout, `make` verbs, arch-test approach, permission audit, candidate deps, MASVS items, stack ADR. Later: `python-backend`, `typescript-web`, `python-data`... |
+| `capability/<c>` | features chosen in the questionnaire | requirements, architecture section, security items, threat-model rows and an ADR template per option: `backend`, `auth`, `sync`, `data_sensitivity`. Only the chosen option's files are rendered |
 
-Catalog v1 ships `base` + `nature/app` + `stack/flutter` only. Other entries are added one at a time when a real project needs them (see `docs/plan.md`).
+Catalog v1 ships `base` + `nature/app` + `stack/flutter` + the capability options in the questionnaire below. Other entries are added one at a time when a real project needs them (see `docs/plan.md`).
 
 ## File ownership (makes updates safe)
 Every generated file is one of two kinds:
@@ -64,7 +65,14 @@ Use the project description in docs/customize-prompt.md.
 | `nature` | choice | `app`, `research`, `data`, `planning`, `other` |
 | `app_kind` | choice, when `nature == app` | `mobile`, `web`, `backend`, `multi` |
 | `stack` | choice, filtered by nature/app_kind | v1: `flutter` (mobile) |
-| `security_level` | choice | `standard`, `high` (high adds stricter items, e.g. zero-permission budget) |
+| `backend` | choice, app only | `none` (local-first), `own` (adds a backend stack later), `baas` (third-party backend; adds vendor ADR + data-processing items) |
+| `auth` | choice, app only | `none`, `local` (device-only identity/keys), `oidc` (external identity provider; adds ASVS auth items, token storage rules) |
+| `sync` | choice, app only | `none`, `file_exchange` (OS share sheet, no permissions), `server` (requires `backend != none`), `p2p_bluetooth` (adds permission ADR) |
+| `offline_first` | bool, app only | adds conflict/merge section to architecture |
+| `data_sensitivity` | choice | `low`, `personal` (data inventory, retention, export/deletion), `special` (health/financial/children: stricter baseline, DPIA prompt) |
+| `permission_budget` | choice, mobile only | `zero` (allowlist empty, CI enforced), `minimal` (each permission needs an ADR) |
+
+Invalid combinations are rejected by Copier `validator`s (e.g. `sync=server` with `backend=none`).
 | `with_claude` | bool, default true | writes `.claude/settings.json` and Claude-specific notes; kit stays readable by humans either way |
 
 Answers stored in `.copier-answers.yml` (enables `copier update`).
@@ -81,12 +89,16 @@ Answers stored in `.copier-answers.yml` (enables `copier update`).
 Kit checks (`tools/kit_check.py`, stdlib only): no remaining `CUSTOMIZE:` markers (skippable with `--allow-slots` for engine CI), no Jinja leftovers (`{{`, `{%`), all relative Markdown links resolve, required files for the chosen nature/stack exist, `.claude/settings.json` is valid JSON.
 
 ## Verification
-- `tests/answers/<combo>.yml` per catalog combination; CI generates each and runs `kit_check --allow-slots`.
-- **Golden test:** template-owned files generated for `tests/answers/chore-tracker.yml` must equal `tests/golden/chore-tracker/` (exact snapshot; update deliberately with `make golden`).
-- `fixtures/chore-tracker/` is the hand-written reference kit used to extract templates; the generated + filled result should be equivalent in content.
+- `tests/answers/<nature>-<kind>-<stack>-<variant>.yml`, named by combination, never by project. v1 set:
+  - `app-mobile-flutter-local.yml` (backend none, auth local, sync file_exchange, permission budget zero)
+  - `app-mobile-flutter-baas-oidc.yml` (backend baas, auth oidc, sync server, permission budget minimal)
+  - `other-minimal.yml`
+- CI generates each and runs `kit_check --allow-slots`.
+- **Golden test:** template-owned files for each answers file must equal `tests/golden/<combo>/` (exact snapshot; update deliberately with `make golden`).
+- `reference/example-kit/` is a hand-written kit for one real project (a local-first chore tracker). It is **source material only**: generic text is extracted into layers, project text becomes CUSTOMIZE slot guidance. It is deleted once Phase 2 is done.
 
 ## Rules
 - No AI or network calls when generating; Copier `_tasks` not used (no code execution, no `--trust`).
 - Copier version pinned (`requirements.txt` with hashes or `uv.lock`); Python stdlib for tools.
 - Templates are plain Markdown/YAML/JSON with Jinja; readable and diffable.
-- Adding a nature or stack = one PR with: layer folder, answers file, CI combo, docs entry.
+- Adding a nature, stack or capability option = one PR with: layer folder, answers file, CI combo, docs entry.

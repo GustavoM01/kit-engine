@@ -1,6 +1,6 @@
 # Kit engine
 
-Generates **project kits**: the instruction and context files a Claude Code project starts from, by project nature (app, research, data, planning, other) and tech stack. Templates are reused deterministically; Claude only fills the marked project-specific sections.
+Generates **project kits**: the instruction and context files a Claude Code project starts from, by project nature (app, research, data, planning, other), tech stack and capabilities (backend, auth, sync, data sensitivity...). Templates are reused deterministically; Claude only fills the marked project-specific sections.
 
 ## Using it (once built)
 ```sh
@@ -20,4 +20,4 @@ Specification only; built by Claude Code following `docs/kickoff-prompt.md`.
 | `docs/plan.md` | Phases with acceptance criteria |
 | `DECISIONS.md` | Proposed decisions |
 | `docs/project-instructions.md` | Suggested replacement for the claude.ai Project instructions |
-| `fixtures/chore-tracker/` | Reference kit (hand-written) to extract the first templates from |
+| `reference/example-kit/` | One real project's hand-written kit; source material for the first templates, deleted after extraction |

@@ -11,13 +11,15 @@
 - [ ] Makefile verbs; CI (SHA-pinned actions, read-only token) running `make lint verify`.
 **AC:** `make new` produces an empty-but-valid kit for `nature=other`; `kit_check` catches each failure type in its tests.
 
-## Phase 2: base + nature/app + stack/flutter (from the chore fixture)
-- [ ] Extract `base` from `fixtures/chore-tracker/` (CLAUDE.md skeleton, DECISIONS, ADR + threat-model templates, SECURITY, PR template, plan skeleton, open questions, kickoff + customize prompts, settings).
+## Phase 2: base + nature/app + stack/flutter + capabilities (from reference/example-kit)
+- [ ] Extract `base` from `reference/example-kit/` (CLAUDE.md skeleton, DECISIONS, ADR + threat-model templates, SECURITY, PR template, plan skeleton, open questions, kickoff + customize prompts, settings).
 - [ ] Extract `nature/app` (DDD / ports & adapters rules, requirements format, app security baseline).
 - [ ] Extract `stack/flutter` (layout, make verbs, permission audit, candidate deps, MASVS items, Flutter ADR).
-- [ ] Chore-specific text → CUSTOMIZE slots with guidance.
-- [ ] `tests/answers/chore-tracker.yml`, golden snapshot.
-**AC:** generating with the chore answers and filling the slots yields a kit equivalent to the fixture; `make verify` green.
+- [ ] Capability options (`backend`, `auth`, `sync`, `offline_first`, `data_sensitivity`, `permission_budget`) as small conditional files; validators for invalid combinations.
+- [ ] Project-specific text → CUSTOMIZE slots with guidance.
+- [ ] Answers files and golden snapshots for the v1 combinations (spec, Verification).
+- [ ] Delete `reference/example-kit/`.
+**AC:** `app-mobile-flutter-local` + filled slots yields a kit equivalent in content to the reference; the `baas-oidc` combination renders its auth/backend/sync sections and omits local-only ones; `make verify` green.
 
 ## Phase 3: Update path
 - [ ] Change a template-owned file, run `make update` on a generated kit: change arrives, project-owned files untouched.

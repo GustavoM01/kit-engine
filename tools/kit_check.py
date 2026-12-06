@@ -49,7 +49,13 @@ REQUIRED_BASE = (
     "docs/customize-prompt.md",
     "docs/adr/template.md",
 )
-REQUIRED_BY_ANSWER: dict[tuple[str, str], tuple[str, ...]] = {}
+REQUIRED_BY_ANSWER: dict[tuple[str, str], tuple[str, ...]] = {
+    ("nature", "app"): (
+        "docs/standards/nature-app.md",
+        "docs/requirements.md",
+        "docs/architecture.md",
+    ),
+}
 
 SLOT_RE = re.compile(r"CUSTOMIZE:")
 JINJA_RE = re.compile(r"\{\{|\{%|\{#")

@@ -13,7 +13,7 @@
 
 ## Phase 2: base + nature/app + stack/flutter + capabilities (from reference/example-kit)
 - [x] Extract `base` from `reference/example-kit/` (CLAUDE.md skeleton, DECISIONS, ADR + threat-model templates, SECURITY, PR template, plan skeleton, open questions, kickoff + customize prompts, settings).
-- [ ] Extract `nature/app` (DDD / ports & adapters rules, requirements format, app security baseline).
+- [x] Extract `nature/app` (DDD / ports & adapters rules, requirements format, app security baseline).
 - [ ] Extract `stack/flutter` (layout, make verbs, permission audit, candidate deps, MASVS items, Flutter ADR).
 - [ ] Capability options (`backend`, `auth`, `sync`, `offline_first`, `data_sensitivity`, `permission_budget`) as small conditional files; validators for invalid combinations.
 - [ ] Project-specific text → CUSTOMIZE slots with guidance.

@@ -4,10 +4,11 @@
 Rules for any coding agent (and human) working on this repository. Read before any work:
 
 1. This file, then [docs/project-rules.md](docs/project-rules.md) (project-specific rules; they add to these, never relax them).
-2. [docs/brief.md](docs/brief.md), [docs/plan.md](docs/plan.md), [DECISIONS.md](DECISIONS.md), [docs/threat-model.md](docs/threat-model.md), [docs/glossary.md](docs/glossary.md), [docs/open-questions.md](docs/open-questions.md).
+2. [docs/brief.md](docs/brief.md), [docs/requirements.md](docs/requirements.md), [docs/architecture.md](docs/architecture.md), [docs/plan.md](docs/plan.md), [DECISIONS.md](DECISIONS.md), [docs/threat-model.md](docs/threat-model.md), [docs/glossary.md](docs/glossary.md), [docs/open-questions.md](docs/open-questions.md).
 3. The standards for this project (template-owned, in `docs/standards/`):
    - [Hard rules](docs/standards/hard-rules.md)
    - [Base standards (every project)](docs/standards/base.md)
+   - [App standards](docs/standards/nature-app.md)
 
 ## Hard rules
 

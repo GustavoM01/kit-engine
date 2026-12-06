@@ -17,6 +17,8 @@ This repository starts as a **project kit**: instructions and context for a codi
 | [docs/standards/](docs/standards/) | Hard rules and standards for the chosen layers | template |
 | [docs/project-rules.md](docs/project-rules.md) | Project-specific rules | project |
 | [docs/brief.md](docs/brief.md) | Problem, users, scope, non-goals | project |
+| [docs/requirements.md](docs/requirements.md) | Requirements with acceptance criteria | project |
+| [docs/architecture.md](docs/architecture.md) | Project architecture: domain model, ports, flows | project |
 | [docs/plan.md](docs/plan.md) | Phases with tasks and acceptance criteria | project |
 | [DECISIONS.md](DECISIONS.md), [docs/adr/](docs/adr/) | Decisions | project (ADR template: template) |
 | [docs/threat-model.md](docs/threat-model.md) | STRIDE threats and mitigations | project |

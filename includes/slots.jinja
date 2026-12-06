@@ -11,3 +11,7 @@
   ("docs/data-inventory.md", "data-inventory", "personal data stored, retention, export, deletion"),
   ("docs/adr/0001-dependencies.md", "dependencies", "initial dependency list with reasons and alternatives"),
 ] -%}
+{%- if nature == "app" %}{% set slots = slots + [
+  ("docs/requirements.md", "requirements", "functional (R) and non-functional (N) requirements with acceptance criteria"),
+  ("docs/architecture.md", "architecture", "bounded contexts, domain model, identifiers, ports, flows, UI or API"),
+] %}{% endif -%}

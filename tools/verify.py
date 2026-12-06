@@ -69,6 +69,38 @@ def check_slot_list(kit: Path) -> list[str]:
     return problems
 
 
+def check_layer_blocks() -> list[str]:
+    """Each path in copier.yml's layer _exclude blocks: one block, real file.
+
+    Reads copier.yml as text (stdlib only): within `_exclude:`, a line that
+    is a block scalar start (`- |`) opens a layer block and indented lines
+    starting with `/` are the paths that block owns.
+    """
+    owners: dict[str, int] = {}
+    problems: list[str] = []
+    in_exclude, block = False, 0
+    for line in (ROOT / "copier.yml").read_text(encoding="utf-8").splitlines():
+        if re.match(r"^\S", line):
+            in_exclude = line.startswith("_exclude:")
+            continue
+        if not in_exclude:
+            continue
+        if re.match(r"^\s+- \|", line):
+            block += 1
+            continue
+        match = re.match(r"^\s+/(\S+)$", line)
+        if not match or not block:
+            continue
+        path = match.group(1)
+        if path in owners and owners[path] != block:
+            problems.append(f"copier.yml: {path} is claimed by two layer blocks")
+        owners[path] = block
+        source = ROOT / "template" / path
+        if not (source.exists() or source.with_name(source.name + ".jinja").exists()):
+            problems.append(f"copier.yml: layer block lists {path}, not in template/")
+    return problems
+
+
 def update_golden(kit: Path, golden: Path) -> None:
     if golden.exists():
         shutil.rmtree(golden)
@@ -110,6 +142,7 @@ def main(argv: list[str]) -> int:
     )
     if not unittest.TextTestRunner(verbosity=0).run(suite).wasSuccessful():
         failures.append("unit tests failed")
+    failures += check_layer_blocks()
     with tempfile.TemporaryDirectory(prefix="kit-verify-") as tmp:
         out = Path(tmp)
         for answers in sorted((ROOT / "tests" / "answers").glob("*.yml")):

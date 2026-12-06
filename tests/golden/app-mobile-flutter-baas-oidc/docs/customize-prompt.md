@@ -35,3 +35,5 @@ An example project used only to test the kit engine.
 | `docs/threat-model.md` | `threat-model` | scope, assets, actors and STRIDE rows |
 | `docs/data-inventory.md` | `data-inventory` | personal data stored, retention, export, deletion |
 | `docs/adr/0001-dependencies.md` | `dependencies` | initial dependency list with reasons and alternatives |
+| `docs/requirements.md` | `requirements` | functional (R) and non-functional (N) requirements with acceptance criteria |
+| `docs/architecture.md` | `architecture` | bounded contexts, domain model, identifiers, ports, flows, UI or API |

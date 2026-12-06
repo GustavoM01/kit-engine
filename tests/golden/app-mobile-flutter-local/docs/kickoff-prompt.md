@@ -5,7 +5,7 @@ Paste everything below the line as the first message of a coding-agent session o
 
 ---
 
-You are implementing Example Project in this repository. Start by reading `AGENTS.md` and everything it lists: `docs/project-rules.md`, the standards in `docs/standards/`, `docs/brief.md`, `docs/plan.md`, `DECISIONS.md` with `docs/adr/`, `docs/threat-model.md`, `docs/data-inventory.md`, `docs/open-questions.md` and `docs/glossary.md`.
+You are implementing Example Project in this repository. Start by reading `AGENTS.md` and everything it lists: `docs/project-rules.md`, the standards in `docs/standards/`, `docs/brief.md`, `docs/requirements.md`, `docs/architecture.md`, `docs/plan.md`, `DECISIONS.md` with `docs/adr/`, `docs/threat-model.md`, `docs/data-inventory.md`, `docs/open-questions.md` and `docs/glossary.md`.
 
 Then do **Phase 0** from `docs/plan.md`:
 

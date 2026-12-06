@@ -1,0 +1,13 @@
+project_name: Example Project
+owner: example-owner
+description: |
+  An example project used only to test the kit engine.
+nature: app
+app_kind: mobile
+stack: flutter
+backend: own
+auth: none
+sync: p2p_bluetooth
+offline_first: true
+data_sensitivity: special
+permission_budget: minimal

@@ -1,0 +1,19 @@
+{#- Capability files present in a kit, by answers (ADR 0002, 0007).
+    Each entry: (standards stem, label, ADR file stem or "", ADR title, ADR slot).
+    The matching _exclude blocks in copier.yml must use the same conditions. -#}
+{%- set app = nature == "app" -%}
+{%- set mobile = app and app_kind == "mobile" -%}
+{%- set caps = [] -%}
+{%- if app and backend == "none" %}{% set caps = caps + [("capability-backend-none", "Capability: no backend (local-first)", "", "", "")] %}{% endif -%}
+{%- if app and backend == "own" %}{% set caps = caps + [("capability-backend-own", "Capability: own backend", "0150-backend-own", "Own backend", "adr-backend")] %}{% endif -%}
+{%- if app and backend == "baas" %}{% set caps = caps + [("capability-backend-baas", "Capability: third-party backend", "0150-backend-vendor", "Backend vendor", "adr-backend")] %}{% endif -%}
+{%- if app and auth == "local" %}{% set caps = caps + [("capability-auth-local", "Capability: local identity", "0200-local-identity-and-keys", "Local identity and keys", "adr-auth")] %}{% endif -%}
+{%- if app and auth == "oidc" %}{% set caps = caps + [("capability-auth-oidc", "Capability: OIDC", "0200-identity-provider", "Identity provider (OIDC)", "adr-auth")] %}{% endif -%}
+{%- if app and sync == "file_exchange" %}{% set caps = caps + [("capability-sync-file-exchange", "Capability: sync by file exchange", "0250-sync-file-exchange", "Sync by file exchange", "adr-sync")] %}{% endif -%}
+{%- if app and sync == "server" %}{% set caps = caps + [("capability-sync-server", "Capability: sync through a server", "0250-sync-server", "Sync through the server", "adr-sync")] %}{% endif -%}
+{%- if app and sync == "p2p_bluetooth" %}{% set caps = caps + [("capability-sync-p2p-bluetooth", "Capability: Bluetooth sync", "0250-sync-p2p-bluetooth", "Bluetooth sync and its permissions", "adr-sync")] %}{% endif -%}
+{%- if app and offline_first %}{% set caps = caps + [("capability-offline-first", "Capability: offline-first", "0300-conflict-resolution", "Conflict resolution and merge", "adr-merge")] %}{% endif -%}
+{%- if data_sensitivity in ["personal", "special"] %}{% set caps = caps + [("capability-data-personal", "Capability: personal data", "", "", "")] %}{% endif -%}
+{%- if data_sensitivity == "special" %}{% set caps = caps + [("capability-data-special", "Capability: special-category data", "", "", "")] %}{% endif -%}
+{%- if mobile and permission_budget == "zero" %}{% set caps = caps + [("capability-permissions-zero", "Capability: zero permissions", "", "", "")] %}{% endif -%}
+{%- if mobile and permission_budget == "minimal" %}{% set caps = caps + [("capability-permissions-minimal", "Capability: minimal permissions", "", "", "")] %}{% endif -%}

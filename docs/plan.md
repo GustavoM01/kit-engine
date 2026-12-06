@@ -15,7 +15,7 @@
 - [x] Extract `base` from `reference/example-kit/` (CLAUDE.md skeleton, DECISIONS, ADR + threat-model templates, SECURITY, PR template, plan skeleton, open questions, kickoff + customize prompts, settings).
 - [x] Extract `nature/app` (DDD / ports & adapters rules, requirements format, app security baseline).
 - [x] Extract `stack/flutter` (layout, make verbs, permission audit, candidate deps, MASVS items, Flutter ADR).
-- [ ] Capability options (`backend`, `auth`, `sync`, `offline_first`, `data_sensitivity`, `permission_budget`) as small conditional files; validators for invalid combinations.
+- [x] Capability options (`backend`, `auth`, `sync`, `offline_first`, `data_sensitivity`, `permission_budget`) as small conditional files; validators for invalid combinations.
 - [ ] Project-specific text → CUSTOMIZE slots with guidance.
 - [ ] Answers files and golden snapshots for the v1 combinations (spec, Verification).
 - [ ] Every item in `docs/standards-source.md` is covered by a template for the applicable nature/stack (checklist in the PR).

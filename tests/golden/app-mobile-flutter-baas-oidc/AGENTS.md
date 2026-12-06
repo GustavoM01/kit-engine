@@ -10,6 +10,11 @@ Rules for any coding agent (and human) working on this repository. Read before a
    - [Base standards (every project)](docs/standards/base.md)
    - [App standards](docs/standards/nature-app.md)
    - [Flutter stack standards](docs/standards/stack-flutter.md)
+   - [Capability: third-party backend](docs/standards/capability-backend-baas.md)
+   - [Capability: OIDC](docs/standards/capability-auth-oidc.md)
+   - [Capability: sync through a server](docs/standards/capability-sync-server.md)
+   - [Capability: personal data](docs/standards/capability-data-personal.md)
+   - [Capability: minimal permissions](docs/standards/capability-permissions-minimal.md)
 
 ## Hard rules
 

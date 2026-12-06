@@ -59,6 +59,49 @@ REQUIRED_BY_ANSWER: dict[tuple[str, str], tuple[str, ...]] = {
         "docs/standards/stack-flutter.md",
         "docs/adr/0100-flutter.md",
     ),
+    ("backend", "none"): ("docs/standards/capability-backend-none.md",),
+    ("backend", "own"): (
+        "docs/standards/capability-backend-own.md",
+        "docs/adr/0150-backend-own.md",
+    ),
+    ("backend", "baas"): (
+        "docs/standards/capability-backend-baas.md",
+        "docs/adr/0150-backend-vendor.md",
+    ),
+    ("auth", "local"): (
+        "docs/standards/capability-auth-local.md",
+        "docs/adr/0200-local-identity-and-keys.md",
+    ),
+    ("auth", "oidc"): (
+        "docs/standards/capability-auth-oidc.md",
+        "docs/adr/0200-identity-provider.md",
+    ),
+    ("sync", "file_exchange"): (
+        "docs/standards/capability-sync-file-exchange.md",
+        "docs/adr/0250-sync-file-exchange.md",
+    ),
+    ("sync", "server"): (
+        "docs/standards/capability-sync-server.md",
+        "docs/adr/0250-sync-server.md",
+    ),
+    ("sync", "p2p_bluetooth"): (
+        "docs/standards/capability-sync-p2p-bluetooth.md",
+        "docs/adr/0250-sync-p2p-bluetooth.md",
+    ),
+    ("offline_first", "true"): (
+        "docs/standards/capability-offline-first.md",
+        "docs/adr/0300-conflict-resolution.md",
+    ),
+    ("data_sensitivity", "personal"): ("docs/standards/capability-data-personal.md",),
+    ("data_sensitivity", "special"): (
+        "docs/standards/capability-data-personal.md",
+        "docs/standards/capability-data-special.md",
+        "docs/dpia.md",
+    ),
+    ("permission_budget", "zero"): ("docs/standards/capability-permissions-zero.md",),
+    ("permission_budget", "minimal"): (
+        "docs/standards/capability-permissions-minimal.md",
+    ),
 }
 
 SLOT_RE = re.compile(r"CUSTOMIZE:")

@@ -10,6 +10,12 @@ Rules for any coding agent (and human) working on this repository. Read before a
    - [Base standards (every project)](docs/standards/base.md)
    - [App standards](docs/standards/nature-app.md)
    - [Flutter stack standards](docs/standards/stack-flutter.md)
+   - [Capability: no backend (local-first)](docs/standards/capability-backend-none.md)
+   - [Capability: local identity](docs/standards/capability-auth-local.md)
+   - [Capability: sync by file exchange](docs/standards/capability-sync-file-exchange.md)
+   - [Capability: offline-first](docs/standards/capability-offline-first.md)
+   - [Capability: personal data](docs/standards/capability-data-personal.md)
+   - [Capability: zero permissions](docs/standards/capability-permissions-zero.md)
 
 ## Hard rules
 

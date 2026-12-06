@@ -3,3 +3,7 @@
 {%- set standards = [("hard-rules", "Hard rules"), ("base", "Base standards (every project)")] -%}
 {%- if nature == "app" %}{% set standards = standards + [("nature-app", "App standards")] %}{% endif -%}
 {%- if nature == "app" and stack == "flutter" %}{% set standards = standards + [("stack-flutter", "Flutter stack standards")] %}{% endif -%}
+{%- from "includes/capabilities.jinja" import caps with context -%}
+{%- set ns = namespace(items=standards) -%}
+{%- for stem, label, adr, title, slot in caps %}{% set ns.items = ns.items + [(stem, label)] %}{% endfor -%}
+{%- set standards = ns.items -%}

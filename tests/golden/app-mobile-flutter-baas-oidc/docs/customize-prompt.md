@@ -38,3 +38,6 @@ An example project used only to test the kit engine.
 | `docs/requirements.md` | `requirements` | functional (R) and non-functional (N) requirements with acceptance criteria |
 | `docs/architecture.md` | `architecture` | bounded contexts, domain model, identifiers, ports, flows, UI or API |
 | `docs/adr/0100-flutter.md` | `flutter-context` | why Flutter fits this project's users and team |
+| `docs/adr/0150-backend-vendor.md` | `adr-backend` | ADR: backend vendor |
+| `docs/adr/0200-identity-provider.md` | `adr-auth` | ADR: identity provider (oidc) |
+| `docs/adr/0250-sync-server.md` | `adr-sync` | ADR: sync through the server |

@@ -112,6 +112,7 @@ Kit checks (`tools/kit_check.py`, stdlib only): no remaining `CUSTOMIZE:` marker
 - `tests/answers/<nature>-<kind>-<stack>-<variant>.yml`, named by combination, never by project. v1 set:
   - `app-mobile-flutter-local.yml` (backend none, auth local, sync file_exchange, permission budget zero)
   - `app-mobile-flutter-baas-oidc.yml` (backend baas, auth oidc, sync server, permission budget minimal)
+  - `app-mobile-flutter-own-p2p-special.yml` (backend own, auth none, sync p2p_bluetooth, data special, permission budget minimal; covers the remaining capability files)
   - `other-minimal.yml`
 - CI generates each and runs `kit_check --allow-slots`.
 - **Golden test:** template-owned files for each answers file must equal `tests/golden/<combo>/` (exact snapshot; update deliberately with `make golden`).

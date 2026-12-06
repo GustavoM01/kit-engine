@@ -23,5 +23,6 @@ Decisions accepted (Phase 0); engine being built phase by phase from `docs/plan.
 | `docs/standards-source.md` | Standards every kit must carry (principles, architecture, security baseline, DX) |
 | `docs/project-instructions.md` | Suggested replacement for the claude.ai Project instructions |
 | `docs/standards-coverage.md` | Where each standard lives in the templates |
+| `docs/updating.md`, `CHANGELOG.md` | How kits pull template updates; template versions |
 | `template/`, `includes/`, `copier.yml` | The Copier template: layers, shared snippets, questionnaire |
 | `tools/`, `tests/` | Kit checks, verify, answers files, golden snapshots, filled-slot fixture |

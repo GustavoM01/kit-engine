@@ -1,0 +1,19 @@
+# Changelog
+
+Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a kit to the latest tag. Each entry says what changes in generated kits, and flags changes to capability standards (review `docs/threat-model.md`) and removed files.
+
+- **MAJOR:** a kit needs manual work after updating (renamed or removed files, changed slot names).
+- **MINOR:** new layers, options or standards content; updates apply cleanly.
+- **PATCH:** wording and fixes.
+
+## Unreleased
+
+- Engine: `make update-check`, `make update`, `make update-all` (dry run in a throwaway clone, deletion stop, threat-model notice).
+
+## v0.1.0
+
+First release.
+
+- Layers: `base`, `nature/app`, `stack/flutter`, capabilities (backend, auth, sync, offline-first, data sensitivity, permission budget).
+- Agent-neutral kits: `AGENTS.md`, `CLAUDE.md` pointer, `.claude/settings.json`.
+- Questionnaire with validators; `kit_check`; golden and filled-slot tests; CI.

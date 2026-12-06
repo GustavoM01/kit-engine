@@ -1,0 +1,8 @@
+# expect: Zero permissions rules out
+project_name: Example Project
+owner: example-owner
+description: |
+  An example project used only to test the kit engine.
+nature: app
+sync: p2p_bluetooth
+permission_budget: zero

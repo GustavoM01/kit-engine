@@ -6,7 +6,7 @@
 **AC:** `DECISIONS.md` Accepted; open points listed with a default.
 
 ## Phase 1: Engine skeleton
-- [ ] `copier.yml` with the questionnaire (spec); answers validation.
+- [x] `copier.yml` with the questionnaire (spec); answers validation.
 - [ ] `tools/kit_check.py` (stdlib) + tests.
 - [ ] Makefile verbs; Python-only lint (`yamllint`, `pymarkdownlnt`); CI (SHA-pinned actions, read-only token) running `make lint verify`.
 **AC:** `make new` produces an empty-but-valid kit for `nature=other`; `kit_check` catches each failure type in its tests.

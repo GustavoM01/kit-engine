@@ -1,0 +1,7 @@
+# expect: Use lowercase letters
+project_name: Example Project
+owner: example-owner
+description: |
+  An example project used only to test the kit engine.
+nature: other
+project_slug: Bad_Slug

@@ -1,0 +1,9 @@
+# expect: Server sync needs a backend
+project_name: Example Project
+owner: example-owner
+description: |
+  An example project used only to test the kit engine.
+nature: app
+backend: none
+sync: server
+permission_budget: minimal

@@ -23,9 +23,9 @@
 **AC:** `app-mobile-flutter-local` + filled slots yields a kit equivalent in content to the reference; the `baas-oidc` combination renders its auth/backend/sync sections and omits local-only ones; `make verify` green.
 
 ## Phase 3: Update path
-- [ ] `tools/update_kit.py` behind `make update-check` / `make update`: dry-run report, deletion warning that stops until confirmed, threat-model notice when a capability standards file changed.
-- [ ] `make update-all KITS=…`: loop over kit folders, check then update.
-- [ ] Change a template-owned file, run `make update` on a generated kit: change arrives, project-owned files untouched.
+- [x] `tools/update_kit.py` behind `make update-check` / `make update`: dry-run report, deletion warning that stops until confirmed, threat-model notice when a capability standards file changed.
+- [x] `make update-all KITS=…`: loop over kit folders, check then update.
+- [x] Change a template-owned file, run `make update` on a generated kit: change arrives, project-owned files untouched.
 - [ ] `CHANGELOG.md`, git tags for template versions, `docs/updating.md`.
 **AC:** documented and tested update of a kit from v0.1.0 to v0.2.0.
 

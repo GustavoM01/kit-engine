@@ -99,7 +99,7 @@ Answers stored in `.copier-answers.yml` (enables `copier update`).
 | Command | Does |
 |---|---|
 | `make new DEST=../my-kit` | `copier copy` with the questionnaire |
-| `make update-check DEST=../my-kit` | `copier update --pretend --defaults`, readable report (create/modify/delete, threat-model notice) |
+| `make update-check DEST=../my-kit` | runs `copier update --defaults` in a throwaway clone of the kit; readable report (create/modify/delete, conflicts, threat-model notice) (ADR 0010) |
 | `make update DEST=../my-kit` | dry run first; stops on deletions until confirmed; then `copier update --defaults` |
 | `make update-all KITS=kits.txt` | check then update each kit folder listed in the file |
 | `make verify` | generate every catalog combination from `tests/answers/*.yml` into a temp dir and run checks |

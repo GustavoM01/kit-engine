@@ -1,11 +1,15 @@
-# Decisions (Proposed, confirm in Phase 0)
+# Decisions
 
-| # | Decision | Alternatives | Why |
-|---|---|---|---|
-| 0001 | **Copier** as the engine | Cookiecutter (no update), Yeoman (Node, imperative), custom script | Re-applies template changes to existing kits (`copier update`), declarative questionnaire, Jinja, plain files |
-| 0002 | **Composition by file ownership**: one Copier template whose layer folders render conditionally on `nature`/`stack`; layers never share a file. Fallback if it gets messy: separate Copier templates applied in sequence with per-layer answers files | Merging fragments into shared files | No merge logic; each layer is testable alone |
-| 0003 | **Template-owned vs project-owned files**; project-owned via `_skip_if_exists` | Let `copier update` 3-way-merge customized docs | Customization never conflicts with template updates |
-| 0004 | **CUSTOMIZE slots** filled by Claude outside the engine; `kit_check` fails while any remain | AI call inside the generator | Keeps generation deterministic and token-free; token use bounded to slots |
-| 0005 | Kits are **docs only** (plus `.claude/settings.json`); code scaffolding is Phase 1 of each Code project, guided by the stack standards | Generate code skeletons too | Avoids stale code templates per stack; the Code session builds against current versions |
+Engine ADRs live in `docs/adr/`. Never edit an Accepted ADR; supersede it with a new one.
 
-Write each as `docs/adr/000N-*.md` when accepted.
+| # | Decision | Status |
+|---|---|---|
+| [0001](docs/adr/0001-copier.md) | Copier 9.19.1 as the engine; no `_tasks`, `_migrations`, `_jinja_extensions`, `--trust` | Accepted |
+| [0002](docs/adr/0002-composition-by-file-ownership.md) | One template; layer in file names; one templated `_exclude` block per layer; no file in two layers | Accepted (amended) |
+| [0003](docs/adr/0003-template-vs-project-owned.md) | Template-owned vs project-owned files; project-owned via `_skip_if_exists` | Accepted |
+| [0004](docs/adr/0004-customize-slots.md) | CUSTOMIZE slots filled outside the engine; `kit_check` fails while any remain | Accepted |
+| [0005](docs/adr/0005-docs-only-kits.md) | Kits are docs only (plus agent settings) | Accepted |
+| [0006](docs/adr/0006-agent-neutral-kits.md) | Agent-neutral kits: `AGENTS.md` rules, `CLAUDE.md` pointer, `.claude/` always | Accepted |
+| [0007](docs/adr/0007-adr-numbering.md) | Kit ADR ranges: 50 per layer/area below 1000, project ADRs from 1000 | Accepted |
+| [0008](docs/adr/0008-kit-update-workflow.md) | Update workflow: dry-run report, deletion warning, threat-model notice, multi-kit script | Accepted |
+| [0009](docs/adr/0009-toolchain-pins.md) | Python 3.13, hashed requirements, Python-only lint | Accepted |

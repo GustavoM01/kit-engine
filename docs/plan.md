@@ -1,14 +1,14 @@
 # Plan
 
 ## Phase 0: Confirm decisions
-- [ ] Review decisions 0001-0005 against current Copier docs (multi-template vs single template with conditionals; `_skip_if_exists`; update behaviour). Accept or amend.
-- [ ] Pin Copier and Python versions.
+- [x] Review decisions 0001-0005 against current Copier docs (multi-template vs single template with conditionals; `_skip_if_exists`; update behaviour). Accept or amend.
+- [x] Pin Copier and Python versions.
 **AC:** `DECISIONS.md` Accepted; open points listed with a default.
 
 ## Phase 1: Engine skeleton
 - [ ] `copier.yml` with the questionnaire (spec); answers validation.
 - [ ] `tools/kit_check.py` (stdlib) + tests.
-- [ ] Makefile verbs; CI (SHA-pinned actions, read-only token) running `make lint verify`.
+- [ ] Makefile verbs; Python-only lint (`yamllint`, `pymarkdownlnt`); CI (SHA-pinned actions, read-only token) running `make lint verify`.
 **AC:** `make new` produces an empty-but-valid kit for `nature=other`; `kit_check` catches each failure type in its tests.
 
 ## Phase 2: base + nature/app + stack/flutter + capabilities (from reference/example-kit)
@@ -23,6 +23,8 @@
 **AC:** `app-mobile-flutter-local` + filled slots yields a kit equivalent in content to the reference; the `baas-oidc` combination renders its auth/backend/sync sections and omits local-only ones; `make verify` green.
 
 ## Phase 3: Update path
+- [ ] `tools/update_kit.py` behind `make update-check` / `make update`: dry-run report, deletion warning that stops until confirmed, threat-model notice when a capability standards file changed.
+- [ ] `make update-all KITS=…`: loop over kit folders, check then update.
 - [ ] Change a template-owned file, run `make update` on a generated kit: change arrives, project-owned files untouched.
 - [ ] `CHANGELOG.md`, git tags for template versions, `docs/updating.md`.
 **AC:** documented and tested update of a kit from v0.1.0 to v0.2.0.

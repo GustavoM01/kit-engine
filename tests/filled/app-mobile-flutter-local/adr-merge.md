@@ -1,7 +1,3 @@
-# 0003: Signed append-only event log with deterministic replay
-
-**Status:** Proposed (confirm in Phase 0)
-
 ## Context
 Devices change data offline and exchange files in any order, any number of times. They must converge to the same state with no coordinator.
 

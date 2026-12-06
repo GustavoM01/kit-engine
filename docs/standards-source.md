@@ -1,6 +1,6 @@
 # Standards source
 
-The standards every kit must carry. Templates in `base`, `nature/*`, `stack/*` and `capability/*` are built from this file **and** from `reference/example-kit/`. Where they differ, this file wins. When a standard is fully covered by templates, keep it here anyway: this is the checklist reviewers use.
+The standards every kit must carry. Templates in `base`, `nature/*`, `stack/*` and `capability/*` are built from this file (and were first extracted from one real project's hand-written kit). When a standard is fully covered by templates, keep it here anyway: this is the checklist reviewers use; [standards-coverage.md](standards-coverage.md) maps each item to its template.
 
 ## Non-negotiable principles
 1. **Tools over tokens.** Generation, upgrades, linting, architecture checks and security scans are deterministic commands (task runner + CI). Generated projects must be fully usable with no AI. AI support files (CLAUDE.md, skills, hooks) are an optional layer.

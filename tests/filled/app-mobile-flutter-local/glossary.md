@@ -1,5 +1,3 @@
-# Glossary (ubiquitous language)
-
 | Term | Meaning | In code |
 |---|---|---|
 | Household | The group of people sharing chores | `Household`, `HouseholdId` |

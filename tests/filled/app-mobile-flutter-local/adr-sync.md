@@ -1,7 +1,3 @@
-# 0002: Sync by file exchange through the OS share sheet
-
-**Status:** Proposed (confirm in Phase 0)
-
 ## Context
 Members must share chores, assignments, points and history without a server. Security is paramount: the app must not request internet, camera, location or any permission that is not strictly needed.
 

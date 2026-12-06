@@ -1,5 +1,3 @@
-# Open questions (resolve in Phase 0)
-
 | # | Question | Default if not answered |
 |---|---|---|
 | Q1 | App id / org? | `io.github.<owner>.chore_tracker` |

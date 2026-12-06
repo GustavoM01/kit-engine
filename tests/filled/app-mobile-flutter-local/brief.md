@@ -1,5 +1,3 @@
-# Product brief
-
 ## Problem
 People sharing a home argue about who did what. Existing chore apps need accounts, a cloud service and broad permissions, which is more exposure than a list of chores deserves.
 

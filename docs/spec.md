@@ -116,7 +116,7 @@ Kit checks (`tools/kit_check.py`, stdlib only): no remaining `CUSTOMIZE:` marker
   - `other-minimal.yml`
 - CI generates each and runs `kit_check --allow-slots`.
 - **Golden test:** template-owned files for each answers file must equal `tests/golden/<combo>/` (exact snapshot; update deliberately with `make golden`).
-- `reference/example-kit/` is a hand-written kit for one real project (a local-first chore tracker). It is **source material only**: generic text is extracted into layers, project text becomes CUSTOMIZE slot guidance. It is deleted once Phase 2 is done.
+- **Filled-slot test:** `tests/filled/<combo>/<slot>.md` fragments (from the original hand-written chore-tracker kit for `app-mobile-flutter-local`) replace the slot blocks in a copy of the generated kit, which must pass the strict `kit_check`.
 
 ## Rules
 - No AI or network calls when generating; Copier `_tasks` not used (no code execution, no `--trust`).

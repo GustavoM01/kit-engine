@@ -1,0 +1,63 @@
+# Standards coverage
+
+Where each item of [standards-source.md](standards-source.md) lives in the templates (paths are kit paths under `template/`). Reviewers check this table when a template changes. "app" = `nature: app`, "flutter" = `stack: flutter`.
+
+## Principles
+
+| Standard | Template |
+|---|---|
+| Tools over tokens; usable with no AI; AI layer optional | `docs/standards/base.md` (Principles), `docs/standards/hard-rules.md` 1, `AGENTS.md` |
+| Secure by default | `docs/standards/base.md` (Security baseline), hard rule 2 |
+| DDD + Ports & Adapters, enforced | `docs/standards/base.md` (Architecture), hard rule 4, `docs/standards/nature-app.md`, `docs/standards/stack-flutter.md` (Layer rules) |
+| Composition over copy-paste | Engine: one template, layers by file (ADR 0002) |
+| Upgradable | `docs/standards/base.md` (Template updates), `README.md` (Template updates), engine ADR 0008 |
+| Tested like software | Engine: `make verify`, CI |
+| Simplest thing that works | `docs/standards/base.md` (Principles), hard rule 7 |
+
+## Architecture rules
+
+| Standard | Template |
+|---|---|
+| Layers and inward dependency rule | `docs/standards/base.md`; flutter: `docs/standards/stack-flutter.md` (Layer rules) |
+| Domain, application, adapters, bootstrap responsibilities | `docs/standards/base.md`; app: `docs/standards/nature-app.md` |
+| Bounded contexts | `docs/standards/base.md`; app: `nature-app.md`, `docs/architecture.md` slot |
+| Ubiquitous language, `docs/glossary.md` | `docs/standards/base.md`, `docs/glossary.md` slot |
+| Architecture test + fakes for every outbound port | `docs/standards/base.md`; flutter: `stack-flutter.md`; `docs/plan.md` Phase 1 |
+| Light form for research/data | `docs/standards/base.md` (Architecture) |
+
+## Security baseline
+
+| Standard | Template |
+|---|---|
+| Secrets: `.gitignore`, `.env.example` fake values, secret scanning | `docs/standards/base.md` (Secrets), hard rule 3, `docs/plan.md` Phase 1, `.claude/settings.json` denies |
+| Supply chain: lockfiles, audit, automated updates, SBOM, pinned actions/images, justified deps | `docs/standards/base.md` (Supply chain), `docs/adr/0001-dependencies.md`; flutter: `stack-flutter.md` (Supply chain and CI) |
+| CI hardening: least privilege, no secrets to forks, SAST, hardened containers | `docs/standards/base.md` (CI hardening) |
+| Application: input validation, parameterized queries, authn/authz deny by default, headers/rate/size limits, no sensitive logs, TLS | app: `docs/standards/nature-app.md` (Application security baseline); capabilities `backend-own`, `auth-oidc`, `sync-server` |
+| Mobile: secure storage for tokens, no embedded third-party keys, certificate validation, MASVS | app: `nature-app.md`; flutter: `stack-flutter.md` (MASVS items); `capability-auth-*` |
+| Web/backend: ASVS L2 | app: `nature-app.md`; `capability-backend-own.md`, `capability-auth-oidc.md` |
+| Process: threat model, ADRs, `SECURITY.md`, PR template with security impact | `docs/standards/base.md` (Process), `docs/threat-model.md` slot, `docs/adr/template.md`, `SECURITY.md`, `.github/pull_request_template.md` |
+| Data: personal data, retention, export, deletion | `docs/standards/base.md` (Data), `docs/data-inventory.md` slot; `capability-data-personal.md`, `capability-data-special.md`, `docs/dpia.md` |
+| Exposure: private interfaces by default, public only via ADR | `docs/standards/base.md` (Exposure), `capability-backend-own.md` |
+
+## Developer experience
+
+| Standard | Template |
+|---|---|
+| Same task-runner verbs everywhere; `check` = CI | `AGENTS.md` (Commands), `docs/standards/base.md`; flutter: `stack-flutter.md` (Make verbs) |
+| README explains layers, commands, template updates | `README.md` |
+
+## Optional AI layer
+
+| Standard | Template |
+|---|---|
+| Short agent rules file | `AGENTS.md` (agent-neutral, ADR 0006), `CLAUDE.md` pointer |
+| Settings denying secrets and deploy commands | `.claude/settings.json` (flutter adds release commands) |
+| Skills (`spec-to-pr`, `security-review`, `release-checklist`), secret-blocking hook | Not yet: add when a project needs them (simplest thing that works) |
+| Absence must not change build/run | Hard rule 1; kits are docs only (ADR 0005) |
+
+## Type catalog
+
+| Type | Template |
+|---|---|
+| mobile (local-first default, pure domain, storage/network as adapters) | app + flutter; `capability-backend-none.md` is the default backend |
+| backend, web, research, data | Not in the catalog yet (kit engine plan, Phase 4) |

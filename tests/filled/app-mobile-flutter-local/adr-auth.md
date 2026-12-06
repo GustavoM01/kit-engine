@@ -1,7 +1,3 @@
-# 0004: Cryptography and key management
-
-**Status:** Proposed (confirm in Phase 0)
-
 ## Decision
 | What | How |
 |---|---|

@@ -8,6 +8,10 @@ Usage: python tools/verify.py [--update-golden]
   tests/golden/<combo>/ (all generated files except .copier-answers.yml,
   whose _commit changes with every commit). --update-golden rewrites
   the snapshots instead (make golden); review the diff before committing.
+- tests/filled/<combo>/<slot>.md: when present, each fragment replaces its
+  slot block in a copy of the generated kit, and the result must pass the
+  strict kit_check (no slots left). Proves the slots can be filled into a
+  complete kit.
 - tests/invalid/*.yml: each must be rejected; the first line
   `# expect: <text>` names text that must appear in Copier's output.
 """
@@ -101,6 +105,47 @@ def check_layer_blocks() -> list[str]:
     return problems
 
 
+FILLED = ROOT / "tests" / "filled"
+BLOCK_RE = re.compile(
+    r"<!-- CUSTOMIZE:([a-z0-9-]+)\b.*?<!-- /CUSTOMIZE -->\n?", re.DOTALL
+)
+
+
+def fill_slots(kit: Path, fragments: Path) -> list[str]:
+    """Replace every slot block with tests/filled/<combo>/<slot>.md."""
+    problems: list[str] = []
+    used: set[str] = set()
+    for path in kit.rglob("*.md"):
+        text = path.read_text(encoding="utf-8")
+
+        def replace(match: re.Match[str]) -> str:
+            fragment = fragments / f"{match.group(1)}.md"
+            if not fragment.is_file():
+                problems.append(f"no fill for slot {match.group(1)}")
+                return match.group(0)
+            used.add(match.group(1))
+            return fragment.read_text(encoding="utf-8")
+
+        new = BLOCK_RE.sub(replace, text)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+    unused = {p.stem for p in fragments.glob("*.md")} - used
+    problems += [f"fill {name}.md matches no slot" for name in sorted(unused)]
+    return problems
+
+
+def check_filled(kit: Path, combo: str) -> list[str]:
+    fragments = FILLED / combo
+    if not fragments.is_dir():
+        return []
+    with tempfile.TemporaryDirectory(prefix="kit-filled-") as tmp:
+        filled = Path(tmp) / combo
+        shutil.copytree(kit, filled)
+        problems = fill_slots(filled, fragments)
+        problems += [str(f) for f in kit_check.check_kit(filled)]
+    return problems
+
+
 def update_golden(kit: Path, golden: Path) -> None:
     if golden.exists():
         shutil.rmtree(golden)
@@ -156,6 +201,11 @@ def main(argv: list[str]) -> int:
             if findings:
                 listed = "\n".join(f"  {f}" for f in findings)
                 failures.append(f"{answers.name}: kit-check failed\n{listed}")
+                continue
+            problems = check_filled(kit, answers.stem)
+            if problems:
+                listed = "\n".join(f"  {p}" for p in problems)
+                failures.append(f"{answers.name}: filled kit failed\n{listed}")
                 continue
             golden = GOLDEN / answers.stem
             if rewrite:

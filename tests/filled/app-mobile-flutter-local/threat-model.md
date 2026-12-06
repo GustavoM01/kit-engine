@@ -1,5 +1,3 @@
-# Threat model (STRIDE)
-
 **Scope:** the app on a phone, sync files in transit, the event log at rest. No server exists.
 
 **Assets:** group key, member private keys, household data (names, chores, points, history).
@@ -22,5 +20,3 @@
 | DoS | Path traversal via household id in file name | Ids validated `[A-Za-z0-9_-]{8,64}` in the domain | Planned |
 | Elevation | Non-member or removed member writes events | Membership rule in `Household.check`; key rotation on removal | Planned (Phase 2, rotation Phase 5) |
 | Elevation | Dependency update adds a permission | `make permissions` in CI with empty allowlist | Planned |
-
-Review this file whenever sync, crypto, storage or permissions change (PR template checkbox).

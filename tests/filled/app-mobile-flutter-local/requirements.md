@@ -1,7 +1,3 @@
-# Requirements
-
-IDs are referenced from `docs/plan.md` and tests. Each item lists acceptance criteria (AC).
-
 ## Household and members
 **R1 Create household.** As a first user I create a household with a name and my display name.
 - AC: names validated (household 1-60, display name 1-40 printable chars); a signing key pair and group key are created on device; works offline.

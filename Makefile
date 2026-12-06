@@ -31,5 +31,5 @@ golden: $(STAMP) ## Rewrite tests/golden snapshots (review the diff!)
 	$(PY) tools/verify.py --update-golden
 
 lint: $(STAMP) ## pymarkdownlnt + yamllint on engine docs and golden kits
-	$(VENV)/bin/pymarkdown --config .pymarkdown.json scan -r *.md docs tests/golden
+	$(VENV)/bin/pymarkdown --config .pymarkdown.json scan -r *.md docs tests/golden tests/filled
 	$(VENV)/bin/yamllint -s .

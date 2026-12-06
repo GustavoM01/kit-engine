@@ -8,6 +8,8 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+## v0.2.0
+
 - New: `app_kind: desktop` and `stack/python-desktop` (standards file, ADR 0100, release-command denies).
 - `docs/standards/nature-app.md`: names the desktop security baseline (applicable ASVS level 2 items). No rule removed.
 - New capability `data_collection: external` (`docs/standards/capability-collection-external.md`, ADR 0450 source register). Default `none`: existing kits are unchanged.

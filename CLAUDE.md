@@ -19,5 +19,5 @@ Read first: `docs/spec.md`, `docs/plan.md`, `DECISIONS.md`, `docs/standards-sour
 - One change = one branch = one small PR. Never push to `main`.
 - A template change is done only when `make verify` passes (generates every combination, runs kit checks, golden test).
 - Record decisions in `DECISIONS.md` / `docs/adr/`.
-- Where text goes: generic text to `base`, app-generic to `nature/app`, Flutter-specific to `stack/flutter`, feature-dependent text (backend, auth, sync, data sensitivity, permissions) to `capability/<c>`, project-specific text becomes a `CUSTOMIZE` slot with guidance.
+- Where text goes: generic text to `base`, nature-specific to `nature/<n>` (e.g. `nature/app`), stack-specific to `stack/<s>` (e.g. `stack/flutter`, the only stack so far; each kit gets only the stack it chose), feature-dependent text (backend, auth, sync, data sensitivity, permissions) to `capability/<c>`, project-specific text becomes a `CUSTOMIZE` slot with guidance.
 - Never put real credentials or personal data in templates or fixtures.

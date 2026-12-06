@@ -32,5 +32,5 @@ Project-owned. Holds what is specific to this app: bounded contexts, domain mode
 - **Network services**: secure headers, rate limiting and request size limits; TLS everywhere, certificate validation never disabled.
 - **No sensitive data in logs**; error messages are codes. Lint or SAST rules enforce no ad-hoc printing or logging of personal data.
 - **Secure randomness only** for ids, keys and tokens.
-- **Mobile apps:** OWASP MASVS (stack standards list the items). **Web and backend:** OWASP ASVS level 2.
+- **Mobile apps:** OWASP MASVS (stack standards list the items). **Web and backend:** OWASP ASVS level 2. **Desktop apps:** the applicable OWASP ASVS level 2 items (stack standards list them).
 - **Accessibility:** large text and screen readers usable on the main screens or pages.

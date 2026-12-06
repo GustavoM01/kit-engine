@@ -1,0 +1,8 @@
+# expect: Flutter needs nature=app and app_kind=mobile
+project_name: Example Project
+owner: example-owner
+description: |
+  An example project used only to test the kit engine.
+nature: app
+app_kind: desktop
+stack: flutter

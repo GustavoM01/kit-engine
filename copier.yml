@@ -32,6 +32,11 @@ _exclude:
     /docs/adr/0100-flutter.md
     {% endif %}
   - |
+    {% if nature != 'app' or stack != 'python-desktop' %}
+    /docs/standards/stack-python-desktop.md
+    /docs/adr/0100-python-desktop.md
+    {% endif %}
+  - |
     {% if nature != 'app' or backend != 'none' %}
     /docs/standards/capability-backend-none.md
     {% endif %}
@@ -112,6 +117,8 @@ _skip_if_exists:
   - docs/architecture.md
   # stack/flutter
   - docs/adr/0100-flutter.md
+  # stack/python-desktop
+  - docs/adr/0100-python-desktop.md
   # capabilities
   - docs/adr/0150-backend-own.md
   - docs/adr/0150-backend-vendor.md
@@ -173,6 +180,7 @@ app_kind:
   when: "{{ nature == 'app' }}"
   choices:
     Mobile: mobile
+    Desktop: desktop
     Web:
       value: web
       validator: "Not in the catalog yet (docs/plan.md, Phase 4)"
@@ -195,10 +203,16 @@ stack:
     Flutter:
       value: flutter
       validator: "{% if nature != 'app' or app_kind != 'mobile' %}Flutter needs nature=app and app_kind=mobile{% endif %}"
+    Python desktop:
+      value: python-desktop
+      validator: "{% if nature != 'app' or app_kind != 'desktop' %}Python desktop needs nature=app and app_kind=desktop{% endif %}"
     None:
       value: none
       validator: "{% if nature == 'app' %}An app needs a stack{% endif %}"
-  default: "{{ 'flutter' if nature == 'app' and app_kind == 'mobile' else 'none' }}"
+  default: >-
+    {{ 'flutter' if nature == 'app' and app_kind == 'mobile'
+    else 'python-desktop' if nature == 'app' and app_kind == 'desktop'
+    else 'none' }}
 
 backend:
   type: str

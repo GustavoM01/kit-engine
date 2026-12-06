@@ -22,6 +22,10 @@
       "Bash(flutter build ipa:*)",
       "Bash(fastlane:*)"
 {%- endif %}
+{%- if nature == "app" and stack == "python-desktop" %},
+      "Bash(uv publish:*)",
+      "Bash(twine upload:*)"
+{%- endif %}
     ]
   }
 }

@@ -30,5 +30,7 @@
 **AC:** documented and tested update of a kit from v0.1.0 to v0.2.0.
 
 ## Phase 4+: Catalog growth (one PR each, only with a real project)
+- [x] `app_kind=desktop` + `stack/python-desktop`.
+
 Candidates: `nature/research`, `nature/data` + `stack/python-data`, `nature/planning`, `app_kind=backend` + `stack/python-backend`, `app_kind=web` + `stack/typescript-web`, `app_kind=multi` (composition of two stacks).
 **AC per entry:** answers file, CI combination, docs entry, one real kit generated from it.

@@ -5,7 +5,7 @@ Generate a **project kit**: the instruction and context files a Claude Code proj
 
 Generation is mostly **deterministic reuse of templates**. Tokens are spent only on filling clearly marked project-specific sections from the project description.
 
-```
+```text
 answers (name, nature, stack, description)
       │
       ▼

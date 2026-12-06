@@ -3,6 +3,7 @@
 Generates **project kits**: the instruction and context files a Claude Code project starts from, by project nature (app, research, data, planning, other), tech stack and capabilities (backend, auth, sync, data sensitivity...). Templates are reused deterministically; Claude only fills the marked project-specific sections.
 
 ## Using it (once built)
+
 ```sh
 make new DEST=../my-project      # answer: name, nature, stack, description
 # fill CUSTOMIZE slots: paste ../my-project/docs/customize-prompt.md into Claude

@@ -156,6 +156,9 @@ permission_budget:
     Zero (allowlist empty, CI enforced):
       value: zero
       validator: >-
-        {% if nature == 'app' and app_kind == 'mobile' and (backend != 'none' or auth == 'oidc' or sync in ['server', 'p2p_bluetooth']) %}Zero permissions rules out a backend, OIDC, server sync and Bluetooth sync{% endif %}
+        {% if nature == 'app' and app_kind == 'mobile'
+        and (backend != 'none' or auth == 'oidc' or sync in ['server', 'p2p_bluetooth']) %}
+        Zero permissions rules out a backend, OIDC, server sync and Bluetooth sync
+        {% endif %}
     Minimal (each permission needs an ADR): minimal
   default: zero

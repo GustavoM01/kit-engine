@@ -11,7 +11,7 @@ Each phase ends with `make check` green in CI and its boxes ticked. Tasks are sm
 
 ## Phase 1: Foundation (no features)
 
-- [ ] Project skeleton following the stack standards; lockfile committed.
+- [ ] Project skeleton following the stack standards{% if nature == "app" and stack == "flutter" %} (`flutter create` for Android + iOS, strict `analysis_options.yaml`){% endif %}; lockfile committed.
 - [ ] Task runner verbs (`setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check`, `run`).
 - [ ] Architecture test with a self-test proving it catches a violation.
 - [ ] CI: SHA-pinned actions, read-only token, secret scan, dependency audit, SAST, SBOM; automated dependency updates; pre-commit.

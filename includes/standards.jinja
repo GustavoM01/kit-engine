@@ -2,3 +2,4 @@
     Each layer adds its entry here when it is created. -#}
 {%- set standards = [("hard-rules", "Hard rules"), ("base", "Base standards (every project)")] -%}
 {%- if nature == "app" %}{% set standards = standards + [("nature-app", "App standards")] %}{% endif -%}
+{%- if nature == "app" and stack == "flutter" %}{% set standards = standards + [("stack-flutter", "Flutter stack standards")] %}{% endif -%}

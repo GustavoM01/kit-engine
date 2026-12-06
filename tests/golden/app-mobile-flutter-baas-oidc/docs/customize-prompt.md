@@ -37,3 +37,4 @@ An example project used only to test the kit engine.
 | `docs/adr/0001-dependencies.md` | `dependencies` | initial dependency list with reasons and alternatives |
 | `docs/requirements.md` | `requirements` | functional (R) and non-functional (N) requirements with acceptance criteria |
 | `docs/architecture.md` | `architecture` | bounded contexts, domain model, identifiers, ports, flows, UI or API |
+| `docs/adr/0100-flutter.md` | `flutter-context` | why Flutter fits this project's users and team |

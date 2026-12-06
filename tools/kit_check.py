@@ -55,6 +55,10 @@ REQUIRED_BY_ANSWER: dict[tuple[str, str], tuple[str, ...]] = {
         "docs/requirements.md",
         "docs/architecture.md",
     ),
+    ("stack", "flutter"): (
+        "docs/standards/stack-flutter.md",
+        "docs/adr/0100-flutter.md",
+    ),
 }
 
 SLOT_RE = re.compile(r"CUSTOMIZE:")

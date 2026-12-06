@@ -5,3 +5,4 @@ ADRs live in `docs/adr/` (template: [docs/adr/template.md](docs/adr/template.md)
 | # | Decision | Status |
 |---|---|---|
 | [0001](docs/adr/0001-dependencies.md) | Dependency list and policy | Proposed |
+| [0100](docs/adr/0100-flutter.md) | Flutter for Android + iOS | Proposed |

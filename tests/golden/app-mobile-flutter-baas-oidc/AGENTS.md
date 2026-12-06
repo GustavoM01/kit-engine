@@ -9,6 +9,7 @@ Rules for any coding agent (and human) working on this repository. Read before a
    - [Hard rules](docs/standards/hard-rules.md)
    - [Base standards (every project)](docs/standards/base.md)
    - [App standards](docs/standards/nature-app.md)
+   - [Flutter stack standards](docs/standards/stack-flutter.md)
 
 ## Hard rules
 

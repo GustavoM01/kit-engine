@@ -2,7 +2,9 @@
 
 Usage: python tools/verify.py
 
-- tests/answers/*.yml: each must generate successfully.
+- tests/test_*.py: unit tests for the engine tools.
+- tests/answers/*.yml: each must generate successfully and pass
+  kit_check --allow-slots.
 - tests/invalid/*.yml: each must be rejected; the first line
   `# expect: <text>` names text that must appear in Copier's output.
 """
@@ -12,7 +14,10 @@ from __future__ import annotations
 import subprocess
 import sys
 import tempfile
+import unittest
 from pathlib import Path
+
+import kit_check
 
 ROOT = Path(__file__).resolve().parent.parent
 COPIER = [sys.executable, "-m", "copier"]
@@ -44,14 +49,24 @@ def expected_text(answers: Path) -> str:
 
 def main() -> int:
     failures: list[str] = []
+    suite = unittest.defaultTestLoader.discover(
+        str(ROOT / "tests"), top_level_dir=str(ROOT)
+    )
+    if not unittest.TextTestRunner(verbosity=0).run(suite).wasSuccessful():
+        failures.append("unit tests failed")
     with tempfile.TemporaryDirectory(prefix="kit-verify-") as tmp:
         out = Path(tmp)
         for answers in sorted((ROOT / "tests" / "answers").glob("*.yml")):
             result = generate(answers, out / answers.stem)
             if result.returncode != 0:
                 failures.append(f"{answers.name}: generation failed\n{result.stderr}")
+                continue
+            findings = kit_check.check_kit(out / answers.stem, allow_slots=True)
+            if findings:
+                listed = "\n".join(f"  {f}" for f in findings)
+                failures.append(f"{answers.name}: kit-check failed\n{listed}")
             else:
-                print(f"ok    generate {answers.name}")
+                print(f"ok    generate + kit-check {answers.name}")
         for answers in sorted((ROOT / "tests" / "invalid").glob("*.yml")):
             want = expected_text(answers)
             result = generate(answers, out / f"invalid-{answers.stem}")

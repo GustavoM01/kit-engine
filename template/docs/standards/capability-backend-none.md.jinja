@@ -4,12 +4,21 @@
 Data lives only on users' devices. There is no server owned or rented by the project.
 
 ## Rules
+{%- if data_collection == "external" %}
+- **Network code only for data collection:** outbound requests are made only by the collection adapters, only to hosts in the source register ([external data collection](capability-collection-external.md)). No other HTTP clients or sockets, and no analytics, crash reporting, ads, remote config or telemetry SDKs. Enforced by semgrep rules banning network APIs outside the collection adapters and by dependency review.
+{%- else %}
 - **No network code** in the app: no HTTP clients, sockets, analytics, crash reporting, ads, remote config or telemetry SDKs. Enforced by semgrep rules banning network APIs and by dependency review.
+{%- endif %}
 - Any future server or cloud feature needs a superseding ADR and a threat-model update.
 
 ## Requirements to include
+{%- if data_collection == "external" %}
+- Non-functional: everything except collecting new data works offline, on the data already stored.
+- Non-functional: no user data leaves the device except through user-initiated actions defined in the requirements; collection requests carry only what the source needs.
+{%- else %}
 - Non-functional: all features work with radios off (offline).
 - Non-functional: no data leaves the device except through user-initiated actions defined in the requirements.
+{%- endif %}
 
 ## Architecture
 - Storage is an outbound port with a local adapter (app-private storage); no remote adapters.
@@ -17,5 +26,5 @@ Data lives only on users' devices. There is no server owned or rented by the pro
 ## Suggested threat-model rows
 | STRIDE | Threat | Mitigation |
 |---|---|---|
-| Info disclosure | App or a dependency exfiltrates data | No network code; semgrep bans network APIs; dependency review; on mobile, no internet permission where the budget allows |
+| Info disclosure | App or a dependency exfiltrates data | {% if data_collection == "external" %}Network code only in collection adapters, to hosts in the source register{% else %}No network code{% endif %}; semgrep bans network APIs; dependency review; on mobile, no internet permission where the budget allows |
 | DoS | Device loss destroys the only copy | Data exists on every member's device after sync, or export is documented in the data inventory |

@@ -13,7 +13,7 @@ Fill the project-specific slots of this project kit.
 
 An example project used only to test the kit engine.
 
-**Answers:** nature `app`, app kind `mobile`, stack `flutter`, backend `own`, auth `none`, sync `p2p_bluetooth`, offline-first `true`, permission budget `minimal`, data sensitivity `special`.
+**Answers:** nature `app`, app kind `mobile`, stack `flutter`, backend `own`, auth `none`, sync `p2p_bluetooth`, offline-first `true`, permission budget `minimal`, data sensitivity `special`, data collection `none`.
 
 **Rules:**
 

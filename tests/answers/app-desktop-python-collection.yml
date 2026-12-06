@@ -1,0 +1,13 @@
+project_name: Example Project
+owner: example-owner
+description: |
+  An example project used only to test the kit engine.
+nature: app
+app_kind: desktop
+stack: python-desktop
+backend: none
+auth: none
+sync: none
+offline_first: false
+data_sensitivity: personal
+data_collection: external

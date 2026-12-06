@@ -38,6 +38,7 @@ Where each item of [standards-source.md](standards-source.md) lives in the templ
 | Web/backend: ASVS L2 | app: `nature-app.md`; `capability-backend-own.md`, `capability-auth-oidc.md` |
 | Process: threat model, ADRs, `SECURITY.md`, PR template with security impact | `docs/standards/base.md` (Process), `docs/threat-model.md` slot, `docs/adr/template.md`, `SECURITY.md`, `.github/pull_request_template.md` |
 | Data: personal data, retention, export, deletion | `docs/standards/base.md` (Data), `docs/data-inventory.md` slot; `capability-data-personal.md`, `capability-data-special.md`, `docs/dpia.md` |
+| External data collection: sources' terms, rate limits, untrusted content, provenance (added for a real project; extends the source standards) | `capability-collection-external.md`, `docs/adr/0450-data-sources.md` |
 | Exposure: private interfaces by default, public only via ADR | `docs/standards/base.md` (Exposure), `capability-backend-own.md` |
 
 ## Developer experience

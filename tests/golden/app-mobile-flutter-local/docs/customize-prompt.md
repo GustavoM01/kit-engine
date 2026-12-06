@@ -13,7 +13,7 @@ Fill the project-specific slots of this project kit.
 
 An example project used only to test the kit engine.
 
-**Answers:** nature `app`, app kind `mobile`, stack `flutter`, backend `none`, auth `local`, sync `file_exchange`, offline-first `true`, permission budget `zero`, data sensitivity `personal`.
+**Answers:** nature `app`, app kind `mobile`, stack `flutter`, backend `none`, auth `local`, sync `file_exchange`, offline-first `true`, permission budget `zero`, data sensitivity `personal`, data collection `none`.
 
 **Rules:**
 

@@ -13,7 +13,7 @@ Fill the project-specific slots of this project kit.
 
 An example project used only to test the kit engine.
 
-**Answers:** nature `other`, data sensitivity `low`.
+**Answers:** nature `other`, data sensitivity `low`, data collection `none`.
 
 **Rules:**
 

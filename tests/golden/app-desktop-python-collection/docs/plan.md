@@ -1,0 +1,28 @@
+# Plan
+
+Each phase ends with `make check` green in CI and its boxes ticked. Tasks are small PRs.
+
+## Phase 0: Confirm decisions
+
+- [ ] Review Proposed ADRs; accept, amend or supersede. Pin tool and runtime versions.
+- [ ] Resolve or explicitly defer every item in `docs/open-questions.md`.
+
+**AC:** `DECISIONS.md` lists only Accepted ADRs; open questions resolved or deferred explicitly.
+
+## Phase 1: Foundation (no features)
+
+- [ ] Project skeleton following the stack standards (`src/` layout, `pyproject.toml` with strict lint and type settings, `uv.lock`); lockfile committed.
+- [ ] Task runner verbs (`setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check`, `run`).
+- [ ] Architecture test with a self-test proving it catches a violation.
+- [ ] CI: SHA-pinned actions, read-only token, secret scan, dependency audit, SAST, SBOM; automated dependency updates; pre-commit.
+- [ ] `.gitignore` for secrets, `.env.example` with fake values, `docs/data-inventory.md` complete.
+
+**AC:** CI green on an empty project; a domain file importing a framework makes `make arch` fail; a committed fake secret makes `make security` fail.
+
+<!-- CUSTOMIZE:plan-phases
+Add the feature phases after Phase 1 (usually 3-5), then a final "Release readiness" phase.
+Each phase: "## Phase N: Name (requirement ids)", 2-5 task checkboxes small enough for one PR each, and an "**AC:**" line with observable acceptance criteria.
+Order by risk and dependency: core domain first, integrations later. Include threat-model updates in the phases that change data flows.
+-->
+(Feature phases not written yet.)
+<!-- /CUSTOMIZE -->

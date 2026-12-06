@@ -102,6 +102,10 @@ REQUIRED_BY_ANSWER: dict[tuple[str, str], tuple[str, ...]] = {
         "docs/standards/capability-data-special.md",
         "docs/dpia.md",
     ),
+    ("data_collection", "external"): (
+        "docs/standards/capability-collection-external.md",
+        "docs/adr/0450-data-sources.md",
+    ),
     ("permission_budget", "zero"): ("docs/standards/capability-permissions-zero.md",),
     ("permission_budget", "minimal"): (
         "docs/standards/capability-permissions-minimal.md",

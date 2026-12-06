@@ -13,7 +13,7 @@ Fill the project-specific slots of this project kit.
 
 An example project used only to test the kit engine.
 
-**Answers:** nature `app`, app kind `desktop`, stack `python-desktop`, backend `none`, auth `none`, sync `none`, offline-first `false`, data sensitivity `low`.
+**Answers:** nature `app`, app kind `desktop`, stack `python-desktop`, backend `none`, auth `none`, sync `none`, offline-first `false`, data sensitivity `low`, data collection `none`.
 
 **Rules:**
 

@@ -15,5 +15,6 @@
 {%- if app and offline_first %}{% set caps = caps + [("capability-offline-first", "Capability: offline-first", "0300-conflict-resolution", "Conflict resolution and merge", "adr-merge")] %}{% endif -%}
 {%- if data_sensitivity in ["personal", "special"] %}{% set caps = caps + [("capability-data-personal", "Capability: personal data", "", "", "")] %}{% endif -%}
 {%- if data_sensitivity == "special" %}{% set caps = caps + [("capability-data-special", "Capability: special-category data", "", "", "")] %}{% endif -%}
+{%- if data_collection == "external" %}{% set caps = caps + [("capability-collection-external", "Capability: external data collection", "0450-data-sources", "Data sources (source register)", "adr-sources")] %}{% endif -%}
 {%- if mobile and permission_budget == "zero" %}{% set caps = caps + [("capability-permissions-zero", "Capability: zero permissions", "", "", "")] %}{% endif -%}
 {%- if mobile and permission_budget == "minimal" %}{% set caps = caps + [("capability-permissions-minimal", "Capability: minimal permissions", "", "", "")] %}{% endif -%}

@@ -17,7 +17,7 @@ Fill the project-specific slots of this project kit.
 **Answers:** nature `{{ nature }}`
 {%- if nature == 'app' %}, app kind `{{ app_kind }}`, stack `{{ stack }}`, backend `{{ backend }}`, auth `{{ auth }}`, sync `{{ sync }}`, offline-first `{{ offline_first | lower }}`
 {%- if app_kind == 'mobile' %}, permission budget `{{ permission_budget }}`{% endif %}
-{%- endif %}, data sensitivity `{{ data_sensitivity }}`.
+{%- endif %}, data sensitivity `{{ data_sensitivity }}`, data collection `{{ data_collection }}`.
 
 **Rules:**
 

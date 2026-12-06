@@ -25,7 +25,7 @@ new repo → Claude Code session → paste docs/kickoff-prompt.md
 | `base` | every kit | `AGENTS.md` (rules for any agent), `CLAUDE.md` (pointer to `AGENTS.md`), `docs/standards/hard-rules.md`, `docs/project-rules.md` (project-owned), `DECISIONS.md`, ADR template, threat-model template, `SECURITY.md`, PR template, plan skeleton, open-questions format, kickoff prompt, customize prompt, `.claude/settings.json` (always) |
 | `nature/<n>` | one project nature | `app`: requirements + architecture (DDD / ports & adapters) + app security baseline. `research`: question, protocol, source log, citation rules. `data`: pipeline architecture, raw-data immutability, data security/privacy. `planning`: goals, milestones, risks, stakeholder map. `other`: minimal |
 | `stack/<s>` | one technology stack | `flutter`: layout, `make` verbs, arch-test approach, permission audit, candidate deps, MASVS items, stack ADR. `python-desktop`: layout, `make` verbs, import contracts, candidate deps, desktop security items, stack ADR. Later: `python-backend`, `typescript-web`, `python-data`... |
-| `capability/<c>` | features chosen in the questionnaire | requirements, architecture section, security items, threat-model rows and an ADR template per option: `backend`, `auth`, `sync`, `data_sensitivity`. Only the chosen option's files are rendered |
+| `capability/<c>` | features chosen in the questionnaire | requirements, architecture section, security items, threat-model rows and an ADR template per option: `backend`, `auth`, `sync`, `data_sensitivity`, `data_collection`. Only the chosen option's files are rendered |
 
 The catalog ships `base` + `nature/app` + `stack/flutter` + `stack/python-desktop` + the capability options in the questionnaire below. Other entries are added one at a time when a real project needs them (see `docs/plan.md`).
 
@@ -54,7 +54,7 @@ Layers never write the same file. `AGENTS.md` (base) lists the standards files t
 - When a `docs/standards/capability-*.md` file used by the kit changes, update and update-check print a notice to review `docs/threat-model.md`.
 
 ### ADR numbers in kits (ADR 0007)
-50 per layer/area, template ADRs below 1000: base 0001-0049, nature 0050-0099, stack 0100-0149, then one 50-block per capability (backend 0150, auth 0200, sync 0250, offline_first 0300, data_sensitivity 0350, permission_budget 0400). Project ADRs start at 1000.
+50 per layer/area, template ADRs below 1000: base 0001-0049, nature 0050-0099, stack 0100-0149, then one 50-block per capability (backend 0150, auth 0200, sync 0250, offline_first 0300, data_sensitivity 0350, permission_budget 0400, data_collection 0450). Project ADRs start at 1000.
 
 ## CUSTOMIZE slots
 Syntax in project-owned Markdown files:
@@ -87,6 +87,7 @@ Use the project description in docs/customize-prompt.md.
 | `sync` | choice, app only | `none`, `file_exchange` (OS share sheet, no permissions), `server` (requires `backend != none`), `p2p_bluetooth` (adds permission ADR) |
 | `offline_first` | bool, app only | adds conflict/merge section to architecture |
 | `data_sensitivity` | choice | `low`, `personal` (data inventory, retention, export/deletion), `special` (health/financial/children: stricter baseline, DPIA prompt) |
+| `data_collection` | choice | `none`, `external` (APIs, feeds, web pages: source register ADR, terms and rate limits, untrusted-content rules) |
 | `permission_budget` | choice, mobile only | `zero` (allowlist empty, CI enforced), `minimal` (each permission needs an ADR) |
 
 Invalid combinations are rejected by Copier `validator`s (e.g. `sync=server` with `backend=none`). App-only questions default to `none`/`false`, and their conditions also check `nature == 'app'`.
@@ -114,6 +115,7 @@ Kit checks (`tools/kit_check.py`, stdlib only): no remaining `CUSTOMIZE:` marker
   - `app-mobile-flutter-baas-oidc.yml` (backend baas, auth oidc, sync server, permission budget minimal)
   - `app-mobile-flutter-own-p2p-special.yml` (backend own, auth none, sync p2p_bluetooth, data special, permission budget minimal; covers the remaining capability files)
   - `app-desktop-python-local.yml` (desktop, Python, backend none)
+  - `app-desktop-python-collection.yml` (desktop, Python, external data collection, personal data)
   - `other-minimal.yml`
 - CI generates each and runs `kit_check --allow-slots`.
 - **Golden test:** template-owned files for each answers file must equal `tests/golden/<combo>/` (exact snapshot; update deliberately with `make golden`).

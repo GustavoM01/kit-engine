@@ -31,6 +31,7 @@
 
 ## Phase 4+: Catalog growth (one PR each, only with a real project)
 - [x] `app_kind=desktop` + `stack/python-desktop`.
+- [x] Capability `data_collection: external` (source register, terms, rate limits, untrusted content), for the same project.
 
 Candidates: `nature/research`, `nature/data` + `stack/python-data`, `nature/planning`, `app_kind=backend` + `stack/python-backend`, `app_kind=web` + `stack/typescript-web`, `app_kind=multi` (composition of two stacks).
 **AC per entry:** answers file, CI combination, docs entry, one real kit generated from it.

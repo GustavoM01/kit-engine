@@ -18,6 +18,8 @@ class KitCheckTest(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
         self.kit = Path(self._tmp.name)
+        for name in kit_check.REQUIRED_BASE:
+            self.write(name, "{}\n" if name.endswith(".json") else "# Placeholder\n")
         self.write(".copier-answers.yml", ANSWERS)
         self.write("README.md", "# Demo\n\nSee [the brief](docs/brief.md).\n")
         self.write("docs/brief.md", "# Brief\n\nBack to [README](../README.md#demo).\n")

@@ -15,6 +15,7 @@ Usage: python tools/verify.py [--update-golden]
 from __future__ import annotations
 
 import filecmp
+import re
 import shutil
 import subprocess
 import sys
@@ -48,6 +49,23 @@ def compare_golden(kit: Path, golden: Path) -> list[str]:
     for name in sorted(got & want):
         if not filecmp.cmp(kit / name, golden / name, shallow=False):
             problems.append(f"content differs: {name}")
+    return problems
+
+
+SLOT_RE = re.compile(r"<!-- CUSTOMIZE:([a-z0-9-]+)")
+PROMPT_ROW_RE = re.compile(r"^\| `([^`]+)` \| `([a-z0-9-]+)` \|", re.MULTILINE)
+
+
+def check_slot_list(kit: Path) -> list[str]:
+    """Slots listed in docs/customize-prompt.md must equal the slots generated."""
+    generated = set()
+    for path in kit.rglob("*.md"):
+        for name in SLOT_RE.findall(path.read_text(encoding="utf-8")):
+            generated.add((path.relative_to(kit).as_posix(), name))
+    prompt = kit / "docs" / "customize-prompt.md"
+    listed = set(PROMPT_ROW_RE.findall(prompt.read_text(encoding="utf-8")))
+    problems = [f"slot not in customize-prompt: {f} {n}" for f, n in sorted(generated - listed)]
+    problems += [f"customize-prompt lists missing slot: {f} {n}" for f, n in sorted(listed - generated)]
     return problems
 
 
@@ -100,7 +118,8 @@ def main(argv: list[str]) -> int:
                 failures.append(f"{answers.name}: generation failed\n{result.stderr}")
                 continue
             kit = out / answers.stem
-            findings = kit_check.check_kit(kit, allow_slots=True)
+            findings = [str(f) for f in kit_check.check_kit(kit, allow_slots=True)]
+            findings += check_slot_list(kit)
             if findings:
                 listed = "\n".join(f"  {f}" for f in findings)
                 failures.append(f"{answers.name}: kit-check failed\n{listed}")

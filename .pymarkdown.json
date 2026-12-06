@@ -1,7 +1,16 @@
 {
   "plugins": {
-    "md013": { "enabled": false },
-    "md022": { "enabled": false },
-    "md032": { "enabled": false }
+    "md013": {
+      "enabled": false
+    },
+    "md022": {
+      "enabled": false
+    },
+    "md032": {
+      "enabled": false
+    },
+    "md041": {
+      "enabled": false
+    }
   }
 }

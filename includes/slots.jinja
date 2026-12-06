@@ -1,0 +1,13 @@
+{#- CUSTOMIZE slots in a kit, as (file, slot name, what to write), by answers.
+    Each layer adds its slots here when it is created; make verify checks this
+    list matches the slots actually generated. -#}
+{%- set slots = [
+  ("docs/brief.md", "brief", "problem, users, what it does, constraints, non-goals, success"),
+  ("docs/project-rules.md", "project-rules", "rules specific to this project, stricter than the standards"),
+  ("docs/plan.md", "plan-phases", "feature phases with tasks and acceptance criteria"),
+  ("docs/open-questions.md", "open-questions", "questions to settle in Phase 0, each with a default"),
+  ("docs/glossary.md", "glossary", "ubiquitous language: term, meaning, name in code"),
+  ("docs/threat-model.md", "threat-model", "scope, assets, actors and STRIDE rows"),
+  ("docs/data-inventory.md", "data-inventory", "personal data stored, retention, export, deletion"),
+  ("docs/adr/0001-dependencies.md", "dependencies", "initial dependency list with reasons and alternatives"),
+] -%}

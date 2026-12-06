@@ -41,6 +41,7 @@ Layers never write the same file. `AGENTS.md` (base) lists the standards files t
 
 ### How layers are composed (ADR 0002)
 - One Copier template (`template/` via `_subdirectory`). The source tree mirrors destination paths.
+- Text shared by several generated files (hard rules, the standards list, the slot list) lives in `includes/` (outside `template/`, so never copied) and is pulled in with Jinja `include` / `import`. `includes/slots.jinja` must list exactly the slots generated; `make verify` checks it.
 - File names carry the layer: `docs/standards/nature-app.md`, `docs/standards/stack-flutter.md`, `docs/standards/capability-<c>-<option>.md`.
 - Each non-base layer has one templated `_exclude` block in `copier.yml`; `make verify` fails if a file appears in two blocks.
 - Questions skipped by `when` still render with their default, so app-only questions default to `none`/`false` and every condition also checks `nature == 'app'`.

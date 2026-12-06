@@ -27,7 +27,28 @@ SKIP_DIRS = {".git"}
 
 # Files every kit must have, then files required per answer value.
 # Extended as layers are added (docs/plan.md, Phase 2).
-REQUIRED_BASE = ("README.md", ANSWERS_FILE)
+REQUIRED_BASE = (
+    ANSWERS_FILE,
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "SECURITY.md",
+    "DECISIONS.md",
+    ".claude/settings.json",
+    ".github/pull_request_template.md",
+    "docs/standards/hard-rules.md",
+    "docs/standards/base.md",
+    "docs/project-rules.md",
+    "docs/brief.md",
+    "docs/plan.md",
+    "docs/open-questions.md",
+    "docs/glossary.md",
+    "docs/threat-model.md",
+    "docs/data-inventory.md",
+    "docs/kickoff-prompt.md",
+    "docs/customize-prompt.md",
+    "docs/adr/template.md",
+)
 REQUIRED_BY_ANSWER: dict[tuple[str, str], tuple[str, ...]] = {}
 
 SLOT_RE = re.compile(r"CUSTOMIZE:")

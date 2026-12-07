@@ -17,4 +17,4 @@ Kits prescribe three things:
 - **Leaving it:** every milestone run pays for work that verifies nothing.
 
 ## Consequences
-Roughly half the time per full run, with the same checks. Tool upgrades change a version and its checksums together. A poisoned cache is limited by keeping only downloads in it and by the lockfile and checksum checks that still run.
+The same checks in less time. The size of the gain depends on the project: the one-CPU build matters where native code is compiled per CPU type (no gain was measured on an app without any), and caches only pay off from the second run. Tool upgrades change a version and its checksums together. A poisoned cache is limited by keeping only downloads in it and by the lockfile and checksum checks that still run.

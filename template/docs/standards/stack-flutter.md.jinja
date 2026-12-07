@@ -52,7 +52,7 @@ config/android-permissions.allowlist
 ## Permission and privacy audit (every Flutter app)
 
 - `config/android-permissions.allowlist` lists every permission the release APK may request. The permission budget standards decide what may be in it; each entry needs an accepted ADR.
-- `tool/check_android_permissions.sh`: `aapt2 dump permissions` on the release APK; fails on any permission not in the allowlist. The audit builds the APK for one CPU type only (`flutter build apk --release --target-platform android-arm64`): the merged manifest, and so the permission list, is the same for every CPU type, and one build is several minutes faster.
+- `tool/check_android_permissions.sh`: `aapt2 dump permissions` on the release APK; fails on any permission not in the allowlist. The audit builds the APK for one CPU type only (`flutter build apk --release --target-platform android-arm64`): the merged manifest, and so the permission list, is the same for every CPU type. This saves time where the app or a plugin compiles native code for each CPU type; it changes little otherwise.
 - `tool/check_ios_privacy.sh`: fails on any `NS*UsageDescription` not justified by an ADR, and on `NSAllowsArbitraryLoads` or `NSExceptionDomains`.
 - A release-only manifest overlay (`android/app/src/release/AndroidManifest.xml`) removes permissions merged in by plugins (`tools:node="remove"`) and sets `allowBackup="false"`, `fullBackupContent="false"`, `usesCleartextTraffic="false"`.
 - Both audits run in `make security` and CI. A dependency update that adds a permission fails CI.

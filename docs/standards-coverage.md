@@ -46,7 +46,7 @@ Where each item of [standards-source.md](standards-source.md) lives in the templ
 | Standard | Template |
 |---|---|
 | Same task-runner verbs everywhere; `check` = CI | `AGENTS.md` (Commands), `docs/standards/base.md`; flutter: `stack-flutter.md` (Make verbs); python-desktop: `stack-python-desktop.md` (Make verbs) |
-| CI only on milestone PRs and manual runs | `docs/standards/base.md` (CI usage), `AGENTS.md` (Working rules), `docs/plan.md` Phase 1, `docs/kickoff-prompt.md` |
+| Full CI only on milestone PRs and manual runs; secret scan on every PR | `docs/standards/base.md` (CI usage), `AGENTS.md` (Working rules), `docs/plan.md` Phase 1, `docs/kickoff-prompt.md` |
 | README explains layers, commands, template updates | `README.md` |
 
 ## Optional AI layer

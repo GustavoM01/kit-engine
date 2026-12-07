@@ -41,7 +41,7 @@ Create the verbs in the first implementation phase, then keep them stable. The s
 
 - Work phase by phase from `docs/plan.md`. One task = one branch = one small PR. Never push to `main`.
 - A task is done only when `make check` passes locally and its acceptance criteria are met. Tick them in `docs/plan.md`.
-- CI minutes are a budget: CI runs only on PRs labelled `milestone` (the PR that closes a phase, a release, or a change to dependencies, CI workflows, permissions, crypto, authentication or release configuration) and on manual runs. Do not label other PRs, and never add `push` or scheduled triggers. Details: [base standards, CI usage](docs/standards/base.md#ci-usage).
+- CI minutes are a budget: only a short secret scan runs on every PR; the full check runs only on PRs labelled `milestone` (the PR that closes a phase, a release, or a change to dependencies, CI workflows, permissions, crypto, authentication or release configuration) and on manual runs. Do not label other PRs, and never add `push` or scheduled triggers. Details: [base standards, CI usage](docs/standards/base.md#ci-usage).
 - Proposed ADRs become Accepted (or are superseded) in Phase 0. Template ADRs use numbers below 1000; project ADRs start at 1000.
 - New dependency: reason, alternatives, permissions or access it adds, maintenance cost; recorded in the dependencies ADR and the PR.
 - Update `docs/threat-model.md` whenever data flows, storage, crypto, authentication, permissions or external services change.

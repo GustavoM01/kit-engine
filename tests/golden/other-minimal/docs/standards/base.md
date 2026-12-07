@@ -67,7 +67,8 @@ Apply to every project. Nature, stack and capability standards add to these; the
 Hosted CI minutes are a budget. CI is the independent confirmation at milestones, not the first run of every change.
 
 - **Every PR:** `make check` passes locally before the PR is opened, and the PR says so. Secret scanning also runs in pre-commit.
-- **CI runs only on milestone PRs:** pull requests that carry the `milestone` label, plus manual runs (`workflow_dispatch`). No `push` trigger, no scheduled trigger, no run on unlabelled PRs.
+- **The full check runs only on milestone PRs:** pull requests that carry the `milestone` label, plus manual runs (`workflow_dispatch`). No `push` trigger, no scheduled trigger.
+- **The secret scan runs on every PR:** a separate job that installs only the pinned secret scanner and scans the history (about a minute, Linux, short timeout). A leaked secret cannot wait for a milestone, and pre-commit hooks are not installed everywhere. Nothing else runs on unlabelled PRs.
 - **A PR gets the `milestone` label when it** closes a phase of `docs/plan.md`, prepares a release, or changes dependencies or lockfiles, CI workflows, permissions, cryptography, authentication or release configuration. `make check` covers the whole tree, so a milestone run also verifies every unlabelled PR merged before it.
 - **Marking:** add the label when opening the PR (`gh pr create --label milestone`) or later in the GitHub UI; adding it starts CI. Create the label once per repository. Ask the owner when unsure whether a PR is a milestone.
 - **Releases** are cut only from a commit whose milestone CI run is green.
@@ -81,7 +82,8 @@ Hosted CI minutes are a budget. CI is the independent confirmation at milestones
     workflow_dispatch:
 
   jobs:
-    check:
+    secrets:   # every PR: secret scan only
+    check:     # milestone PRs and manual runs: make check
       if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'milestone')
   ```
 

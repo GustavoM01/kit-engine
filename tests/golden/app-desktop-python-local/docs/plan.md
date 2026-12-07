@@ -14,10 +14,10 @@ Tasks are small PRs verified with `make check` locally. The last PR of each phas
 - [ ] Project skeleton following the stack standards (`src/` layout, `pyproject.toml` with strict lint and type settings, `uv.lock`); lockfile committed.
 - [ ] Task runner verbs (`setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check`, `run`).
 - [ ] Architecture test with a self-test proving it catches a violation.
-- [ ] CI: runs only on PRs labelled `milestone` and on manual runs (base standards, CI usage); SHA-pinned actions, read-only token, secret scan, dependency audit, SAST, SBOM; automated dependency updates (grouped, labelled `milestone`); pre-commit.
+- [ ] CI: secret scan on every PR, full check only on PRs labelled `milestone` and on manual runs (base standards, CI usage); SHA-pinned actions, read-only token, secret scan, dependency audit, SAST, SBOM; automated dependency updates (grouped, labelled `milestone`); pre-commit.
 - [ ] `.gitignore` for secrets, `.env.example` with fake values, `docs/data-inventory.md` complete.
 
-**AC:** CI green on an empty project (milestone PR); an unlabelled PR starts no CI job; a domain file importing a framework makes `make arch` fail; a committed fake secret makes `make security` fail.
+**AC:** CI green on an empty project (milestone PR); an unlabelled PR runs only the secret scan; a domain file importing a framework makes `make arch` fail; a committed fake secret makes `make security` fail.
 
 <!-- CUSTOMIZE:plan-phases
 Add the feature phases after Phase 1 (usually 3-5), then a final "Release readiness" phase.

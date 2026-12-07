@@ -8,6 +8,10 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+## v0.4.0
+
+- CI usage: a separate secret-scan job runs on every PR; the full check stays on milestone PRs and manual runs (`docs/standards/base.md` CI usage, `AGENTS.md`, kickoff prompt; new kits also in `docs/plan.md`). After updating, add the secret-scan job to the project's workflow (ADR 0012).
+
 ## v0.3.0
 
 - CI usage: kits now tell projects to run CI only on PRs labelled `milestone` and on manual runs (`docs/standards/base.md` CI usage, `AGENTS.md`, kickoff prompt, stack standards; new kits also in `docs/plan.md`). No security check removed. After updating an existing project, change its workflow triggers once to match. Engine CI follows the same rule (ADR 0011).

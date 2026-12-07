@@ -8,6 +8,10 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+## v0.4.1
+
+- Automated dependency updates are monthly instead of weekly, because each update PR costs a full milestone run (`docs/standards/base.md` CI usage, stack standards; new kits also in `docs/adr/0001-dependencies.md`). Existing projects: change the interval in `.github/dependabot.yml` and supersede the weekly clause of ADR 0001 (ADR 0013).
+
 ## v0.4.0
 
 - CI usage: a separate secret-scan job runs on every PR; the full check stays on milestone PRs and manual runs (`docs/standards/base.md` CI usage, `AGENTS.md`, kickoff prompt; new kits also in `docs/plan.md`). After updating, add the secret-scan job to the project's workflow (ADR 0012).

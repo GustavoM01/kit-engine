@@ -16,3 +16,4 @@ Engine ADRs live in `docs/adr/`. Never edit an Accepted ADR; supersede it with a
 | [0010](docs/adr/0010-update-dry-run-in-a-clone.md) | Update dry run runs the real update in a throwaway clone (amends 0008) | Accepted |
 | [0011](docs/adr/0011-ci-on-milestone-prs.md) | CI runs only on PRs labelled `milestone` and on manual runs, in the engine and in kits | Accepted |
 | [0012](docs/adr/0012-secret-scan-on-every-pr.md) | Secret scan runs on every PR; the full check stays on milestone PRs (amends 0011) | Accepted |
+| [0013](docs/adr/0013-monthly-dependency-updates.md) | Automated dependency updates monthly, not weekly | Accepted |

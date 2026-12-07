@@ -72,7 +72,7 @@ Hosted CI minutes are a budget. CI is the independent confirmation at milestones
 - **A PR gets the `milestone` label when it** closes a phase of `docs/plan.md`, prepares a release, or changes dependencies or lockfiles, CI workflows, permissions, cryptography, authentication or release configuration. `make check` covers the whole tree, so a milestone run also verifies every unlabelled PR merged before it.
 - **Marking:** add the label when opening the PR (`gh pr create --label milestone`) or later in the GitHub UI; adding it starts CI. Create the label once per repository. Ask the owner when unsure whether a PR is a milestone.
 - **Releases** are cut only from a commit whose milestone CI run is green.
-- **Automated dependency updates** are grouped (one PR per ecosystem per run) and labelled `milestone` by their configuration, so they are always verified.
+- **Automated dependency updates** run monthly, grouped (one PR per ecosystem per run) and labelled `milestone` by their configuration, so they are always verified without a full run every week. A fix for a known vulnerability is its own milestone PR and does not wait for the schedule.
 - **Workflow shape** (every workflow; a skipped job uses no minutes):
 
   ```yaml

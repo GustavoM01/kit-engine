@@ -10,4 +10,4 @@ If the project has no code dependencies, write "Not applicable" and why.
 (Dependencies not listed yet.)
 <!-- /CUSTOMIZE -->
 
-**Policy:** versions resolved into the committed lockfile; CI installs from the lockfile only; automated updates propose upgrades weekly; a dependency audit checks the lockfile in CI; an update that adds permissions or network access needs an ADR.
+**Policy:** versions resolved into the committed lockfile; CI installs from the lockfile only; automated updates propose upgrades monthly, grouped and labelled `milestone`; a dependency audit checks the lockfile in CI; an update that adds permissions or network access needs an ADR.

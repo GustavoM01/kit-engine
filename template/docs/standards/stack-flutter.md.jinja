@@ -52,7 +52,7 @@ config/android-permissions.allowlist
 ## Permission and privacy audit (every Flutter app)
 
 - `config/android-permissions.allowlist` lists every permission the release APK may request. The permission budget standards decide what may be in it; each entry needs an accepted ADR.
-- `tool/check_android_permissions.sh`: `aapt2 dump permissions` on the release APK; fails on any permission not in the allowlist.
+- `tool/check_android_permissions.sh`: `aapt2 dump permissions` on the release APK; fails on any permission not in the allowlist. The audit builds the APK for one CPU type only (`flutter build apk --release --target-platform android-arm64`): the merged manifest, and so the permission list, is the same for every CPU type, and one build is several minutes faster.
 - `tool/check_ios_privacy.sh`: fails on any `NS*UsageDescription` not justified by an ADR, and on `NSAllowsArbitraryLoads` or `NSExceptionDomains`.
 - A release-only manifest overlay (`android/app/src/release/AndroidManifest.xml`) removes permissions merged in by plugins (`tools:node="remove"`) and sets `allowBackup="false"`, `fullBackupContent="false"`, `usesCleartextTraffic="false"`.
 - Both audits run in `make security` and CI. A dependency update that adds a permission fails CI.
@@ -80,6 +80,7 @@ Prefer the Dart SDK and first-party packages. Audit plugins for merged permissio
 ## Supply chain and CI
 
 - `pubspec.lock` committed; CI installs with `flutter pub get --enforce-lockfile`.
+- CI caches the pub cache and the Gradle caches (downloads, not build outputs), keyed on `pubspec.lock` and the Gradle files.
 - osv-scanner on `pubspec.lock`; Dependabot for `pub` and `github-actions`, monthly, grouped and labelled `milestone`; SBOM (SPDX) as a CI artifact.
 - Semgrep local rules (`.semgrep.yml`): no certificate bypass, no `Random()` for security, no logging of personal data, plus project rules.
 - Signing keys never in the repo; `.gitignore` covers keystores, `key.properties` and provisioning profiles. Release signing and store publishing are human steps.

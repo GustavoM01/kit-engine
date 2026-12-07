@@ -8,8 +8,9 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
-## v0.4.1
+## v0.5.0
 
+- CI speed (ADR 0014; no check removed): tools installed as pinned, checksum-verified binaries instead of compiled in CI; package and build downloads cached between runs (`docs/standards/base.md` CI usage, stack standards); Flutter permission audit builds the release APK for one CPU type (`docs/standards/stack-flutter.md`). Existing projects apply this in their own workflow and scripts.
 - Automated dependency updates are monthly instead of weekly, because each update PR costs a full milestone run (`docs/standards/base.md` CI usage, stack standards; new kits also in `docs/adr/0001-dependencies.md`). Existing projects: change the interval in `.github/dependabot.yml` and supersede the weekly clause of ADR 0001 (ADR 0013).
 
 ## v0.4.0

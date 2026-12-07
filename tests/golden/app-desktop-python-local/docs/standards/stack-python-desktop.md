@@ -81,7 +81,7 @@ From OWASP ASVS level 2, as it applies to a desktop app.
 
 ## Supply chain and CI
 
-- `uv.lock` committed, with hashes; CI installs with `uv sync --locked`.
+- `uv.lock` committed, with hashes; CI installs with `uv sync --locked`, with the `uv` download cache kept between runs.
 - `pip-audit` or osv-scanner on the lockfile; Dependabot for `uv` and `github-actions`, monthly, grouped and labelled `milestone`; SBOM (CycloneDX or SPDX) as a CI artifact.
 - Semgrep local rules (`.semgrep.yml`): no certificate bypass, no dangerous functions above, no `random` for security, no logging of secrets or personal data, plus project rules.
 - CI (milestone PRs) runs `make check` on every target operating system named in ADR 0100.

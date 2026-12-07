@@ -88,6 +88,8 @@ Hosted CI minutes are a budget. CI is the independent confirmation at milestones
   ```
 
 - **Keep runs cheap:** one workflow; `concurrency` per PR with `cancel-in-progress`; a job timeout; dependency caches; Linux runners unless a job needs another operating system (macOS and Windows runners use the included minutes faster).
+- **Tools as pinned binaries:** CI and `make setup` install scanners and other tools as released binaries or locked packages at a pinned version, verified against a checksum kept in the repository. Nothing is compiled from source in CI when a released build exists.
+- **Cache downloads:** the workflow caches package-manager and build-system downloads and the installed tools between runs, keyed on the lockfiles and the tool-version file, with the cache action pinned by commit SHA. Caches hold downloads only: no secrets, no build outputs, and the lockfile checks still run on a cache hit.
 
 ## Decisions (ADRs)
 

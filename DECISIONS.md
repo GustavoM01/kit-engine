@@ -17,3 +17,4 @@ Engine ADRs live in `docs/adr/`. Never edit an Accepted ADR; supersede it with a
 | [0011](docs/adr/0011-ci-on-milestone-prs.md) | CI runs only on PRs labelled `milestone` and on manual runs, in the engine and in kits | Accepted |
 | [0012](docs/adr/0012-secret-scan-on-every-pr.md) | Secret scan runs on every PR; the full check stays on milestone PRs (amends 0011) | Accepted |
 | [0013](docs/adr/0013-monthly-dependency-updates.md) | Automated dependency updates monthly, not weekly | Accepted |
+| [0014](docs/adr/0014-faster-ci-runs.md) | Faster full CI runs: pinned tool binaries, cached downloads, one-ABI permission audit | Accepted |

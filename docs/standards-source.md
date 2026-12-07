@@ -33,7 +33,7 @@ The standards every kit must carry. Templates in `base`, `nature/*`, `stack/*` a
 - **Exposure:** deployment files bind to private interfaces by default; nothing public unless chosen and recorded as an ADR.
 
 ## Developer experience
-- One task runner with the same verbs everywhere: `setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check` (runs all), `run`. `check` is what CI runs. CI runs on milestone PRs (label `milestone`) and manual runs only, to stay within hosted-minute limits; every PR passes `check` locally first.
+- One task runner with the same verbs everywhere: `setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check` (runs all), `run`. `check` is what CI runs. The full check runs on milestone PRs (label `milestone`) and manual runs only, to stay within hosted-minute limits; a short secret scan runs on every PR; every PR passes `check` locally first.
 - README explains the layers, the commands and how to pull template updates.
 
 ## Optional AI layer

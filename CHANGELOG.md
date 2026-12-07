@@ -8,6 +8,8 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+- CI usage: kits now tell projects to run CI only on PRs labelled `milestone` and on manual runs (`docs/standards/base.md` CI usage, `AGENTS.md`, kickoff prompt, stack standards; new kits also in `docs/plan.md`). No security check removed. After updating an existing project, change its workflow triggers once to match. Engine CI follows the same rule (ADR 0011).
+
 ## v0.2.0
 
 - New: `app_kind: desktop` and `stack/python-desktop` (standards file, ADR 0100, release-command denies).

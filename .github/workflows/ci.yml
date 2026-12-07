@@ -1,9 +1,10 @@
 name: ci
 
+# Runs only on PRs labelled `milestone` and on manual runs (ADR 0011).
 on:
   pull_request:
-  push:
-    branches: [main]
+    types: [opened, reopened, synchronize, labeled]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,6 +15,9 @@ concurrency:
 
 jobs:
   verify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.pull_request.labels.*.name, 'milestone')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

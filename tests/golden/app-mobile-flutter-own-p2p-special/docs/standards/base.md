@@ -9,7 +9,7 @@ Apply to every project. Nature, stack and capability standards add to these; the
 2. **Secure by default.** The security baseline below ships from day one.
 3. **DDD + Ports & Adapters** for all code, enforced by automated architecture tests.
 4. **Upgradable.** Template improvements arrive through `copier update` without clobbering project work.
-5. **Tested like software.** Every change is verified by `make check` in CI.
+5. **Tested like software.** Every change is verified by `make check` before its PR; CI repeats it on milestone PRs (see CI usage).
 6. **Simplest thing that works.** Add a variant, option or layer only for a concrete need.
 
 ## Architecture (when the project contains code)
@@ -59,8 +59,33 @@ Apply to every project. Nature, stack and capability standards add to these; the
 
 ## Developer experience
 
-- One task runner with the same verbs everywhere: `setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check` (runs all), `run`. `check` is what CI runs.
+- One task runner with the same verbs everywhere: `setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check` (runs all), `run`. `check` is what CI runs, on milestone PRs only (see CI usage).
 - `README.md` explains the layers, the commands and how to pull template updates.
+
+## CI usage
+
+Hosted CI minutes are a budget. CI is the independent confirmation at milestones, not the first run of every change.
+
+- **Every PR:** `make check` passes locally before the PR is opened, and the PR says so. Secret scanning also runs in pre-commit.
+- **CI runs only on milestone PRs:** pull requests that carry the `milestone` label, plus manual runs (`workflow_dispatch`). No `push` trigger, no scheduled trigger, no run on unlabelled PRs.
+- **A PR gets the `milestone` label when it** closes a phase of `docs/plan.md`, prepares a release, or changes dependencies or lockfiles, CI workflows, permissions, cryptography, authentication or release configuration. `make check` covers the whole tree, so a milestone run also verifies every unlabelled PR merged before it.
+- **Marking:** add the label when opening the PR (`gh pr create --label milestone`) or later in the GitHub UI; adding it starts CI. Create the label once per repository. Ask the owner when unsure whether a PR is a milestone.
+- **Releases** are cut only from a commit whose milestone CI run is green.
+- **Automated dependency updates** are grouped (one PR per ecosystem per run) and labelled `milestone` by their configuration, so they are always verified.
+- **Workflow shape** (every workflow; a skipped job uses no minutes):
+
+  ```yaml
+  on:
+    pull_request:
+      types: [opened, reopened, synchronize, labeled]
+    workflow_dispatch:
+
+  jobs:
+    check:
+      if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'milestone')
+  ```
+
+- **Keep runs cheap:** one workflow; `concurrency` per PR with `cancel-in-progress`; a job timeout; dependency caches; Linux runners unless a job needs another operating system (macOS and Windows runners use the included minutes faster).
 
 ## Decisions (ADRs)
 

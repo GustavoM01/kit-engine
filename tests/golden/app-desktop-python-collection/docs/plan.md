@@ -1,6 +1,6 @@
 # Plan
 
-Each phase ends with `make check` green in CI and its boxes ticked. Tasks are small PRs.
+Tasks are small PRs verified with `make check` locally. The last PR of each phase carries the `milestone` label, which runs CI; a phase ends with that run green and its boxes ticked.
 
 ## Phase 0: Confirm decisions
 
@@ -14,10 +14,10 @@ Each phase ends with `make check` green in CI and its boxes ticked. Tasks are sm
 - [ ] Project skeleton following the stack standards (`src/` layout, `pyproject.toml` with strict lint and type settings, `uv.lock`); lockfile committed.
 - [ ] Task runner verbs (`setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check`, `run`).
 - [ ] Architecture test with a self-test proving it catches a violation.
-- [ ] CI: SHA-pinned actions, read-only token, secret scan, dependency audit, SAST, SBOM; automated dependency updates; pre-commit.
+- [ ] CI: runs only on PRs labelled `milestone` and on manual runs (base standards, CI usage); SHA-pinned actions, read-only token, secret scan, dependency audit, SAST, SBOM; automated dependency updates (grouped, labelled `milestone`); pre-commit.
 - [ ] `.gitignore` for secrets, `.env.example` with fake values, `docs/data-inventory.md` complete.
 
-**AC:** CI green on an empty project; a domain file importing a framework makes `make arch` fail; a committed fake secret makes `make security` fail.
+**AC:** CI green on an empty project (milestone PR); an unlabelled PR starts no CI job; a domain file importing a framework makes `make arch` fail; a committed fake secret makes `make security` fail.
 
 <!-- CUSTOMIZE:plan-phases
 Add the feature phases after Phase 1 (usually 3-5), then a final "Release readiness" phase.

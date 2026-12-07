@@ -80,6 +80,6 @@ Prefer the Dart SDK and first-party packages. Audit plugins for merged permissio
 ## Supply chain and CI
 
 - `pubspec.lock` committed; CI installs with `flutter pub get --enforce-lockfile`.
-- osv-scanner on `pubspec.lock`; Dependabot for `pub` and `github-actions`, weekly; SBOM (SPDX) as a CI artifact.
+- osv-scanner on `pubspec.lock`; Dependabot for `pub` and `github-actions`, weekly, grouped and labelled `milestone`; SBOM (SPDX) as a CI artifact.
 - Semgrep local rules (`.semgrep.yml`): no certificate bypass, no `Random()` for security, no logging of personal data, plus project rules.
 - Signing keys never in the repo; `.gitignore` covers keystores, `key.properties` and provisioning profiles. Release signing and store publishing are human steps.

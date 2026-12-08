@@ -77,6 +77,8 @@ The first pairing creates adb's key pair in `~/.android/` (`adbkey`, `adbkey.pub
 
 **Finding the phone.** After pairing, the address is rarely needed: while Wireless debugging is on, the phone announces its connect port on the network (mDNS) and adb connects to paired phones it sees, so `adb devices` lists it as `adb-<id>._adb-tls-connect._tcp`. `make phone` without `PHONE` uses that one device; if adb lists none, it connects to the single `_adb-tls-connect._tcp` entry in `adb mdns services`. With no phone, or more than one, it stops and asks for `PHONE=<ip>:<connect-port>` from the Wireless debugging screen (some routers block mDNS; `adb mdns check` tells whether discovery works). No new pairing is needed when the port changes.
 
+**Before each build** `make phone` stops if `~/.android/debug.keystore` is missing (the build would silently create a new key that the phone refuses). On Windows without `make` or bash, the same steps (key check, finding the phone, build, `adb install -r`, never uninstall) can live in a PowerShell script, `tool/phone.ps1`, started by `phone.cmd`; `make phone` then calls it on Windows.
+
 **Each test build.** `make phone` (or `make phone PHONE=<ip>:<connect-port>` when discovery fails), or from the Gradle project folder:
 
 ```powershell

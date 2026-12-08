@@ -8,6 +8,10 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+## v0.6.0
+
+- Flutter: debug builds on a phone over Wi-Fi with Android Wireless debugging, new `make phone-pair` and `make phone` verbs, rules for the adb private key and the phone address (`docs/standards/stack-flutter.md`); `.claude/settings.json` denies reading `adbkey`. Existing projects add the two verbs to their Makefile and `adbkey`, `.phone.local` to `.gitignore` (ADR 0015).
+
 ## v0.5.0
 
 - CI speed (ADR 0014; no check removed): tools installed as pinned, checksum-verified binaries instead of compiled in CI; package and build downloads cached between runs (`docs/standards/base.md` CI usage, stack standards); Flutter permission audit builds the release APK for one CPU type (`docs/standards/stack-flutter.md`). Existing projects apply this in their own workflow and scripts.

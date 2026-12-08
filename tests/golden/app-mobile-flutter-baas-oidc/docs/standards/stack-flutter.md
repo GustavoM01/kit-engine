@@ -48,6 +48,25 @@ config/android-permissions.allowlist
 | `make security` | gitleaks, osv-scanner on `pubspec.lock`, semgrep (local rules, metrics off), permission and privacy audits |
 | `make check` | all of the above; identical to CI |
 | `make run` | `flutter run` on a device or emulator |
+| `make phone-pair` | once per computer and phone: `adb pair` with the code from the phone's Wireless debugging screen |
+| `make phone` | `adb connect $(PHONE)`, then `flutter run -d $(PHONE)`: debug build on the phone over Wi-Fi |
+
+## Debug builds on a phone over Wi-Fi (Android)
+
+Android Wireless debugging installs and runs debug builds on a real phone without a cable. The commands are the same in PowerShell and bash.
+
+1. On the phone: Developer options, turn on **Wireless debugging**. Phone and computer must be on the same trusted network.
+2. Pair once per computer: Wireless debugging, **Pair device with pairing code**, then `make phone-pair` (or `adb pair <ip>:<pairing-port>`) and type the six-digit code. adb creates its key pair in `~/.android/` (`adbkey`, `adbkey.pub`) the first time; the phone trusts that key from then on, so later sessions need no code.
+3. Each session: read the IP address and port on the Wireless debugging screen (the port changes whenever Wireless debugging restarts; `adb mdns services` lists it), then `make phone PHONE=<ip>:<port>`. `flutter install --debug -d <ip>:<port>` installs without starting a session.
+
+Rules:
+
+- Debug builds only. Release builds, the upload key and store uploads stay human steps (Supply chain and CI).
+- `~/.android/adbkey` is a private key: anyone holding it can open a shell on every phone that trusts it while Wireless debugging is on. It stays in `~/.android/` on the developer's computer, never in the repository, a shared drive, CI or a chat. If it leaks or a computer is retired: on the phone, Developer options, **Revoke USB debugging authorisations**.
+- `~/.android/debug.keystore` signs debug builds. Keep the same one so installs update the app in place; it is never used for release.
+- Turn Wireless debugging off when done and on untrusted networks (Android also turns it off when the phone changes network).
+- The phone's address is passed on the command line or kept in an ignored local file (`.phone.local`); it is not committed.
+- iOS: Xcode can pair a device over the network the same way (Window, Devices and Simulators, Connect via network); same rules for keys and profiles.
 
 ## Permission and privacy audit (every Flutter app)
 
@@ -83,4 +102,4 @@ Prefer the Dart SDK and first-party packages. Audit plugins for merged permissio
 - CI caches the pub cache and the Gradle caches (downloads, not build outputs), keyed on `pubspec.lock` and the Gradle files.
 - osv-scanner on `pubspec.lock`; Dependabot for `pub` and `github-actions`, monthly, grouped and labelled `milestone`; SBOM (SPDX) as a CI artifact.
 - Semgrep local rules (`.semgrep.yml`): no certificate bypass, no `Random()` for security, no logging of personal data, plus project rules.
-- Signing keys never in the repo; `.gitignore` covers keystores, `key.properties` and provisioning profiles. Release signing and store publishing are human steps.
+- Signing keys never in the repo; `.gitignore` covers keystores, `key.properties`, `adbkey`, `.phone.local` and provisioning profiles. Release signing and store publishing are human steps.

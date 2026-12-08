@@ -54,8 +54,9 @@ Where each item of [standards-source.md](standards-source.md) lives in the templ
 | Standard | Template |
 |---|---|
 | Short agent rules file | `AGENTS.md` (agent-neutral, ADR 0006), `CLAUDE.md` pointer |
-| Settings denying secrets and deploy commands | `.claude/settings.json` (flutter, kotlin-android and python-desktop add release commands) |
-| Skills (`spec-to-pr`, `security-review`, `release-checklist`), secret-blocking hook | Not yet: add when a project needs them (simplest thing that works) |
+| Settings denying secrets, remote shells and deploy commands | `.claude/settings.json` (flutter, kotlin-android and python-desktop add release commands) |
+| Secret-blocking hook | `.claude/hooks/block-secrets.sh`, wired in `.claude/settings.json` (ADR 0016) |
+| Skills (`spec-to-pr`, `security-review`, `release-checklist`) | Not yet: add when a project needs them (simplest thing that works) |
 | Absence must not change build/run | Hard rule 1; kits are docs only (ADR 0005) |
 
 ## Type catalog

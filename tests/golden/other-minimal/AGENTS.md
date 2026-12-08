@@ -50,4 +50,4 @@ Create the verbs in the first implementation phase, then keep them stable. The s
 
 ## This kit
 
-This repository was generated from the kit engine. Template-owned files (this file, `CLAUDE.md`, `docs/standards/`, `.claude/settings.json`, `SECURITY.md`, the PR and ADR templates) are updated with `copier update`; everything else belongs to the project. A file that does not apply says "Not applicable" instead of being deleted, because updates recreate deleted project files.
+This repository was generated from the kit engine. Template-owned files (this file, `CLAUDE.md`, `docs/standards/`, `.claude/settings.json`, `.claude/hooks/`, `SECURITY.md`, the PR and ADR templates) are updated with `copier update`; everything else belongs to the project. A file that does not apply says "Not applicable" instead of being deleted, because updates recreate deleted project files.

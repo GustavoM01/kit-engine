@@ -35,6 +35,7 @@ REQUIRED_BASE = (
     "SECURITY.md",
     "DECISIONS.md",
     ".claude/settings.json",
+    ".claude/hooks/block-secrets.sh",
     ".github/pull_request_template.md",
     "docs/standards/hard-rules.md",
     "docs/standards/base.md",

@@ -18,11 +18,11 @@ Where each item of [standards-source.md](standards-source.md) lives in the templ
 
 | Standard | Template |
 |---|---|
-| Layers and inward dependency rule | `docs/standards/base.md`; flutter: `docs/standards/stack-flutter.md` (Layer rules); python-desktop: `docs/standards/stack-python-desktop.md` (Layer rules) |
+| Layers and inward dependency rule | `docs/standards/base.md`; flutter: `docs/standards/stack-flutter.md` (Layer rules); kotlin-android: `docs/standards/stack-kotlin-android.md` (Layer rules); python-desktop: `docs/standards/stack-python-desktop.md` (Layer rules) |
 | Domain, application, adapters, bootstrap responsibilities | `docs/standards/base.md`; app: `docs/standards/nature-app.md` |
 | Bounded contexts | `docs/standards/base.md`; app: `nature-app.md`, `docs/architecture.md` slot |
 | Ubiquitous language, `docs/glossary.md` | `docs/standards/base.md`, `docs/glossary.md` slot |
-| Architecture test + fakes for every outbound port | `docs/standards/base.md`; flutter: `stack-flutter.md`; `docs/plan.md` Phase 1 |
+| Architecture test + fakes for every outbound port | `docs/standards/base.md`; flutter: `stack-flutter.md`; kotlin-android: `stack-kotlin-android.md`; `docs/plan.md` Phase 1 |
 | Light form for research/data | `docs/standards/base.md` (Architecture) |
 
 ## Security baseline
@@ -30,10 +30,10 @@ Where each item of [standards-source.md](standards-source.md) lives in the templ
 | Standard | Template |
 |---|---|
 | Secrets: `.gitignore`, `.env.example` fake values, secret scanning | `docs/standards/base.md` (Secrets), hard rule 3, `docs/plan.md` Phase 1, `.claude/settings.json` denies |
-| Supply chain: lockfiles, audit, automated updates, SBOM, pinned actions/images, justified deps | `docs/standards/base.md` (Supply chain), `docs/adr/0001-dependencies.md`; flutter: `stack-flutter.md` (Supply chain and CI); python-desktop: `stack-python-desktop.md` (Supply chain and CI) |
+| Supply chain: lockfiles, audit, automated updates, SBOM, pinned actions/images, justified deps | `docs/standards/base.md` (Supply chain), `docs/adr/0001-dependencies.md`; flutter: `stack-flutter.md` (Supply chain and CI); kotlin-android: `stack-kotlin-android.md` (Supply chain and CI); python-desktop: `stack-python-desktop.md` (Supply chain and CI) |
 | CI hardening: least privilege, no secrets to forks, SAST, hardened containers | `docs/standards/base.md` (CI hardening) |
 | Application: input validation, parameterized queries, authn/authz deny by default, headers/rate/size limits, no sensitive logs, TLS | app: `docs/standards/nature-app.md` (Application security baseline); capabilities `backend-own`, `auth-oidc`, `sync-server` |
-| Mobile: secure storage for tokens, no embedded third-party keys, certificate validation, MASVS | app: `nature-app.md`; flutter: `stack-flutter.md` (MASVS items); `capability-auth-*` |
+| Mobile: secure storage for tokens, no embedded third-party keys, certificate validation, MASVS | app: `nature-app.md`; flutter: `stack-flutter.md` (MASVS items); kotlin-android: `stack-kotlin-android.md` (MASVS items); `capability-auth-*` |
 | Desktop: applicable ASVS L2 items (credential store, no dangerous functions, no listening sockets, run-time code loading) | app: `nature-app.md`; python-desktop: `stack-python-desktop.md` (Desktop security items) |
 | Web/backend: ASVS L2 | app: `nature-app.md`; `capability-backend-own.md`, `capability-auth-oidc.md` |
 | Process: threat model, ADRs, `SECURITY.md`, PR template with security impact | `docs/standards/base.md` (Process), `docs/threat-model.md` slot, `docs/adr/template.md`, `SECURITY.md`, `.github/pull_request_template.md` |
@@ -45,7 +45,7 @@ Where each item of [standards-source.md](standards-source.md) lives in the templ
 
 | Standard | Template |
 |---|---|
-| Same task-runner verbs everywhere; `check` = CI | `AGENTS.md` (Commands), `docs/standards/base.md`; flutter: `stack-flutter.md` (Make verbs); python-desktop: `stack-python-desktop.md` (Make verbs) |
+| Same task-runner verbs everywhere; `check` = CI | `AGENTS.md` (Commands), `docs/standards/base.md`; flutter: `stack-flutter.md` (Make verbs); kotlin-android: `stack-kotlin-android.md` (Make verbs); python-desktop: `stack-python-desktop.md` (Make verbs) |
 | Full CI only on milestone PRs and manual runs; secret scan on every PR | `docs/standards/base.md` (CI usage), `AGENTS.md` (Working rules), `docs/plan.md` Phase 1, `docs/kickoff-prompt.md` |
 | README explains layers, commands, template updates | `README.md` |
 
@@ -54,7 +54,7 @@ Where each item of [standards-source.md](standards-source.md) lives in the templ
 | Standard | Template |
 |---|---|
 | Short agent rules file | `AGENTS.md` (agent-neutral, ADR 0006), `CLAUDE.md` pointer |
-| Settings denying secrets and deploy commands | `.claude/settings.json` (flutter and python-desktop add release commands) |
+| Settings denying secrets and deploy commands | `.claude/settings.json` (flutter, kotlin-android and python-desktop add release commands) |
 | Skills (`spec-to-pr`, `security-review`, `release-checklist`), secret-blocking hook | Not yet: add when a project needs them (simplest thing that works) |
 | Absence must not change build/run | Hard rule 1; kits are docs only (ADR 0005) |
 
@@ -62,6 +62,6 @@ Where each item of [standards-source.md](standards-source.md) lives in the templ
 
 | Type | Template |
 |---|---|
-| mobile (local-first default, pure domain, storage/network as adapters) | app + flutter; `capability-backend-none.md` is the default backend |
+| mobile (local-first default, pure domain, storage/network as adapters) | app + flutter or kotlin-android (Android only); `capability-backend-none.md` is the default backend |
 | desktop (pure domain, UI toolkit, storage and network as adapters) | app + python-desktop |
 | backend, web, research, data | Not in the catalog yet (kit engine plan, Phase 4) |

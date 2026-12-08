@@ -25,6 +25,7 @@ _exclude:
     /docs/standards/nature-app.md
     /docs/requirements.md
     /docs/architecture.md
+    /docs/look-and-design.md
     {% endif %}
   - |
     {% if nature != 'app' or stack != 'flutter' %}
@@ -122,9 +123,12 @@ _skip_if_exists:
   - docs/threat-model.md
   - docs/data-inventory.md
   - docs/adr/0001-dependencies.md
+  - docs/overview.md
+  - docs/backlog.md
   # nature/app
   - docs/requirements.md
   - docs/architecture.md
+  - docs/look-and-design.md
   # stack/flutter
   - docs/adr/0100-flutter.md
   # stack/kotlin-android

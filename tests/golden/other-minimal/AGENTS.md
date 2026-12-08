@@ -48,6 +48,15 @@ Create the verbs in the first implementation phase, then keep them stable. The s
 - Use the terms in `docs/glossary.md` in code names.
 - When unsure about security, data handling or an irreversible action: stop and ask.
 
+## Living docs
+
+Project-owned docs describe the project as it is, for the owner rather than for agents: [docs/overview.md](docs/overview.md) (what it does, version, date, facts) and [docs/backlog.md](docs/backlog.md) (every idea not built yet). They stay as skeletons until the maturity point.
+
+- **Maturity point:** the end of the first feature phase that gives a usable build (installable or runnable end to end), or earlier if the owner asks. Fill all of them then, from the code and the existing docs, in one unlabelled docs PR.
+- **Keep them current:** update the overview in the PR that closes each later phase or release; update the backlog whenever an idea is raised, moves into `docs/plan.md` or is dropped.
+- **Versions:** each doc has its own version `MAJOR.MINOR` in its header, plus a dated row in its Doc history table. MINOR for additions and changes; MAJOR for a redesign, a rewrite or a major release. The overview also names the project version it describes.
+- **Published copy:** where the agent can publish artifacts (for example Claude artifacts), publish each doc as one artifact named "Example Project overview", "Example Project idea backlog"; on each update republish the same artifact as a new version instead of creating another, and keep its link in the doc header. If one already exists under another name, keep using it. The repository file stays the source of truth. No secrets, keys or personal data in either.
+
 ## This kit
 
 This repository was generated from the kit engine. Template-owned files (this file, `CLAUDE.md`, `docs/standards/`, `.claude/settings.json`, `.claude/hooks/`, `SECURITY.md`, the PR and ADR templates) are updated with `copier update`; everything else belongs to the project. A file that does not apply says "Not applicable" instead of being deleted, because updates recreate deleted project files.

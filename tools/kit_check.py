@@ -46,6 +46,8 @@ REQUIRED_BASE = (
     "docs/glossary.md",
     "docs/threat-model.md",
     "docs/data-inventory.md",
+    "docs/overview.md",
+    "docs/backlog.md",
     "docs/kickoff-prompt.md",
     "docs/customize-prompt.md",
     "docs/adr/template.md",
@@ -55,6 +57,7 @@ REQUIRED_BY_ANSWER: dict[tuple[str, str], tuple[str, ...]] = {
         "docs/standards/nature-app.md",
         "docs/requirements.md",
         "docs/architecture.md",
+        "docs/look-and-design.md",
     ),
     ("stack", "flutter"): (
         "docs/standards/stack-flutter.md",

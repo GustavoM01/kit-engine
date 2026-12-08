@@ -49,7 +49,7 @@ Each kit gets the report, then the update. Kits whose update would delete files 
 
 ## What never changes on update
 
-Project-owned files: `README.md`, `DECISIONS.md`, `docs/brief.md`, `docs/project-rules.md`, `docs/plan.md`, `docs/requirements.md`, `docs/architecture.md`, `docs/glossary.md`, `docs/open-questions.md`, `docs/threat-model.md`, `docs/data-inventory.md`, `docs/dpia.md` and the ADRs in `docs/adr/` (except `template.md`). They also do not receive new template guidance: compare with a fresh kit (`make new`) if you want it. A deleted project-owned file comes back on the next update; write "Not applicable" instead of deleting it.
+Project-owned files: `README.md`, `DECISIONS.md`, `docs/brief.md`, `docs/project-rules.md`, `docs/plan.md`, `docs/requirements.md`, `docs/architecture.md`, `docs/glossary.md`, `docs/open-questions.md`, `docs/threat-model.md`, `docs/data-inventory.md`, `docs/dpia.md`, `docs/overview.md`, `docs/backlog.md`, `docs/look-and-design.md` and the ADRs in `docs/adr/` (except `template.md`). They also do not receive new template guidance: compare with a fresh kit (`make new`) if you want it. A deleted project-owned file comes back on the next update; write "Not applicable" instead of deleting it.
 
 ## Releasing a template version (engine maintainers)
 

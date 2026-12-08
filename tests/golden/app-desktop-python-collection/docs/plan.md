@@ -23,6 +23,7 @@ Tasks are small PRs verified with `make check` locally. The last PR of each phas
 Add the feature phases after Phase 1 (usually 3-5), then a final "Release readiness" phase.
 Each phase: "## Phase N: Name (requirement ids)", 2-5 task checkboxes small enough for one PR each, and an "**AC:**" line with observable acceptance criteria.
 Order by risk and dependency: core domain first, integrations later. Include threat-model updates in the phases that change data flows.
+End the first feature phase that gives a usable build with a task "Living docs: overview, backlog, look and design (AGENTS.md)".
 -->
 (Feature phases not written yet.)
 <!-- /CUSTOMIZE -->

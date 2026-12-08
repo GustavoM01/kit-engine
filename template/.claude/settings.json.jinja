@@ -28,6 +28,7 @@
       "Bash(fastlane:*)"
 {%- endif %}
 {%- if nature == "app" and stack == "kotlin-android" %},
+      "Read(**/adbkey)",
       "Bash(./gradlew bundleRelease:*)",
       "Bash(./gradlew publishBundle:*)",
       "Bash(./gradlew publishReleaseBundle:*)",

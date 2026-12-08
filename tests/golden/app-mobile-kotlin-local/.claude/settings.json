@@ -21,6 +21,7 @@
       "Bash(git push -f:*)",
       "Bash(git push origin main:*)",
       "Bash(gh release create:*)",
+      "Read(**/adbkey)",
       "Bash(./gradlew bundleRelease:*)",
       "Bash(./gradlew publishBundle:*)",
       "Bash(./gradlew publishReleaseBundle:*)",

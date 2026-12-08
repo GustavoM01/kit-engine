@@ -55,6 +55,44 @@ An existing project may keep its own package names when ADR 0100 maps them to th
 | `make security` | gitleaks, osv-scanner on the Gradle lockfiles, semgrep (local rules, metrics off), permission audit |
 | `make check` | all of the above plus `./gradlew assembleDebug`; identical to CI |
 | `make run` | `./gradlew installDebug` on a connected device or emulator |
+| `make phone-pair` | once per computer and phone: `adb pair $(PAIR)` with the code from the phone's Wireless debugging screen |
+| `make phone` | `adb connect $(PHONE)`, `./gradlew assembleDebug`, `adb -s $(PHONE) install -r`: test build on the phone over Wi-Fi |
+
+## Test builds on a phone over Wi-Fi (before release)
+
+Until the first store release, test builds go to real phones over Wi-Fi with Android Wireless debugging, as debug builds signed with one shared debug key. A new build installs over the old one and keeps the app's data only when **both** hold: same signing key, and a `versionCode` not lower than the installed one. Breaking either forces an uninstall, which deletes the app's data (and with backups off, as the MASVS items require, nothing brings it back).
+
+**Version code.** Every build, local or CI, gets a `versionCode` that only grows: derived from the build time (for example minutes since a fixed date) unless the environment sets one. A constant local value (such as `1`) makes every local install a "downgrade" once a CI build is on the phone. Release builds may use a fixed scheme chosen in an ADR at the store release.
+
+**One debug key, backed up.** The Android SDK creates the debug key in `~/.android/debug.keystore` (Windows: `%USERPROFILE%\.android\debug.keystore`). If CI builds APKs for phones, it signs them with the same file, stored base64-encoded as a CI secret (for example `DEBUG_KEYSTORE_BASE64`) and decoded into `~/.android/` before the build; CI checks the alias and fails on a bad value. A CI secret cannot be read back, so it is not a backup: keep a copy of `debug.keystore` in a private backup (password manager or encrypted drive) and copy it to `~/.android/` on any new computer before its first build. Its password is public, so it never signs a store upload.
+
+**Pair once per computer and phone.** On the phone: Developer options, turn on **Wireless debugging**, tap **Pair device with pairing code**. Phone and computer on the same trusted network. The pairing dialog shows its own IP address and **pairing port**; the main Wireless debugging screen shows a different **connect port**. Both ports change whenever Wireless debugging is turned off and on. Pair with `make phone-pair PAIR=<ip>:<pairing-port>`, or:
+
+```powershell
+$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"   # macOS/Linux: adb
+& $adb pair <ip>:<pairing-port>        # then type the six-digit code
+```
+
+The first pairing creates adb's key pair in `~/.android/` (`adbkey`, `adbkey.pub`); the phone trusts it from then on, so later sessions skip pairing.
+
+**Each test build.** Read the IP address and connect port on the Wireless debugging screen (`adb mdns services` also lists it). Then `make phone PHONE=<ip>:<connect-port>`, or from the Gradle project folder:
+
+```powershell
+& $adb connect <ip>:<connect-port>
+.\gradlew.bat assembleDebug
+& $adb -s <ip>:<connect-port> install -r app\build\outputs\apk\debug\app-debug.apk
+```
+
+**Which build is installed:** `& $adb -s <ip>:<connect-port> shell dumpsys package <applicationId> | Select-String versionCode,versionName` (macOS/Linux: `grep -E 'versionCode|versionName'`).
+
+**A CI build:** milestone runs upload the debug APK as an artifact (kept a few days). Download it from the run's page (Actions, the run, Artifacts) or with `gh run download <run-id> -n <artifact-name>`, then `adb -s <ip>:<connect-port> install -r <file>.apk`. It installs over a local build only if signed with the same debug key and its `versionCode` is not lower.
+
+Rules:
+
+- `debug.keystore` and `adbkey` stay in `~/.android/` and a private backup: never in the repository, a shared drive or a chat (the CI secret above is the one exception for the keystore). `adbkey` lets anyone holding it open a shell on every phone that trusts it while Wireless debugging is on; if it leaks or a computer is retired, on the phone: Developer options, **Revoke USB debugging authorisations**.
+- Turn Wireless debugging off when done and on untrusted networks.
+- The phone's address is passed on the command line or kept in an ignored local file (`.phone.local`, one line `PHONE=<ip>:<port>`); it is not committed.
+- `make phone` must not uninstall the app; if an install fails with a signature or downgrade error, stop and fix the key or version code instead.
 
 ## Permission audit (every Android app)
 
@@ -92,4 +130,4 @@ Prefer the Android SDK and AndroidX. Audit libraries for merged permissions, nat
 - osv-scanner on the Gradle lockfiles; Dependabot for `gradle` and `github-actions`, monthly, grouped and labelled `milestone`; SBOM (CycloneDX or SPDX) as a CI artifact.
 - Semgrep local rules (`.semgrep.yml`): no certificate bypass, no `java.util.Random` for security, no logging of personal data, plus project rules.
 - Debug APKs from CI are signed with a debug key only; a shared debug keystore, if used so builds update in place, is a CI secret, never a file in the repo.
-- Signing keys never in the repo; `.gitignore` covers keystores, `key.properties` and `local.properties`. Release signing and store publishing are human steps.
+- Signing keys never in the repo; `.gitignore` covers keystores, `key.properties`, `local.properties`, `adbkey` and `.phone.local`. Release signing and store publishing are human steps.

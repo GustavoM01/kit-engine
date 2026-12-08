@@ -47,7 +47,7 @@ Where each item of [standards-source.md](standards-source.md) lives in the templ
 |---|---|
 | Same task-runner verbs everywhere; `check` = CI | `AGENTS.md` (Commands), `docs/standards/base.md`; flutter: `stack-flutter.md` (Make verbs); kotlin-android: `stack-kotlin-android.md` (Make verbs); python-desktop: `stack-python-desktop.md` (Make verbs) |
 | Full CI only on milestone PRs and manual runs; secret scan on every PR | `docs/standards/base.md` (CI usage), `AGENTS.md` (Working rules), `docs/plan.md` Phase 1, `docs/kickoff-prompt.md` |
-| Debug builds on a real device without a cable; device keys stay local | flutter: `stack-flutter.md` (Test builds on a phone over Wi-Fi), `.claude/settings.json` |
+| Debug builds on a real device without a cable; device keys stay local | flutter: `stack-flutter.md`; kotlin-android: `stack-kotlin-android.md` (Test builds on a phone over Wi-Fi), `.claude/settings.json` |
 | README explains layers, commands, template updates | `README.md` |
 
 ## Optional AI layer

@@ -35,6 +35,7 @@ REQUIRED_BASE = (
     "SECURITY.md",
     "DECISIONS.md",
     ".claude/settings.json",
+    ".claude/hooks/block-secrets.sh",
     ".github/pull_request_template.md",
     "docs/standards/hard-rules.md",
     "docs/standards/base.md",
@@ -58,6 +59,10 @@ REQUIRED_BY_ANSWER: dict[tuple[str, str], tuple[str, ...]] = {
     ("stack", "flutter"): (
         "docs/standards/stack-flutter.md",
         "docs/adr/0100-flutter.md",
+    ),
+    ("stack", "kotlin-android"): (
+        "docs/standards/stack-kotlin-android.md",
+        "docs/adr/0100-kotlin-android.md",
     ),
     ("stack", "python-desktop"): (
         "docs/standards/stack-python-desktop.md",

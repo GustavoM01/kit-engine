@@ -18,6 +18,9 @@
 {%- if nature == "app" and stack == "flutter" %}{% set slots = slots + [
   ("docs/adr/0100-flutter.md", "flutter-context", "why Flutter fits this project's users and team"),
 ] %}{% endif -%}
+{%- if nature == "app" and stack == "kotlin-android" %}{% set slots = slots + [
+  ("docs/adr/0100-kotlin-android.md", "kotlin-android-context", "why native Android fits this project, pinned versions, where the Gradle project lives"),
+] %}{% endif -%}
 {%- if nature == "app" and stack == "python-desktop" %}{% set slots = slots + [
   ("docs/adr/0100-python-desktop.md", "python-desktop-context", "why Python on the desktop fits this project, target operating systems, UI toolkit"),
 ] %}{% endif -%}

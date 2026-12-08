@@ -8,6 +8,10 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+## v0.8.0
+
+- Flutter and Kotlin Android: `make phone` finds the paired phone by itself over mDNS (`PHONE` only when discovery fails), stops if `debug.keystore` is missing, never uninstalls, may call a PowerShell script on Windows, and test installs no longer use `flutter run --release` or `flutter install`; pairing versus connect ports and the phone's Paired devices list for Flutter too; new rules for installs started by an agent on the build computer (pull, build, install merged code with locked dependencies; no code changes there; ask before each install) and for allowing Wireless debugging only on the owner's networks (`docs/standards/stack-flutter.md`, `docs/standards/stack-kotlin-android.md`). Existing projects update their `make phone` recipe (ADR 0019).
+
 ## v0.7.0
 
 - Kotlin Android: test builds on a phone over Wi-Fi with Android Wireless debugging, PowerShell commands, new `make phone-pair` and `make phone` verbs, separate pairing and connect ports, checking the installed build and installing a CI APK; `versionCode` must only grow for local and CI builds; one debug keystore shared by local builds and CI, with a private backup (`docs/standards/stack-kotlin-android.md`); `.claude/settings.json` denies reading `adbkey`. Existing projects add the two verbs, the version-code rule and `adbkey`, `.phone.local` to `.gitignore` (ADR 0018).

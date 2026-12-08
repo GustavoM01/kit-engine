@@ -48,8 +48,8 @@ config/android-permissions.allowlist
 | `make security` | gitleaks, osv-scanner on `pubspec.lock`, semgrep (local rules, metrics off), permission and privacy audits |
 | `make check` | all of the above; identical to CI |
 | `make run` | `flutter run` on a device or emulator |
-| `make phone-pair` | once per computer and phone: `adb pair` with the code from the phone's Wireless debugging screen |
-| `make phone` | `adb connect $(PHONE)`, `flutter build apk --release`, `adb -s $(PHONE) install -r`: test build on the phone over Wi-Fi, signed with the debug key |
+| `make phone-pair` | once per computer and phone: `adb pair $(PAIR)` with the code from the phone's Wireless debugging screen |
+| `make phone` | finds the paired phone (or `adb connect $(PHONE)`), `flutter build apk --release`, `adb -s <phone> install -r`: test build on the phone over Wi-Fi, signed with the debug key; never uninstalls |
 
 ## Test builds on a phone over Wi-Fi (Android, before release)
 
@@ -63,31 +63,39 @@ Until the first store release, test builds go to real phones over Wi-Fi with And
   -storepass android -keypass android
 ```
 
-**Pair once per computer and phone.** On the phone: Developer options, turn on **Wireless debugging**, **Pair device with pairing code**. Phone and computer on the same trusted network. Then `make phone-pair`, or:
+**Pair once per computer and phone.** On the phone: Developer options, turn on **Wireless debugging**, tap **Pair device with pairing code**. Phone and computer on the same trusted network. The pairing dialog shows its own IP address and **pairing port**; the main Wireless debugging screen shows a different **connect port**. Both ports change whenever Wireless debugging is turned off and on. Pair with `make phone-pair PAIR=<ip>:<pairing-port>`, or:
 
 ```powershell
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"   # macOS/Linux: adb
-& $adb pair <ip>:<pairing-port> <code>
+& $adb pair <ip>:<pairing-port>        # then type the six-digit code
 ```
 
-The first pairing creates adb's own key pair in `~/.android/` (`adbkey`, `adbkey.pub`); the phone trusts it from then on, so later sessions need no code.
+The first pairing creates adb's own key pair in `~/.android/` (`adbkey`, `adbkey.pub`); the phone trusts it from then on, so later sessions need no code. The phone lists each paired computer under Wireless debugging, **Paired devices**.
 
-**Each test build.** Read the IP address and port on the Wireless debugging screen (the port changes whenever Wireless debugging restarts; `adb mdns services` lists it). Bump the `+N` build number in `pubspec.yaml` so builds can be told apart (Android refuses a lower one). Then `make phone PHONE=<ip>:<port>`, or:
+**Finding the phone.** After pairing, the address is rarely needed: while Wireless debugging is on, the phone announces its connect port on the network (mDNS) and adb connects to paired phones it sees, so `adb devices` lists it as `adb-<id>._adb-tls-connect._tcp`. `make phone` without `PHONE` uses that one device; if adb lists none, it connects to the single `_adb-tls-connect._tcp` entry in `adb mdns services`. With no phone, or more than one, it stops and asks for `PHONE=<ip>:<connect-port>` from the Wireless debugging screen (some routers block mDNS; `adb mdns check` tells whether discovery works). No new pairing is needed when the port changes.
+
+**Before each build** `make phone` stops if `~/.android/debug.keystore` is missing (the build would silently create a new key that the phone refuses). On Windows without `make` or bash, the same steps (key check, finding the phone, build, `adb install -r`, never uninstall) can live in a PowerShell script, `tool/phone.ps1`, started by `phone.cmd`; `make phone` then calls it on Windows.
+
+**Each test build.** Bump the `+N` build number in `pubspec.yaml` so builds can be told apart (Android refuses a lower one). Then `make phone` (or `make phone PHONE=<ip>:<connect-port>` when discovery fails), or:
 
 ```powershell
-& $adb connect <ip>:<port>
+& $adb devices                          # the paired phone, found by mDNS
+& $adb connect <ip>:<connect-port>      # only if it is not listed
 flutter build apk --release <project build flags, e.g. --dart-define-from-file>
-& $adb -s <ip>:<port> install -r build\app\outputs\flutter-apk\app-release.apk
+& $adb -s <phone> install -r build\app\outputs\flutter-apk\app-release.apk
 ```
 
-For a debugging session with hot reload instead: `flutter run -d <ip>:<port>`.
+For a debugging session with hot reload instead: `flutter run -d <phone>`. Test installs never use `flutter run --release` or `flutter install`: when the installed app was signed with another key, they uninstall it first, which deletes its data without asking.
+
+**Installs started by an agent.** When an agent drives the build computer (for example a remote session on the owner's computer asked to "install"), that computer only pulls, builds and installs: it checks out the default branch (or a branch the owner names), `git pull --ff-only`, installs dependencies only as locked (`flutter pub get --enforce-lockfile`), runs `make phone` and reports the result. It never edits, commits or pushes code there, so every install is a commit already on GitHub. It asks the owner before each install, because a new build replaces the app on the phone. Build scripts and dependencies run with the computer's access, including adb's access to the phone, which is why only reviewed, merged code is built there.
 
 Rules:
 
 - The debug key is for test builds only: its password is public, so it never signs a store upload. The store release uses an upload key created then, outside the repository (Supply chain and CI). That switch needs one uninstall on each test phone, which deletes the app's local data, and the upload and store signing keys' fingerprints must then be registered with the same services.
 - `debug.keystore` and `adbkey` stay in `~/.android/` and a private backup: never in the repository, a shared drive, CI or a chat. The debug keystore's password is public, so the file is the only protection. `adbkey` lets anyone holding it open a shell on every phone that trusts it while Wireless debugging is on; if it leaks or a computer is retired, on the phone: Developer options, **Revoke USB debugging authorisations**.
-- Turn Wireless debugging off when done and on untrusted networks (Android also turns it off when the phone changes network).
-- The phone's address is passed on the command line or kept in an ignored local file (`.phone.local`); it is not committed.
+- Turn Wireless debugging off when done and on untrusted networks. Android asks before allowing it on each network; allow only your own (newer Android versions turn it back on by themselves on networks you allowed). To remove one computer: **Paired devices**, the computer, **Forget**.
+- The phone's address is passed on the command line or kept in an ignored local file (`.phone.local`, one line `PHONE=<ip>:<port>`); it is not committed.
+- `make phone` must not uninstall the app; if an install fails with a signature or downgrade error, stop and fix the key or build number instead.
 - iOS: until TestFlight, Xcode installs development builds over the network (Window, Devices and Simulators, Connect via network). Certificates and profiles stay out of the repository.
 
 ## Permission and privacy audit (every Flutter app)

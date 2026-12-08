@@ -22,3 +22,4 @@ Engine ADRs live in `docs/adr/`. Never edit an Accepted ADR; supersede it with a
 | [0016](docs/adr/0016-secret-blocking-hook.md) | Every kit ships a Claude Code hook that blocks secrets in edits and commands | Accepted |
 | [0017](docs/adr/0017-living-docs.md) | Every kit carries living docs (overview, idea backlog, look and design for apps), filled at a maturity point, versioned, published as artifacts | Accepted |
 | [0018](docs/adr/0018-wireless-installs-kotlin-android.md) | Wi-Fi test builds, growing version codes and a backed-up shared debug key for native Android apps (extends 0015) | Accepted |
+| [0019](docs/adr/0019-phone-discovery-agent-installs.md) | `make phone` finds the paired phone by mDNS, never uninstalls; agent-driven installs only pull, build and install merged code (extends 0015, 0018) | Accepted |

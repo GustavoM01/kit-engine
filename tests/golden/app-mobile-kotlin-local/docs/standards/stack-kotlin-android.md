@@ -56,7 +56,7 @@ An existing project may keep its own package names when ADR 0100 maps them to th
 | `make check` | all of the above plus `./gradlew assembleDebug`; identical to CI |
 | `make run` | `./gradlew installDebug` on a connected device or emulator |
 | `make phone-pair` | once per computer and phone: `adb pair $(PAIR)` with the code from the phone's Wireless debugging screen |
-| `make phone` | `adb connect $(PHONE)`, `./gradlew assembleDebug`, `adb -s $(PHONE) install -r`: test build on the phone over Wi-Fi |
+| `make phone` | finds the paired phone (or `adb connect $(PHONE)`), `./gradlew assembleDebug`, `adb -s <phone> install -r`: test build on the phone over Wi-Fi; never uninstalls |
 
 ## Test builds on a phone over Wi-Fi (before release)
 
@@ -73,15 +73,24 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"   # macOS/Linux: a
 & $adb pair <ip>:<pairing-port>        # then type the six-digit code
 ```
 
-The first pairing creates adb's key pair in `~/.android/` (`adbkey`, `adbkey.pub`); the phone trusts it from then on, so later sessions skip pairing.
+The first pairing creates adb's key pair in `~/.android/` (`adbkey`, `adbkey.pub`); the phone trusts it from then on, so later sessions skip pairing. The phone lists each paired computer under Wireless debugging, **Paired devices**.
 
-**Each test build.** Read the IP address and connect port on the Wireless debugging screen (`adb mdns services` also lists it). Then `make phone PHONE=<ip>:<connect-port>`, or from the Gradle project folder:
+**Finding the phone.** After pairing, the address is rarely needed: while Wireless debugging is on, the phone announces its connect port on the network (mDNS) and adb connects to paired phones it sees, so `adb devices` lists it as `adb-<id>._adb-tls-connect._tcp`. `make phone` without `PHONE` uses that one device; if adb lists none, it connects to the single `_adb-tls-connect._tcp` entry in `adb mdns services`. With no phone, or more than one, it stops and asks for `PHONE=<ip>:<connect-port>` from the Wireless debugging screen (some routers block mDNS; `adb mdns check` tells whether discovery works). No new pairing is needed when the port changes.
+
+**Before each build** `make phone` stops if `~/.android/debug.keystore` is missing (the build would silently create a new key that the phone refuses). On Windows without `make` or bash, the same steps (key check, finding the phone, build, `adb install -r`, never uninstall) can live in a PowerShell script, `tool/phone.ps1`, started by `phone.cmd`; `make phone` then calls it on Windows.
+
+**Each test build.** `make phone` (or `make phone PHONE=<ip>:<connect-port>` when discovery fails), or from the Gradle project folder:
 
 ```powershell
-& $adb connect <ip>:<connect-port>
+& $adb devices                          # the paired phone, found by mDNS
+& $adb connect <ip>:<connect-port>      # only if it is not listed
 .\gradlew.bat assembleDebug
-& $adb -s <ip>:<connect-port> install -r app\build\outputs\apk\debug\app-debug.apk
+& $adb -s <phone> install -r app\build\outputs\apk\debug\app-debug.apk
 ```
+
+Never accept an uninstall to get past an install error (Android Studio offers one on a signature mismatch): it deletes the app's data.
+
+**Installs started by an agent.** When an agent drives the build computer (for example a remote session on the owner's computer asked to "install"), that computer only pulls, builds and installs: it checks out the default branch (or a branch the owner names), `git pull --ff-only`, installs dependencies only as locked (Gradle dependency locking, plus verification metadata where ADR 0001 adopts it), runs `make phone` and reports the result. It never edits, commits or pushes code there, so every install is a commit already on GitHub. It asks the owner before each install, because a new build replaces the app on the phone. Build scripts and dependencies run with the computer's access, including adb's access to the phone, which is why only reviewed, merged code is built there.
 
 **Which build is installed:** `& $adb -s <ip>:<connect-port> shell dumpsys package <applicationId> | Select-String versionCode,versionName` (macOS/Linux: `grep -E 'versionCode|versionName'`).
 
@@ -90,7 +99,7 @@ The first pairing creates adb's key pair in `~/.android/` (`adbkey`, `adbkey.pub
 Rules:
 
 - `debug.keystore` and `adbkey` stay in `~/.android/` and a private backup: never in the repository, a shared drive or a chat (the CI secret above is the one exception for the keystore). `adbkey` lets anyone holding it open a shell on every phone that trusts it while Wireless debugging is on; if it leaks or a computer is retired, on the phone: Developer options, **Revoke USB debugging authorisations**.
-- Turn Wireless debugging off when done and on untrusted networks.
+- Turn Wireless debugging off when done and on untrusted networks. Android asks before allowing it on each network; allow only your own (newer Android versions turn it back on by themselves on networks you allowed). To remove one computer: **Paired devices**, the computer, **Forget**.
 - The phone's address is passed on the command line or kept in an ignored local file (`.phone.local`, one line `PHONE=<ip>:<port>`); it is not committed.
 - `make phone` must not uninstall the app; if an install fails with a signature or downgrade error, stop and fix the key or version code instead.
 

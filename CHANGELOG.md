@@ -10,6 +10,7 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## v0.5.0
 
+- Flutter: test builds on a phone over Wi-Fi before release, signed with the debug key and installed in place with Android Wireless debugging, with PowerShell commands, new `make phone-pair` and `make phone` verbs, and rules for `debug.keystore`, the adb key and the phone address (`docs/standards/stack-flutter.md`); `.claude/settings.json` denies reading `adbkey`. Existing projects add the two verbs to their Makefile and `adbkey`, `.phone.local` to `.gitignore` (ADR 0015).
 - New in every kit: `.claude/hooks/block-secrets.sh`, a Claude Code hook that blocks edits and commands containing a key or token, and denies for `ssh`, `scp`, `rsync` and `secrets/` (`.claude/settings.json`; ADR 0016). Template-owned: existing kits get it with `copier update`. Needs `bash` (on Windows, Git Bash).
 - New: `stack/kotlin-android` for native Android apps in Kotlin and Jetpack Compose (`docs/standards/stack-kotlin-android.md`, ADR 0100, release-command denies). Existing kits are unchanged.
 - CI speed (ADR 0014; no check removed): tools installed as pinned, checksum-verified binaries instead of compiled in CI; package and build downloads cached between runs (`docs/standards/base.md` CI usage, stack standards); Flutter permission audit builds the release APK for one CPU type (`docs/standards/stack-flutter.md`). Existing projects apply this in their own workflow and scripts.

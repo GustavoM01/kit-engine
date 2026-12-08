@@ -48,6 +48,47 @@ config/android-permissions.allowlist
 | `make security` | gitleaks, osv-scanner on `pubspec.lock`, semgrep (local rules, metrics off), permission and privacy audits |
 | `make check` | all of the above; identical to CI |
 | `make run` | `flutter run` on a device or emulator |
+| `make phone-pair` | once per computer and phone: `adb pair` with the code from the phone's Wireless debugging screen |
+| `make phone` | `adb connect $(PHONE)`, `flutter build apk --release`, `adb -s $(PHONE) install -r`: test build on the phone over Wi-Fi, signed with the debug key |
+
+## Test builds on a phone over Wi-Fi (Android, before release)
+
+Until the first store release, test builds go to real phones over Wi-Fi with Android Wireless debugging, signed with Android's debug key. Same key, so every new build installs over the old one and keeps the app's data.
+
+**Signing.** The Android SDK creates the debug key automatically in `~/.android/debug.keystore` (Windows: `%USERPROFILE%\.android\debug.keystore`). `android/app/build.gradle.kts` signs release builds with it whenever `android/key.properties` is missing (`flutter create` starts with debug signing; keep that fallback when release signing is added). Do not create `android/key.properties` before the store release: builds would switch keys and every phone would need an uninstall. Back up `debug.keystore` outside the repository and copy it to `~/.android/` on any new computer before its first build; otherwise the new computer creates a new key and the same uninstall follows. Services that check the app's signing certificate (for example Google sign-in) need this key's SHA-1 and SHA-256 registered (a human step; agents do not read keystores):
+
+```powershell
+& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -list -v `
+  -keystore $env:USERPROFILE\.android\debug.keystore -alias androiddebugkey `
+  -storepass android -keypass android
+```
+
+**Pair once per computer and phone.** On the phone: Developer options, turn on **Wireless debugging**, **Pair device with pairing code**. Phone and computer on the same trusted network. Then `make phone-pair`, or:
+
+```powershell
+$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"   # macOS/Linux: adb
+& $adb pair <ip>:<pairing-port> <code>
+```
+
+The first pairing creates adb's own key pair in `~/.android/` (`adbkey`, `adbkey.pub`); the phone trusts it from then on, so later sessions need no code.
+
+**Each test build.** Read the IP address and port on the Wireless debugging screen (the port changes whenever Wireless debugging restarts; `adb mdns services` lists it). Bump the `+N` build number in `pubspec.yaml` so builds can be told apart (Android refuses a lower one). Then `make phone PHONE=<ip>:<port>`, or:
+
+```powershell
+& $adb connect <ip>:<port>
+flutter build apk --release <project build flags, e.g. --dart-define-from-file>
+& $adb -s <ip>:<port> install -r build\app\outputs\flutter-apk\app-release.apk
+```
+
+For a debugging session with hot reload instead: `flutter run -d <ip>:<port>`.
+
+Rules:
+
+- The debug key is for test builds only: its password is public, so it never signs a store upload. The store release uses an upload key created then, outside the repository (Supply chain and CI). That switch needs one uninstall on each test phone, which deletes the app's local data, and the upload and store signing keys' fingerprints must then be registered with the same services.
+- `debug.keystore` and `adbkey` stay in `~/.android/` and a private backup: never in the repository, a shared drive, CI or a chat. The debug keystore's password is public, so the file is the only protection. `adbkey` lets anyone holding it open a shell on every phone that trusts it while Wireless debugging is on; if it leaks or a computer is retired, on the phone: Developer options, **Revoke USB debugging authorisations**.
+- Turn Wireless debugging off when done and on untrusted networks (Android also turns it off when the phone changes network).
+- The phone's address is passed on the command line or kept in an ignored local file (`.phone.local`); it is not committed.
+- iOS: until TestFlight, Xcode installs development builds over the network (Window, Devices and Simulators, Connect via network). Certificates and profiles stay out of the repository.
 
 ## Permission and privacy audit (every Flutter app)
 
@@ -83,4 +124,4 @@ Prefer the Dart SDK and first-party packages. Audit plugins for merged permissio
 - CI caches the pub cache and the Gradle caches (downloads, not build outputs), keyed on `pubspec.lock` and the Gradle files.
 - osv-scanner on `pubspec.lock`; Dependabot for `pub` and `github-actions`, monthly, grouped and labelled `milestone`; SBOM (SPDX) as a CI artifact.
 - Semgrep local rules (`.semgrep.yml`): no certificate bypass, no `Random()` for security, no logging of personal data, plus project rules.
-- Signing keys never in the repo; `.gitignore` covers keystores, `key.properties` and provisioning profiles. Release signing and store publishing are human steps.
+- Signing keys never in the repo; `.gitignore` covers keystores, `key.properties`, `adbkey`, `.phone.local` and provisioning profiles. Release signing and store publishing are human steps.

@@ -22,6 +22,7 @@
       "Bash(git push origin main:*)",
       "Bash(gh release create:*)"
 {%- if nature == "app" and stack == "flutter" %},
+      "Read(**/adbkey)",
       "Bash(flutter build appbundle:*)",
       "Bash(flutter build ipa:*)",
       "Bash(fastlane:*)"

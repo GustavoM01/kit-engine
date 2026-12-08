@@ -18,4 +18,5 @@ Engine ADRs live in `docs/adr/`. Never edit an Accepted ADR; supersede it with a
 | [0012](docs/adr/0012-secret-scan-on-every-pr.md) | Secret scan runs on every PR; the full check stays on milestone PRs (amends 0011) | Accepted |
 | [0013](docs/adr/0013-monthly-dependency-updates.md) | Automated dependency updates monthly, not weekly | Accepted |
 | [0014](docs/adr/0014-faster-ci-runs.md) | Faster full CI runs: pinned tool binaries, cached downloads, one-ABI permission audit | Accepted |
+| [0015](docs/adr/0015-wireless-debug-installs.md) | Flutter kits: pre-release test builds over Wi-Fi, signed with the debug key; keys stay local | Accepted |
 | [0016](docs/adr/0016-secret-blocking-hook.md) | Every kit ships a Claude Code hook that blocks secrets in edits and commands | Accepted |

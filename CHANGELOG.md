@@ -10,7 +10,7 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## v0.5.0
 
-- Flutter: debug builds on a phone over Wi-Fi with Android Wireless debugging, new `make phone-pair` and `make phone` verbs, rules for the adb private key and the phone address (`docs/standards/stack-flutter.md`); `.claude/settings.json` denies reading `adbkey`. Existing projects add the two verbs to their Makefile and `adbkey`, `.phone.local` to `.gitignore` (ADR 0015).
+- Flutter: test builds on a phone over Wi-Fi before release, signed with the debug key and installed in place with Android Wireless debugging, with PowerShell commands, new `make phone-pair` and `make phone` verbs, and rules for `debug.keystore`, the adb key and the phone address (`docs/standards/stack-flutter.md`); `.claude/settings.json` denies reading `adbkey`. Existing projects add the two verbs to their Makefile and `adbkey`, `.phone.local` to `.gitignore` (ADR 0015).
 - CI speed (ADR 0014; no check removed): tools installed as pinned, checksum-verified binaries instead of compiled in CI; package and build downloads cached between runs (`docs/standards/base.md` CI usage, stack standards); Flutter permission audit builds the release APK for one CPU type (`docs/standards/stack-flutter.md`). Existing projects apply this in their own workflow and scripts.
 - Automated dependency updates are monthly instead of weekly, because each update PR costs a full milestone run (`docs/standards/base.md` CI usage, stack standards; new kits also in `docs/adr/0001-dependencies.md`). Existing projects: change the interval in `.github/dependabot.yml` and supersede the weekly clause of ADR 0001 (ADR 0013).
 

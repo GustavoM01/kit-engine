@@ -24,10 +24,10 @@ new repo → Claude Code session → paste docs/kickoff-prompt.md
 |---|---|---|
 | `base` | every kit | `AGENTS.md` (rules for any agent), `CLAUDE.md` (pointer to `AGENTS.md`), `docs/standards/hard-rules.md`, `docs/project-rules.md` (project-owned), `DECISIONS.md`, ADR template, threat-model template, `SECURITY.md`, PR template, plan skeleton, open-questions format, kickoff prompt, customize prompt, `.claude/settings.json` (always) |
 | `nature/<n>` | one project nature | `app`: requirements + architecture (DDD / ports & adapters) + app security baseline. `research`: question, protocol, source log, citation rules. `data`: pipeline architecture, raw-data immutability, data security/privacy. `planning`: goals, milestones, risks, stakeholder map. `other`: minimal |
-| `stack/<s>` | one technology stack | `flutter`: layout, `make` verbs, arch-test approach, permission audit, candidate deps, MASVS items, stack ADR. `python-desktop`: layout, `make` verbs, import contracts, candidate deps, desktop security items, stack ADR. Later: `python-backend`, `typescript-web`, `python-data`... |
+| `stack/<s>` | one technology stack | `flutter`: layout, `make` verbs, arch-test approach, permission audit, candidate deps, MASVS items, stack ADR. `kotlin-android`: native Android layout, `make` verbs, import-boundary test, permission audit, candidate deps, MASVS items, stack ADR. `python-desktop`: layout, `make` verbs, import contracts, candidate deps, desktop security items, stack ADR. Later: `python-backend`, `typescript-web`, `python-data`... |
 | `capability/<c>` | features chosen in the questionnaire | requirements, architecture section, security items, threat-model rows and an ADR template per option: `backend`, `auth`, `sync`, `data_sensitivity`, `data_collection`. Only the chosen option's files are rendered |
 
-The catalog ships `base` + `nature/app` + `stack/flutter` + `stack/python-desktop` + the capability options in the questionnaire below. Other entries are added one at a time when a real project needs them (see `docs/plan.md`).
+The catalog ships `base` + `nature/app` + `stack/flutter` + `stack/kotlin-android` + `stack/python-desktop` + the capability options in the questionnaire below. Other entries are added one at a time when a real project needs them (see `docs/plan.md`).
 
 ## File ownership (makes updates safe)
 Every generated file is one of two kinds:
@@ -81,7 +81,7 @@ Use the project description in docs/customize-prompt.md.
 | `description` | multiline str | 1-3 paragraphs; drives the token step |
 | `nature` | choice | `app`, `research`, `data`, `planning`, `other` |
 | `app_kind` | choice, when `nature == app` | `mobile`, `desktop`, `web`, `backend`, `multi` |
-| `stack` | choice, filtered by nature/app_kind | `flutter` (mobile), `python-desktop` (desktop) |
+| `stack` | choice, filtered by nature/app_kind | `flutter` or `kotlin-android` (mobile), `python-desktop` (desktop) |
 | `backend` | choice, app only | `none` (local-first), `own` (adds a backend stack later), `baas` (third-party backend; adds vendor ADR + data-processing items) |
 | `auth` | choice, app only | `none`, `local` (device-only identity/keys), `oidc` (external identity provider; adds ASVS auth items, token storage rules) |
 | `sync` | choice, app only | `none`, `file_exchange` (OS share sheet, no permissions), `server` (requires `backend != none`), `p2p_bluetooth` (adds permission ADR) |
@@ -114,6 +114,7 @@ Kit checks (`tools/kit_check.py`, stdlib only): no remaining `CUSTOMIZE:` marker
   - `app-mobile-flutter-local.yml` (backend none, auth local, sync file_exchange, permission budget zero)
   - `app-mobile-flutter-baas-oidc.yml` (backend baas, auth oidc, sync server, permission budget minimal)
   - `app-mobile-flutter-own-p2p-special.yml` (backend own, auth none, sync p2p_bluetooth, data special, permission budget minimal; covers the remaining capability files)
+  - `app-mobile-kotlin-local.yml` (native Android, backend none, auth none, permission budget zero)
   - `app-desktop-python-local.yml` (desktop, Python, backend none)
   - `app-desktop-python-collection.yml` (desktop, Python, external data collection, personal data)
   - `other-minimal.yml`

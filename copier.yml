@@ -32,6 +32,11 @@ _exclude:
     /docs/adr/0100-flutter.md
     {% endif %}
   - |
+    {% if nature != 'app' or stack != 'kotlin-android' %}
+    /docs/standards/stack-kotlin-android.md
+    /docs/adr/0100-kotlin-android.md
+    {% endif %}
+  - |
     {% if nature != 'app' or stack != 'python-desktop' %}
     /docs/standards/stack-python-desktop.md
     /docs/adr/0100-python-desktop.md
@@ -122,6 +127,8 @@ _skip_if_exists:
   - docs/architecture.md
   # stack/flutter
   - docs/adr/0100-flutter.md
+  # stack/kotlin-android
+  - docs/adr/0100-kotlin-android.md
   # stack/python-desktop
   - docs/adr/0100-python-desktop.md
   # capabilities
@@ -209,6 +216,9 @@ stack:
     Flutter:
       value: flutter
       validator: "{% if nature != 'app' or app_kind != 'mobile' %}Flutter needs nature=app and app_kind=mobile{% endif %}"
+    Kotlin Android (native, Jetpack Compose):
+      value: kotlin-android
+      validator: "{% if nature != 'app' or app_kind != 'mobile' %}Kotlin Android needs nature=app and app_kind=mobile{% endif %}"
     Python desktop:
       value: python-desktop
       validator: "{% if nature != 'app' or app_kind != 'desktop' %}Python desktop needs nature=app and app_kind=desktop{% endif %}"

@@ -59,6 +59,10 @@ REQUIRED_BY_ANSWER: dict[tuple[str, str], tuple[str, ...]] = {
         "docs/standards/stack-flutter.md",
         "docs/adr/0100-flutter.md",
     ),
+    ("stack", "kotlin-android"): (
+        "docs/standards/stack-kotlin-android.md",
+        "docs/adr/0100-kotlin-android.md",
+    ),
     ("stack", "python-desktop"): (
         "docs/standards/stack-python-desktop.md",
         "docs/adr/0100-python-desktop.md",

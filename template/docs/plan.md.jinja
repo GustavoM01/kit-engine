@@ -11,7 +11,7 @@ Tasks are small PRs verified with `make check` locally. The last PR of each phas
 
 ## Phase 1: Foundation (no features)
 
-- [ ] Project skeleton following the stack standards{% if nature == "app" and stack == "flutter" %} (`flutter create` for Android + iOS, strict `analysis_options.yaml`){% endif %}{% if nature == "app" and stack == "python-desktop" %} (`src/` layout, `pyproject.toml` with strict lint and type settings, `uv.lock`){% endif %}; lockfile committed.
+- [ ] Project skeleton following the stack standards{% if nature == "app" and stack == "flutter" %} (`flutter create` for Android + iOS, strict `analysis_options.yaml`){% endif %}{% if nature == "app" and stack == "kotlin-android" %} (Gradle wrapper with checksum, version catalog, Compose app module, lint and compiler warnings as errors, dependency locking){% endif %}{% if nature == "app" and stack == "python-desktop" %} (`src/` layout, `pyproject.toml` with strict lint and type settings, `uv.lock`){% endif %}; lockfile committed.
 - [ ] Task runner verbs (`setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check`, `run`).
 - [ ] Architecture test with a self-test proving it catches a violation.
 - [ ] CI: secret scan on every PR, full check only on PRs labelled `milestone` and on manual runs (base standards, CI usage); SHA-pinned actions, read-only token, secret scan, dependency audit, SAST, SBOM; automated dependency updates (grouped, labelled `milestone`); pre-commit.

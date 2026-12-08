@@ -8,6 +8,10 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+## v0.7.0
+
+- Kotlin Android: test builds on a phone over Wi-Fi with Android Wireless debugging, PowerShell commands, new `make phone-pair` and `make phone` verbs, separate pairing and connect ports, checking the installed build and installing a CI APK; `versionCode` must only grow for local and CI builds; one debug keystore shared by local builds and CI, with a private backup (`docs/standards/stack-kotlin-android.md`); `.claude/settings.json` denies reading `adbkey`. Existing projects add the two verbs, the version-code rule and `adbkey`, `.phone.local` to `.gitignore` (ADR 0018).
+
 ## v0.6.0
 
 - New living docs, project-owned and without CUSTOMIZE slots: `docs/overview.md` (what the project does, version, date, facts) and `docs/backlog.md` (ideas not built yet) in every kit, `docs/look-and-design.md` in app kits. `AGENTS.md` says when they are due (end of the first feature phase with a usable build, or when the owner asks), how to version them (`MAJOR.MINOR` plus a dated history row) and to publish each as one artifact that is republished on every update. New kits also get a plan-slot hint. Existing kits get the skeletons with `copier update`; files that already exist are not touched (ADR 0017).

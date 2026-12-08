@@ -55,7 +55,7 @@ config/android-permissions.allowlist
 
 Until the first store release, test builds go to real phones over Wi-Fi with Android Wireless debugging, signed with Android's debug key. Same key, so every new build installs over the old one and keeps the app's data.
 
-**Signing.** The Android SDK creates the debug key automatically in `~/.android/debug.keystore` (Windows: `%USERPROFILE%\.android\debug.keystore`). `android/app/build.gradle.kts` signs release builds with it whenever `android/key.properties` is missing (`flutter create` starts with debug signing; keep that fallback when release signing is added). Do not create `android/key.properties` before the store release: builds would switch keys and every phone would need an uninstall. Back up `debug.keystore` outside the repository, because a new computer creates a new key and the same uninstall follows. Services that check the app's signing certificate (for example Google sign-in) need this key's SHA-1 and SHA-256 registered (a human step; agents do not read keystores):
+**Signing.** The Android SDK creates the debug key automatically in `~/.android/debug.keystore` (Windows: `%USERPROFILE%\.android\debug.keystore`). `android/app/build.gradle.kts` signs release builds with it whenever `android/key.properties` is missing (`flutter create` starts with debug signing; keep that fallback when release signing is added). Do not create `android/key.properties` before the store release: builds would switch keys and every phone would need an uninstall. Back up `debug.keystore` outside the repository and copy it to `~/.android/` on any new computer before its first build; otherwise the new computer creates a new key and the same uninstall follows. Services that check the app's signing certificate (for example Google sign-in) need this key's SHA-1 and SHA-256 registered (a human step; agents do not read keystores):
 
 ```powershell
 & "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -list -v `
@@ -84,7 +84,7 @@ For a debugging session with hot reload instead: `flutter run -d <ip>:<port>`.
 
 Rules:
 
-- The debug key is for test builds only. The store release uses an upload key created then, outside the repository (Supply chain and CI); that switch needs one uninstall on each test phone.
+- The debug key is for test builds only: its password is public, so it never signs a store upload. The store release uses an upload key created then, outside the repository (Supply chain and CI). That switch needs one uninstall on each test phone, which deletes the app's local data, and the upload and store signing keys' fingerprints must then be registered with the same services.
 - `debug.keystore` and `adbkey` stay in `~/.android/` and a private backup: never in the repository, a shared drive, CI or a chat. The debug keystore's password is public, so the file is the only protection. `adbkey` lets anyone holding it open a shell on every phone that trusts it while Wireless debugging is on; if it leaks or a computer is retired, on the phone: Developer options, **Revoke USB debugging authorisations**.
 - Turn Wireless debugging off when done and on untrusted networks (Android also turns it off when the phone changes network).
 - The phone's address is passed on the command line or kept in an ignored local file (`.phone.local`); it is not committed.

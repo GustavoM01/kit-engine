@@ -35,6 +35,7 @@ The standards every kit must carry. Templates in `base`, `nature/*`, `stack/*` a
 ## Developer experience
 - One task runner with the same verbs everywhere: `setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check` (runs all), `run`. `check` is what CI runs. The full check runs on milestone PRs (label `milestone`) and manual runs only, to stay within hosted-minute limits; a short secret scan runs on every PR; every PR passes `check` locally first.
 - Before release, test builds install on a real device without a cable and update in place (mobile: Wireless debugging, debug signing key); signing and pairing keys stay on the developer's computer.
+- Independent review before merge of every PR that closes a phase, prepares a release or changes security-relevant behaviour: a reader who did not write the change (a person or a fresh agent session); findings fixed or recorded; security-baseline findings never deferred.
 - README explains the layers, the commands and how to pull template updates.
 
 ## Optional AI layer

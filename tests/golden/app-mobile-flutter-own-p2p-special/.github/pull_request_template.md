@@ -8,6 +8,13 @@ What changes and why. Link the plan task or requirement.
 - [ ] `make check` passes
 - [ ] Acceptance criteria met and ticked in `docs/plan.md`
 
+## Review
+
+Needed when the PR closes a phase, prepares a release, or changes permissions, crypto, authentication, personal-data storage or external services (base standards, Milestone review).
+
+- [ ] Not needed for this PR, or independent review done
+- Reviewer, range reviewed, findings (fixed, or deferred with reason):
+
 ## Security impact
 
 - [ ] Permissions or access: none added (or ADR linked)

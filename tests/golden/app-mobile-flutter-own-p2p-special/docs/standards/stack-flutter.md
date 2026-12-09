@@ -45,6 +45,7 @@ config/android-permissions.allowlist
 | `make typecheck` | analyzer with strict modes (part of `analyze`; kept as a separate verb) |
 | `make test` | `flutter test` (domain, application with fakes, widget tests) |
 | `make arch` | `flutter test test/architecture` |
+| `make trace` | the requirement trace script (`tool/trace.dart`) over `docs/requirements.md`, `docs/plan.md`, `test/` and `integration_test/` |
 | `make security` | gitleaks, osv-scanner on `pubspec.lock`, semgrep (local rules, metrics off), permission and privacy audits |
 | `make check` | all of the above; identical to CI |
 | `make run` | `flutter run` on a device or emulator |

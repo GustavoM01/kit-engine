@@ -21,6 +21,17 @@ Apply to every app (`nature: app`). They add to the base standards.
 - Requirements stay current after the first plan: a new or changed feature adds or amends its requirement before code (`AGENTS.md`, Changes after the first plan). Ids are never reused; a dropped requirement keeps its id and says "Dropped (date, reason)".
 - Non-functional items cover at least: permissions or access, offline or availability, privacy, accessibility, performance.
 
+## Requirement trace (`make trace`)
+
+A script kept in the project fails when requirements, plan and tests disagree. It uses only the standard library of a language the project already has, makes no network calls, and is part of `make check`.
+
+- **Defined ids:** every bold title line `R<n>` or `N<n>` in `docs/requirements.md`. A duplicate id fails. A requirement marked "Dropped" is skipped by the rules below.
+- **Plan:** every defined id appears in `docs/plan.md`, alone or inside a range such as `R5-R13`; every id in the plan is defined.
+- **Tests:** once every phase that names an id is closed (all its boxes ticked), the id appears in a test name or in a comment on a test, in either case, not next to another letter or digit (`R7`, `test_r7_mark_done`; not `R70`). The stack standards name the test folders.
+- **Manual verification:** a requirement no automated test can prove (for example a check on a real device) carries a line `- Trace: manual, <how and when it is checked>` under it and is exempt from the test rule.
+- **Output:** one line per problem with the id and the file, exit code 1 on any problem. Ids of open phases without a test and ids verified manually are listed, not failed.
+- **Self-test:** a requirement without a plan entry, and a closed-phase requirement without a test, each make `make trace` fail.
+
 ## Architecture document (`docs/architecture.md`)
 
 Project-owned. Holds what is specific to this app: bounded contexts, domain model and rules, identifiers, the outbound ports table (port, production adapter, fake), data and sync flows, UI or API surface. Generic rules stay in the standards files and are linked, not copied.

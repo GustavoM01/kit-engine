@@ -52,6 +52,7 @@ An existing project may keep its own package names when ADR 0100 maps them to th
 | `make typecheck` | `./gradlew compileDebugKotlin compileDebugUnitTestKotlin` (warnings as errors) |
 | `make test` | `./gradlew testDebugUnitTest` (domain, application with fakes, view models) |
 | `make arch` | the architecture test and its self-test |
+| `make trace` | the requirement trace script (a Gradle task or a script under `tool/`) over `docs/requirements.md`, `docs/plan.md` and every module's `src/test/` and `src/androidTest/` |
 | `make security` | gitleaks, osv-scanner on the Gradle lockfiles, semgrep (local rules, metrics off), permission audit |
 | `make check` | all of the above plus `./gradlew assembleDebug`; identical to CI |
 | `make run` | `./gradlew installDebug` on a connected device or emulator |

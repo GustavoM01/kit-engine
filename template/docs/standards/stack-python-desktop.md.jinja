@@ -46,6 +46,7 @@ tools/                          audit scripts
 | `make typecheck` | `pyright` (strict) |
 | `make test` | `pytest` (domain, application with fakes, UI adapter tests headless); no test touches the network |
 | `make arch` | import-boundary contracts and their self-test |
+| `make trace` | the requirement trace script (`tools/trace.py`, standard library only) over `docs/requirements.md`, `docs/plan.md` and `tests/` |
 | `make security` | gitleaks, `pip-audit` (or osv-scanner) on the lockfile, semgrep (local rules, metrics off), `ruff` security rules |
 | `make check` | all of the above; identical to CI |
 | `make run` | `uv run python -m <package>` |

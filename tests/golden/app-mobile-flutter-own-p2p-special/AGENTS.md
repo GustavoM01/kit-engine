@@ -39,11 +39,12 @@ One task runner with the same verbs in every project. `make check` is exactly wh
 | `make typecheck` | static type checks |
 | `make test` | unit and integration tests (in-memory fakes for outbound ports) |
 | `make arch` | architecture / import-boundary test |
+| `make trace` | every requirement id is in the plan and, once its phase is closed, in a test |
 | `make security` | secret scan, dependency audit, SAST, project-specific audits |
 | `make check` | all of the above; identical to CI |
 | `make run` | run the project locally |
 
-Create the verbs in the first implementation phase, then keep them stable. The stack standards say what each verb runs.
+Create the verbs in the first implementation phase, then keep them stable. A project that started before `make trace` existed adds it in its next milestone PR. The stack standards say what each verb runs.
 
 ## Working rules
 

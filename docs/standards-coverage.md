@@ -49,6 +49,7 @@ Where each item of [standards-source.md](standards-source.md) lives in the templ
 | Full CI only on milestone PRs and manual runs; secret scan on every PR | `docs/standards/base.md` (CI usage), `AGENTS.md` (Working rules), `docs/plan.md` Phase 1, `docs/kickoff-prompt.md` |
 | Debug builds on a real device without a cable; device keys stay local; no uninstall on update; agent-driven installs build merged code only | flutter: `stack-flutter.md`; kotlin-android: `stack-kotlin-android.md` (Test builds on a phone over Wi-Fi), `.claude/settings.json` |
 | Sized change flow; requirement and design check before code | `AGENTS.md` (Changes after the first plan); app: `docs/standards/nature-app.md` (Requirements format) |
+| Requirement trace check (`make trace`) | app: `docs/standards/nature-app.md` (Requirement trace), `AGENTS.md` (Commands), stack standards (Make verbs), `docs/plan.md` Phase 1 |
 | Independent review of phase-closing, release and security-relevant PRs | `docs/standards/base.md` (Milestone review), `AGENTS.md` (Working rules), `.github/pull_request_template.md` (Review) |
 | README explains layers, commands, template updates | `README.md` |
 

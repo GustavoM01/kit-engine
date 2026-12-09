@@ -91,6 +91,17 @@ Hosted CI minutes are a budget. CI is the independent confirmation at milestones
 - **Tools as pinned binaries:** CI and `make setup` install scanners and other tools as released binaries or locked packages at a pinned version, verified against a checksum kept in the repository. Nothing is compiled from source in CI when a released build exists.
 - **Cache downloads:** the workflow caches package-manager and build-system downloads and the installed tools between runs, keyed on the lockfiles and the tool-version file, with the cache action pinned by commit SHA. Caches hold downloads only: no secrets, no build outputs, and the lockfile checks still run on a cache hit.
 
+## Milestone review
+
+`make check` proves the rules that can be automated. An independent reader covers the rest: wrong behaviour, missed acceptance criteria, unsafe handling the scanners do not model.
+
+- **Which PRs:** the PR that closes a phase of `docs/plan.md` or prepares a release, and any PR that changes permissions, cryptography, authentication, storage of personal data or an external service. Automated dependency updates are exempt.
+- **Who:** someone who did not write the change: a person, or a fresh agent session (or subagent) that starts from the diff and the repository docs, without the writing session's conversation. Where the agent has review commands (for example `/code-review` and `/security-review` in Claude Code), use them.
+- **Scope:** for a phase or release, everything merged since the previous phase closed, not only the last PR; otherwise the PR's own diff. Reviewed against the requirements and their acceptance criteria, the layer rules, the security baseline and `docs/threat-model.md`.
+- **Findings:** each one is fixed in the PR, or listed in the PR's Review section with the reason it is not fixed and a row in `docs/backlog.md`. A finding against the security baseline or a hard rule is fixed before merge, never deferred.
+- **Record:** the PR's Review section names the reviewer (a person, or the agent and "fresh session"), the range reviewed and the findings. "No findings" is a valid, explicit result.
+- The review adds to `make check` and CI and replaces neither. Without an agent, the owner reviews.
+
 ## Decisions (ADRs)
 
 - One file per decision in `docs/adr/`, from [the ADR template](../adr/template.md). Status: Proposed, Accepted, Superseded.

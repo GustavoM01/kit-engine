@@ -8,6 +8,10 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+## v0.9.0
+
+- Independent review before merge of every PR that closes a phase, prepares a release or changes permissions, crypto, authentication, personal-data storage or external services: a fresh session that did not write the change reviews everything merged since the previous phase closed; findings are fixed or listed in the PR, and security-baseline findings are never deferred (`docs/standards/base.md` Milestone review, `AGENTS.md`, new Review section in `.github/pull_request_template.md`). No setup needed in existing projects (ADR 0020).
+
 ## v0.8.0
 
 - Flutter and Kotlin Android: `make phone` finds the paired phone by itself over mDNS (`PHONE` only when discovery fails), stops if `debug.keystore` is missing, never uninstalls, may call a PowerShell script on Windows, and test installs no longer use `flutter run --release` or `flutter install`; pairing versus connect ports and the phone's Paired devices list for Flutter too; new rules for installs started by an agent on the build computer (pull, build, install merged code with locked dependencies; no code changes there; ask before each install) and for allowing Wireless debugging only on the owner's networks (`docs/standards/stack-flutter.md`, `docs/standards/stack-kotlin-android.md`). Existing projects update their `make phone` recipe (ADR 0019).

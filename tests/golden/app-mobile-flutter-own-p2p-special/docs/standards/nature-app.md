@@ -18,6 +18,7 @@ Apply to every app (`nature: app`). They add to the base standards.
 - Functional requirements `R1`, `R2`, ... grouped by area; non-functional `N1`, `N2`, ... Ids are referenced from `docs/plan.md` and test names.
 - Each requirement: one bold title line in user terms, then acceptance criteria (`AC:`) that are observable and testable, including limits (lengths, ranges, sizes) and failure behaviour.
 - Later-phase items say so: "(Phase N)".
+- Requirements stay current after the first plan: a new or changed feature adds or amends its requirement before code (`AGENTS.md`, Changes after the first plan). Ids are never reused; a dropped requirement keeps its id and says "Dropped (date, reason)".
 - Non-functional items cover at least: permissions or access, offline or availability, privacy, accessibility, performance.
 
 ## Architecture document (`docs/architecture.md`)

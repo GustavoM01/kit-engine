@@ -11,6 +11,7 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 ## v0.9.0
 
 - Independent review before merge of every PR that closes a phase, prepares a release or changes permissions, crypto, authentication, personal-data storage or external services: a fresh session that did not write the change reviews everything merged since the previous phase closed; findings are fixed or listed in the PR, and security-baseline findings are never deferred (`docs/standards/base.md` Milestone review, `AGENTS.md`, new Review section in `.github/pull_request_template.md`). No setup needed in existing projects (ADR 0020).
+- Changes after the first plan are sized before code: small changes go straight to a PR (a bug fix starts with a failing test); a feature first gets its requirement with acceptance criteria, a check of architecture, threat model, data inventory and glossary, and a plan task, in the same PR as the code; a large change is a new plan phase in a docs-only PR first. Requirement ids are never reused (`AGENTS.md` Changes after the first plan; apps: `docs/standards/nature-app.md`). No setup needed in existing projects (ADR 0021).
 
 ## v0.8.0
 

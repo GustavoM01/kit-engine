@@ -52,6 +52,21 @@ Create the verbs in the first implementation phase, then keep them stable. The s
 - Use the terms in `docs/glossary.md` in code names.
 - When unsure about security, data handling or an irreversible action: stop and ask.
 
+## Changes after the first plan
+
+Size the change before writing code. Take the smaller path only when all of its conditions hold.
+
+- **Small:** a fix, refactor, wording or visual tweak that changes no acceptance criterion, data flow, permission, dependency or external service. No docs step: branch, change, PR. A bug fix starts with a test that fails without it.
+- **Feature:** new or changed behaviour that fits one PR (about 500 changed lines, tests not counted). Before code:
+  1. Add or amend the requirement and its acceptance criteria in `docs/requirements.md`. New ids continue the numbering; ids are never reused.
+  2. Check `docs/architecture.md`, `docs/threat-model.md`, `docs/data-inventory.md` and `docs/glossary.md` and update the ones the change touches. A new decision is an ADR.
+  3. Add the task to `docs/plan.md` with the requirement id, and move the idea out of `docs/backlog.md`.
+
+  The docs and the code go in the same PR.
+- **Large:** more than one PR, or a new bounded context, capability, permission or external service. The same three steps, written as a new phase in `docs/plan.md` with its acceptance criteria, in a docs-only PR first. Unknowns go to `docs/open-questions.md` and the owner answers them before code.
+
+When unsure between two sizes, take the larger.
+
 ## Living docs
 
 Project-owned docs describe the app as it is, for the owner rather than for agents: [docs/overview.md](docs/overview.md) (what it does, version, date, facts), [docs/backlog.md](docs/backlog.md) (every idea not built yet) and [docs/look-and-design.md](docs/look-and-design.md) (colours, type, components, screens). They stay as skeletons until the maturity point.

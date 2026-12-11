@@ -8,6 +8,8 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+## v0.10.0
+
 - New crypto rules for every kit that uses cryptography (`docs/standards/base.md` Cryptography): standard algorithms only; a widely reviewed native library (libsodium, platform APIs, OpenSSL/BoringSSL) is preferred over a pure-language implementation, which needs an ADR stating the risk; a library is called "audited" only with a cited public audit report; every algorithm is tested in CI against its published test vectors. Stack standards name the preferred libraries (Flutter: `sodium_libs` over the pure-Dart `cryptography` package). Capability change: `capability-data-special.md` allows no exception for special-category data and adds a threat row; review `docs/threat-model.md`. Existing projects check their dependencies ADR for "audited" claims and add vector tests in their next milestone PR (ADR 0023).
 
 ## v0.9.0

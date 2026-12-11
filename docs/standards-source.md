@@ -28,6 +28,7 @@ The standards every kit must carry. Templates in `base`, `nature/*`, `stack/*` a
 - **CI hardening:** least-privilege tokens (read-only by default); no secrets to fork PRs; SAST (Semgrep or CodeQL); containers non-root, read-only filesystem, no extra capabilities, vulnerability scan.
 - **Application:** input validation at every inbound adapter; parameterized queries only; authentication and authorization designed in (deny by default); secure headers, rate limiting and size limits for network services; no sensitive data in logs; TLS everywhere.
 - **Mobile:** secure storage for tokens, no embedded third-party keys, certificate validation never disabled; OWASP MASVS. **Web/backend:** OWASP ASVS level 2.
+- **Cryptography:** standard algorithms only; widely reviewed native libraries preferred over pure-language implementations; "audited" only with a cited public report; every algorithm tested against published test vectors.
 - **Process:** `docs/threat-model.md` (STRIDE, filled at project start), ADR folder, `SECURITY.md`, PR template with a security impact section.
 - **Data:** document personal data stored, retention, export and deletion.
 - **Exposure:** deployment files bind to private interfaces by default; nothing public unless chosen and recorded as an ADR.

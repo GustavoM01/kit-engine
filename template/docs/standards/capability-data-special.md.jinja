@@ -7,6 +7,7 @@ The project handles health, financial, children's or similarly sensitive data. E
 - All personal-data rules: inventory, minimization, no personal data in logs, explicit backups, export and deletion, privacy statement.
 - **DPIA:** `docs/dpia.md` is completed before Phase 1 and reviewed with every change to data flows.
 - Encryption at rest is required for all special-category data (beyond device or disk encryption where the platform allows).
+- Encryption uses a widely reviewed native library, not a less-reviewed pure-language implementation; no exception by ADR for this data. Every algorithm is tested against its published vectors (base standards, Cryptography).
 - Access to the data is authorized per record and audited (who, when, what kind; never the content).
 - Legal basis and consent recorded per kind of data; children's data needs age-appropriate design and guardian rules.
 - Third parties (vendors, SDKs) receive no special-category data unless the DPIA and an ADR allow it.
@@ -19,6 +20,7 @@ The project handles health, financial, children's or similarly sensitive data. E
 | STRIDE | Threat | Mitigation |
 |---|---|---|
 | Info disclosure | Sensitive records exposed at rest | App-level encryption at rest; keys in secure storage |
+| Info disclosure | Bug or side channel in a less-reviewed crypto implementation | Widely reviewed native library; published test vectors in CI; no "audited" claim without a cited report |
 | Info disclosure | Data shared with SDKs or vendors | No third-party processing without DPIA and ADR |
 | Repudiation | Access to sensitive data not traceable | Access audit without content |
 | Elevation | Over-broad access inside the app or backend | Per-record authorization, deny by default |

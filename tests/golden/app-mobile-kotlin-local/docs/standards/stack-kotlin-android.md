@@ -126,7 +126,7 @@ Prefer the Android SDK and AndroidX. Audit libraries for merged permissions, nat
 
 - **Storage:** secrets and keys only in the Android Keystore (directly or through a vetted library); never exported or backed up. App data in app-private storage only. Backups and device-to-device transfer of app data disabled.
 - **Queries:** Room `@Query` with bound parameters only; no `@RawQuery` or SQL built from strings with input.
-- **Crypto:** vetted libraries and algorithms only; `SecureRandom` for ids, keys and tokens; no hard-coded keys.
+- **Crypto:** vetted libraries and algorithms only; `SecureRandom` for ids, keys and tokens; no hard-coded keys. Prefer Android Keystore and the platform providers, or libsodium bindings, over pure-Kotlin or pure-Java implementations; follow base standards, Cryptography.
 - **Auth:** tokens in Keystore-backed storage only; no embedded third-party API keys or secrets in the app.
 - **Network:** TLS only, certificate validation never disabled, no cleartext (network security config); no custom `TrustManager` or `HostnameVerifier`.
 - **Platform:** every component `android:exported="false"` except the launcher activity; exported components, intents and deep links validate all input; files and intents from other apps are untrusted; no `WebView`, or one with JavaScript and file access off and only bundled content.

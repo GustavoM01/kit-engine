@@ -120,7 +120,7 @@ Prefer the Dart SDK and first-party packages. Audit plugins for merged permissio
 ## OWASP MASVS items (release blocker)
 
 - **Storage:** secrets and keys only in Keychain (`first_unlock_this_device`, `ThisDeviceOnly`) or Keystore-backed storage; never exported or backed up. App data in app-private storage. Backups disabled.
-- **Crypto:** vetted libraries and algorithms only; `Random.secure()` only; no hard-coded keys.
+- **Crypto:** vetted libraries and algorithms only; `Random.secure()` only; no hard-coded keys. Prefer libsodium through `sodium_libs` (bundles native libsodium for Android and iOS) or platform APIs over pure-Dart implementations such as the `cryptography` package, which has no public audit; follow base standards, Cryptography.
 - **Auth:** tokens in secure storage only; no embedded third-party API keys or secrets in the app.
 - **Network:** TLS only, certificate validation never disabled, no cleartext; no ATS exceptions.
 - **Platform:** exported components and deep links validate all input; files received from other apps are untrusted.

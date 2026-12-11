@@ -48,6 +48,12 @@ Apply to every project. Nature, stack and capability standards add to these; the
 - `docs/data-inventory.md` records what personal data is stored, where, for how long, how it is exported and how it is deleted. "None" is a valid, explicit answer.
 - No sensitive data in logs; error messages carry codes, not personal data.
 
+### Cryptography (when the project uses it)
+- Standard algorithms and constructions only; no custom primitives or protocols.
+- Prefer a widely reviewed native library (e.g. libsodium, the platform's crypto APIs, OpenSSL or BoringSSL) over a pure-language implementation of the same algorithm; using a less-reviewed implementation needs an ADR that states the risk.
+- A library is called "audited" only with a cited public audit report (who, when, which version) in the dependencies ADR; standard algorithms do not make an implementation audited.
+- Each algorithm the project uses is tested in CI against its published test vectors (e.g. RFC 8032 for Ed25519, RFC 7748 for X25519, RFC 5869 for HKDF, RFC 9106 for Argon2id, the XChaCha20-Poly1305 draft vectors). Vectors catch wrong output, not timing leaks.
+
 ### Exposure
 - Deployment files bind to private interfaces by default. Nothing is public unless chosen and recorded in an ADR.
 

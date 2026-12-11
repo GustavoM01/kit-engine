@@ -76,7 +76,7 @@ From OWASP ASVS level 2, as it applies to a desktop app.
 - **Files:** paths from input are resolved and checked to stay inside the expected directory; size limit before reading; archives are not extracted without path and size checks; XML parsed with external entities disabled.
 - **Network:** TLS only, certificate validation never disabled, timeouts on every request. The app opens no listening sockets; if one is ever needed it binds to loopback only, with an ADR.
 - **Rendered content:** text and HTML from files or the network are escaped or sanitized before display; no embedded web view runs remote scripts or gets access to local files.
-- **Crypto and randomness:** `secrets` module for ids, keys and tokens; vetted libraries only; no hard-coded keys.
+- **Crypto and randomness:** `secrets` module for ids, keys and tokens; vetted libraries only; no hard-coded keys. Prefer libraries backed by native code (`cryptography` on OpenSSL, PyNaCl on libsodium) over pure-Python implementations; follow base standards, Cryptography.
 - **Logging:** the `logging` module only (`print` banned by lint); no secrets or personal data in logs; logs stay in the per-user directory.
 - **Code loaded at run time** (plug-ins, scripts, extensions): only from locations the user installed deliberately, listed and enabled explicitly; never fetched and run automatically. Decided in a project ADR with a threat-model update.
 

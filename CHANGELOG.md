@@ -8,6 +8,8 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+- New crypto rules for every kit that uses cryptography (`docs/standards/base.md` Cryptography): standard algorithms only; a widely reviewed native library (libsodium, platform APIs, OpenSSL/BoringSSL) is preferred over a pure-language implementation, which needs an ADR stating the risk; a library is called "audited" only with a cited public audit report; every algorithm is tested in CI against its published test vectors. Stack standards name the preferred libraries (Flutter: `sodium_libs` over the pure-Dart `cryptography` package). Capability change: `capability-data-special.md` allows no exception for special-category data and adds a threat row; review `docs/threat-model.md`. Existing projects check their dependencies ADR for "audited" claims and add vector tests in their next milestone PR (ADR 0023).
+
 ## v0.9.0
 
 - Independent review before merge of every PR that closes a phase, prepares a release or changes permissions, crypto, authentication, personal-data storage or external services: a fresh session that did not write the change reviews everything merged since the previous phase closed; findings are fixed or listed in the PR, and security-baseline findings are never deferred (`docs/standards/base.md` Milestone review, `AGENTS.md`, new Review section in `.github/pull_request_template.md`). No setup needed in existing projects (ADR 0020).

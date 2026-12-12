@@ -1,23 +1,27 @@
 name: ci
 
-# Runs only on PRs labelled `milestone` and on manual runs (ADR 0011).
+# Runs when the `milestone` label is added to a PR and on manual runs (ADR 0011,
+# 0025). Pushes to a labelled PR do not start it again: after the last push,
+# re-run once with `gh workflow run ci.yml --ref <branch>`.
 on:
   pull_request:
-    types: [opened, reopened, synchronize, labeled]
+    types: [labeled]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# One run per branch; adding another label never cancels a running check.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: >-
+    ci-${{ github.head_ref || github.ref_name }}-${{
+    (github.event_name == 'workflow_dispatch' || github.event.label.name == 'milestone')
+    && 'check' || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   verify:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      contains(github.event.pull_request.labels.*.name, 'milestone')
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'milestone'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

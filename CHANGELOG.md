@@ -8,6 +8,7 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+- CI usage: the full check starts once when the `milestone` label is added, and on manual runs; pushes to a labelled PR (including Dependabot rebases) no longer re-run it, so agents re-run it once after the last push with `gh workflow run ci.yml --ref <branch>`. The secret scan moves to its own workflow on every PR. Windows and macOS jobs run only for the `release` label and manual runs; desktop kits run milestone checks on Linux with GUI tests offscreen (`docs/standards/base.md` CI usage, `AGENTS.md`, `stack-python-desktop.md`). Existing projects change their workflows in their kit-update PR; beasy, Parapam, LearnApp, Cosmo and Sia already did (ADR 0025).
 - Flutter: every Flutter kit now uses one Flutter version set by the engine, Flutter 3.50.3 (Dart 3.14.3) (`docs/standards/stack-flutter.md` Toolchain; new kits also in ADR 0100). Pin it exactly in `pubspec.yaml`; CI and `make setup` read it from there. Existing projects on another version upgrade in their kit-update PR: pubspec, `pubspec.lock`, CI pins and checksums, ADR 0100 (ADR 0024).
 
 ## v0.10.0

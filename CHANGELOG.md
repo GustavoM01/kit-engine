@@ -8,6 +8,8 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+- Flutter: every Flutter kit now uses one Flutter version set by the engine, Flutter 3.50.3 (Dart 3.14.3) (`docs/standards/stack-flutter.md` Toolchain; new kits also in ADR 0100). Pin it exactly in `pubspec.yaml`; CI and `make setup` read it from there. Existing projects on another version upgrade in their kit-update PR: pubspec, `pubspec.lock`, CI pins and checksums, ADR 0100 (ADR 0024).
+
 ## v0.10.0
 
 - New crypto rules for every kit that uses cryptography (`docs/standards/base.md` Cryptography): standard algorithms only; a widely reviewed native library (libsodium, platform APIs, OpenSSL/BoringSSL) is preferred over a pure-language implementation, which needs an ADR stating the risk; a library is called "audited" only with a cited public audit report; every algorithm is tested in CI against its published test vectors. Stack standards name the preferred libraries (Flutter: `sodium_libs` over the pure-Dart `cryptography` package). Capability change: `capability-data-special.md` allows no exception for special-category data and adds a threat row; review `docs/threat-model.md`. Existing projects check their dependencies ADR for "audited" claims and add vector tests in their next milestone PR (ADR 0023).

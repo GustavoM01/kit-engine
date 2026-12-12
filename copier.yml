@@ -147,6 +147,19 @@ _skip_if_exists:
   - docs/dpia.md
   - docs/adr/0450-data-sources.md
 
+# Toolchain versions shared by every kit of a stack (ADR 0024). Never asked
+# (`when: false`) and not stored in the answers file, so `copier update`
+# always renders the engine's current value. Bump here, nowhere else.
+flutter_version:
+  type: str
+  when: false
+  default: "3.50.3"
+
+dart_version:
+  type: str
+  when: false
+  default: "3.14.3"
+
 project_name:
   type: str
   help: Human name of the project

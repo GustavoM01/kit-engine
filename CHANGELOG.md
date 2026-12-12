@@ -8,6 +8,7 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+- New in every kit: `.github/workflows/kit-update.yml` (template-owned), a weekly check that compares the kit with the engine's latest release tag and, when behind, runs the safe update (dry run first; stops on deletions and on workflow changes) and opens a PR with the report, the threat-model notice and a changelog link. About a minute of CI a week; the only scheduled workflow (`docs/standards/base.md` CI usage, `AGENTS.md`). Existing projects: this update is done by hand with `make update` (it adds a workflow file); then enable "Allow GitHub Actions to create and approve pull requests" in the repository settings (ADR 0025).
 - Flutter: every Flutter kit now uses one Flutter version set by the engine, Flutter 3.50.3 (Dart 3.14.3) (`docs/standards/stack-flutter.md` Toolchain; new kits also in ADR 0100). Pin it exactly in `pubspec.yaml`; CI and `make setup` read it from there. Existing projects on another version upgrade in their kit-update PR: pubspec, `pubspec.lock`, CI pins and checksums, ADR 0100 (ADR 0024).
 
 ## v0.10.0

@@ -55,6 +55,10 @@ class KitCheckTest(unittest.TestCase):
             [f"docs/brief.md:{n}: Jinja leftover" for n in (1, 2, 3)],
         )
 
+    def test_github_actions_expression_is_not_jinja(self) -> None:
+        self.write(".github/workflows/x.yml", "token: ${{ github.token }}\n")
+        self.assertEqual(self.messages(), [])
+
     def test_broken_relative_link_fails(self) -> None:
         self.write("README.md", "See [missing](docs/missing.md#x).\n")
         self.assertEqual(self.messages(), ["README.md:1: broken link: docs/missing.md#x"])

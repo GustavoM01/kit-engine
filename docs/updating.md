@@ -32,6 +32,10 @@ After updating: review `git diff`, run `make kit-check DEST=../my-kit`, commit.
 
 To change an answer, run `python tools/update_kit.py ../my-kit --data sync=none` (repeat `--data` as needed); the same report and deletion stop apply. Never edit `.copier-answers.yml` by hand.
 
+## Weekly check in each kit
+
+Every kit has `.github/workflows/kit-update.yml` (ADR 0025). Once a week it compares the kit's `_commit` with the engine's latest tag and, when the kit is behind, runs the same update as `make update` and opens a PR on branch `kit-update/<tag>`. It does nothing and fails the run, with the report in the job summary, when the update would delete files, changes a workflow file, or fails: update those kits by hand as above. Close a PR and keep its branch to skip that version. Each repository must allow GitHub Actions to create pull requests (Settings > Actions > General). Start it any time from the Actions tab (Run workflow).
+
 ## Many kits
 
 List kit folders in a file, one per line (`#` comments allowed, relative paths are relative to the file):
@@ -45,7 +49,7 @@ List kit folders in a file, one per line (`#` comments allowed, relative paths a
 make update-all KITS=kits.txt
 ```
 
-Each kit gets the report, then the update. Kits whose update would delete files are skipped and listed in the summary; update them one by one with `make update`, or pass `YES=1`. The command exits non-zero if any kit was skipped or failed. Automated updates (for example Renovate) are a later option.
+Each kit gets the report, then the update. Kits whose update would delete files are skipped and listed in the summary; update them one by one with `make update`, or pass `YES=1`. The command exits non-zero if any kit was skipped or failed.
 
 ## What never changes on update
 

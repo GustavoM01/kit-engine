@@ -4,7 +4,7 @@ Usage: python tools/kit_check.py [--allow-slots] KIT_DIR
 
 Checks:
 - no remaining CUSTOMIZE markers (skipped with --allow-slots, for engine CI)
-- no Jinja leftovers ({{, {%, {#)
+- no Jinja leftovers ({{, {%, {#; `${{` is a GitHub Actions expression)
 - every relative Markdown link resolves to a file or folder in the kit
 - required files for the kit's answers exist
 - every .json file is valid JSON
@@ -121,7 +121,8 @@ REQUIRED_BY_ANSWER: dict[tuple[str, str], tuple[str, ...]] = {
 }
 
 SLOT_RE = re.compile(r"CUSTOMIZE:")
-JINJA_RE = re.compile(r"\{\{|\{%|\{#")
+# `${{ ... }}` is a GitHub Actions expression, not Jinja.
+JINJA_RE = re.compile(r"(?<!\$)\{\{|\{%|\{#")
 # [text](target) or [text](target "title"); images too. Not reference links.
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")

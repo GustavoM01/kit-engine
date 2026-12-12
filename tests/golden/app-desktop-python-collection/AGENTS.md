@@ -45,7 +45,8 @@ Create the verbs in the first implementation phase, then keep them stable. A pro
 
 ## Working rules
 
-- Work phase by phase from `docs/plan.md`. One task = one branch = one small PR. Never push to `main`.
+- Work phase by phase from `docs/plan.md`. One task = one branch = one PR, except small changes, which are grouped (next rule). Never push to `main`.
+- Group small changes: docs-only changes and Small changes (see Changes after the first plan) that need neither the `milestone` label nor an independent review go on one batch branch, one commit per change, each passing `make check`. Push the branch freely, but open its PR only once, when the batch reaches about 300 changed lines or ten changes, before the PR that closes the phase, or when the owner asks. Features, milestone PRs and security-relevant changes keep their own PR. Details: [base standards, Grouped PRs](docs/standards/base.md#grouped-prs).
 - A task is done only when `make check` passes locally and its acceptance criteria are met. Tick them in `docs/plan.md`.
 - CI minutes are a budget: only a short secret scan runs on every PR; the full check runs only on PRs labelled `milestone` (the PR that closes a phase, a release, or a change to dependencies, CI workflows, permissions, crypto, authentication or release configuration) and on manual runs. Adding the label starts it once; pushes do not, so after the last push re-run it once with `gh workflow run ci.yml --ref <branch>`. Windows and macOS jobs run only with the `release` label or manually. Do not label other PRs, and never add `push` or scheduled triggers. Details: [base standards, CI usage](docs/standards/base.md#ci-usage).
 - The PR that closes a phase or prepares a release, and any PR that changes permissions, crypto, authentication, personal-data storage or external services, gets an independent review before merge: a fresh session that did not write the change reviews everything merged since the previous phase closed; findings are fixed or listed in the PR. Details: [base standards, Milestone review](docs/standards/base.md#milestone-review).
@@ -59,7 +60,7 @@ Create the verbs in the first implementation phase, then keep them stable. A pro
 
 Size the change before writing code. Take the smaller path only when all of its conditions hold.
 
-- **Small:** a fix, refactor, wording or visual tweak that changes no acceptance criterion, data flow, permission, dependency or external service. No docs step: branch, change, PR. A bug fix starts with a test that fails without it.
+- **Small:** a fix, refactor, wording or visual tweak that changes no acceptance criterion, data flow, permission, dependency or external service. No docs step: commit it to the open batch branch (Working rules). A bug fix starts with a test that fails without it.
 - **Feature:** new or changed behaviour that fits one PR (about 500 changed lines, tests not counted). Before code:
   1. Add or amend the requirement and its acceptance criteria in `docs/requirements.md`. New ids continue the numbering; ids are never reused.
   2. Check `docs/architecture.md`, `docs/threat-model.md`, `docs/data-inventory.md` and `docs/glossary.md` and update the ones the change touches. A new decision is an ADR.

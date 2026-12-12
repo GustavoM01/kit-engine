@@ -13,4 +13,4 @@ Then do **Phase 0** from `docs/plan.md`:
 2. List the open questions with your recommended answers.
 3. Stop and wait for my confirmation before changing ADR statuses or starting Phase 1.
 
-After that, work one phase at a time, one small PR per task, each verified with `make check` locally and its acceptance criteria. Label only milestone PRs (see `AGENTS.md`) so the full CI check runs on those alone. Never weaken the hard rules, the layer rules or the security baseline to make something pass; stop and ask instead.
+After that, work one phase at a time, one PR per task (small docs, wording and style changes grouped into one batch PR, see `AGENTS.md`), each verified with `make check` locally and its acceptance criteria. Label only milestone PRs (see `AGENTS.md`) so the full CI check runs on those alone. Never weaken the hard rules, the layer rules or the security baseline to make something pass; stop and ask instead.

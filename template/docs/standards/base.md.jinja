@@ -101,6 +101,16 @@ Hosted CI minutes are a budget. CI is the independent confirmation at milestones
 - **Tools as pinned binaries:** CI and `make setup` install scanners and other tools as released binaries or locked packages at a pinned version, verified against a checksum kept in the repository. Nothing is compiled from source in CI when a released build exists.
 - **Cache downloads:** the workflow caches package-manager and build-system downloads and the installed tools between runs, keyed on the lockfiles and the tool-version file, with the cache action pinned by commit SHA. Caches hold downloads only: no secrets, no build outputs, and the lockfile checks still run on a cache hit.
 
+## Grouped PRs
+
+Every PR costs at least one secret-scan run and a review and merge by the owner, so small changes share a PR.
+
+- **What is grouped:** docs-only changes and small changes (fixes, refactors, wording, style or visual tweaks that change no acceptance criterion, data flow, permission, dependency or external service), as long as none of them needs the `milestone` label or an independent review.
+- **How:** one batch branch, one commit per change with its own message, `make check` passing locally after each commit. The PR body lists every change. A change that turns out to need the label or a review leaves the batch for a PR of its own.
+- **When to open the PR:** push the branch as often as needed; a branch without a PR starts no workflow. Open the PR once, when the batch reaches about 300 changed lines or ten changes, before the PR that closes a phase, or when the owner asks. Push all of it before opening, so the secret scan runs once.
+- **Never grouped:** features, milestone PRs, and changes to permissions, cryptography, authentication, personal-data storage, external services, dependencies, CI workflows or release configuration.
+- **Workflow triggers stay as they are:** the full check is already label-only, and the secret scan keeps running on docs-only PRs (no `paths-ignore`), because docs can leak secrets too.
+
 ## Milestone review
 
 `make check` proves the rules that can be automated. An independent reader covers the rest: wrong behaviour, missed acceptance criteria, unsafe handling the scanners do not model.

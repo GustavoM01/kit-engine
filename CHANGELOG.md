@@ -8,6 +8,8 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+- New in every kit: `.github/workflows/kit-update.yml` (template-owned), a weekly check that compares the kit with the engine's latest release tag and, when behind, runs the safe update (dry run first; stops on deletions and on workflow changes) and opens a PR with the report, the threat-model notice and a changelog link. About a minute of CI a week; the only scheduled workflow (`docs/standards/base.md` CI usage, `AGENTS.md`). Existing projects: this update is done by hand with `make update` (it adds a workflow file); then enable "Allow GitHub Actions to create and approve pull requests" in the repository settings (ADR 0027).
+
 ## v0.11.0
 
 - Grouped PRs: docs-only changes and small fixes, wording or style tweaks that need neither the `milestone` label nor an independent review go on one batch branch and one PR, opened once at about 300 lines or ten changes, before the phase-closing PR, or when the owner asks (`docs/standards/base.md` Grouped PRs, `AGENTS.md`, kickoff prompt; new kits also in `docs/plan.md`). No workflow changes; the secret scan still runs on every PR. No setup needed in existing projects (ADR 0026).

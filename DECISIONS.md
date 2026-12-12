@@ -30,3 +30,4 @@ Engine ADRs live in `docs/adr/`. Never edit an Accepted ADR; supersede it with a
 | [0024](docs/adr/0024-one-flutter-version.md) | One Flutter/Dart version for every Flutter kit, set once in `copier.yml` and pinned exactly in each project's `pubspec.yaml` | Accepted |
 | [0025](docs/adr/0025-ci-once-per-label.md) | Full check once when the `milestone` label is added (no re-run on push), secret scan in its own workflow; Windows/macOS jobs only for `release` label and manual runs (amends 0011, 0012) | Accepted |
 | [0026](docs/adr/0026-grouped-small-prs.md) | Docs-only and small changes are grouped into one batch PR; workflow triggers unchanged, secret scan still on every PR | Accepted |
+| [0027](docs/adr/0027-weekly-kit-update-check.md) | Every kit runs a weekly pull-based check that opens a `copier update` PR when the engine has a newer tag (amends 0005, 0008, 0011, 0025) | Accepted |

@@ -80,11 +80,11 @@ jobs:
         run: |
           engine="$RUNNER_TEMP/engine"
           report="$RUNNER_TEMP/report.txt"
-          git clone --quiet --depth 1 --branch "$LATEST" "$SRC" "$engine"
+          git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$LATEST" "$SRC" "$engine"
           python -m venv "$RUNNER_TEMP/venv"
           # Copier pinned with hashes by the engine; no --trust, so templates with
           # tasks, migrations or extensions are refused.
-          "$RUNNER_TEMP/venv/bin/python" -m pip install --quiet --require-hashes -r "$engine/requirements.txt"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --quiet --disable-pip-version-check --require-hashes -r "$engine/requirements.txt"
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           status=0

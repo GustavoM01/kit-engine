@@ -27,3 +27,4 @@ Engine ADRs live in `docs/adr/`. Never edit an Accepted ADR; supersede it with a
 | [0021](docs/adr/0021-change-flow.md) | Changes after the first plan are sized (small, feature, large); features get requirement, design check and plan task before code | Accepted |
 | [0022](docs/adr/0022-requirement-trace.md) | App kits define `make trace`: requirement ids checked against plan and tests by a project script, part of `make check` | Accepted |
 | [0023](docs/adr/0023-reviewed-crypto-libraries.md) | Crypto: reviewed native libraries preferred, "audited" only with a cited report, published test vectors for every algorithm | Accepted |
+| [0024](docs/adr/0024-one-flutter-version.md) | One Flutter/Dart version for every Flutter kit, set once in `copier.yml` and pinned exactly in each project's `pubspec.yaml` | Accepted |

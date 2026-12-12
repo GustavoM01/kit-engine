@@ -74,29 +74,43 @@ Hosted CI minutes are a budget. CI is the independent confirmation at milestones
 
 - **Every PR:** `make check` passes locally before the PR is opened, and the PR says so. Secret scanning also runs in pre-commit.
 - **The full check runs only on milestone PRs:** pull requests that carry the `milestone` label, plus manual runs (`workflow_dispatch`). No `push` trigger, no scheduled trigger. The one exception is the template-owned `.github/workflows/kit-update.yml` (below).
-- **The secret scan runs on every PR:** a separate job that installs only the pinned secret scanner and scans the history (about a minute, Linux, short timeout). A leaked secret cannot wait for a milestone, and pre-commit hooks are not installed everywhere. Nothing else runs on unlabelled PRs.
+- **The secret scan runs on every PR and every push to it:** a separate workflow that installs only the pinned secret scanner and scans the history (about a minute, Linux, short timeout). A leaked secret cannot wait for a milestone, and pre-commit hooks are not installed everywhere. Nothing else runs on unlabelled PRs.
 - **A PR gets the `milestone` label when it** closes a phase of `docs/plan.md`, prepares a release, or changes dependencies or lockfiles, CI workflows, permissions, cryptography, authentication or release configuration. `make check` covers the whole tree, so a milestone run also verifies every unlabelled PR merged before it.
-- **Marking:** add the label when opening the PR (`gh pr create --label milestone`) or later in the GitHub UI; adding it starts CI. Create the label once per repository. Ask the owner when unsure whether a PR is a milestone.
+- **Marking:** add the label when opening the PR (`gh pr create --label milestone`) or later in the GitHub UI; adding it starts the full check once. Pushes to a labelled PR do not start it again: push all fixes first, then re-run once after the last push with `gh workflow run ci.yml --ref <branch>` (or remove and re-add the label). Do not start a manual run and a label run for the same commit. Create the label once per repository. Ask the owner when unsure whether a PR is a milestone.
 - **Releases** are cut only from a commit whose milestone CI run is green.
-- **Automated dependency updates** run monthly, grouped (one PR per ecosystem per run) and labelled `milestone` by their configuration, so they are always verified without a full run every week. A fix for a known vulnerability is its own milestone PR and does not wait for the schedule.
+- **Other operating systems:** milestone runs use Linux whenever the code and tests run there. A job that needs Windows or macOS runners (a target-system check, a package build) runs only when the `release` label is added and on manual runs; the PR that prepares a release carries both labels.
+- **Automated dependency updates** run monthly, grouped (one PR per ecosystem per run) and labelled `milestone` by their configuration, so they are always verified once without a full run every week; their rebases are pushes and do not start it again. A fix for a known vulnerability is its own milestone PR and does not wait for the schedule.
 - **Weekly kit update check:** the template-owned `.github/workflows/kit-update.yml` runs once a week (about a minute). When the kit engine has a newer release tag than `_commit` in `.copier-answers.yml`, it runs the engine's update (dry run first; it stops without changes when files would be deleted, when the update changes a workflow file, or on failure) and opens an unlabelled PR with the report, the threat-model notice and the changelog link. Review it like any PR and do the changelog's steps for existing projects in it. To skip a version, close the PR and keep its branch. The repository must allow GitHub Actions to create pull requests (Settings > Actions > General).
-- **Workflow shape** (every workflow; a skipped job uses no minutes):
+- **Workflow shape** (two workflows; a skipped job uses no minutes):
 
   ```yaml
+  # .github/workflows/secret-scan.yml: every PR and every push to it
   on:
     pull_request:
-      types: [opened, reopened, synchronize, labeled]
-    workflow_dispatch:
 
+  # .github/workflows/ci.yml: the full check
+  on:
+    pull_request:
+      types: [labeled]     # not synchronize: pushes do not re-run it
+    workflow_dispatch:
   jobs:
-    secrets:   # every PR: secret scan only
-    check:     # milestone PRs and manual runs: make check
-      if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'milestone')
+    check:
+      if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'milestone'
   ```
 
-- **Keep runs cheap:** one workflow; `concurrency` per PR with `cancel-in-progress`; a job timeout; dependency caches; Linux runners unless a job needs another operating system (macOS and Windows runners use the included minutes faster).
+- **Keep runs cheap:** `concurrency` per branch (`github.head_ref || github.ref_name`), shared by label and manual runs, with `cancel-in-progress`; runs started by other labels get a group of their own (for example `github.run_id`) so they never cancel a running check; a job timeout; dependency caches; Linux runners for milestone runs (Windows minutes count double, macOS ten times; see Other operating systems).
 - **Tools as pinned binaries:** CI and `make setup` install scanners and other tools as released binaries or locked packages at a pinned version, verified against a checksum kept in the repository. Nothing is compiled from source in CI when a released build exists.
 - **Cache downloads:** the workflow caches package-manager and build-system downloads and the installed tools between runs, keyed on the lockfiles and the tool-version file, with the cache action pinned by commit SHA. Caches hold downloads only: no secrets, no build outputs, and the lockfile checks still run on a cache hit.
+
+## Grouped PRs
+
+Every PR costs at least one secret-scan run and a review and merge by the owner, so small changes share a PR.
+
+- **What is grouped:** docs-only changes and small changes (fixes, refactors, wording, style or visual tweaks that change no acceptance criterion, data flow, permission, dependency or external service), as long as none of them needs the `milestone` label or an independent review.
+- **How:** one batch branch, one commit per change with its own message, `make check` passing locally after each commit. The PR body lists every change. A change that turns out to need the label or a review leaves the batch for a PR of its own.
+- **When to open the PR:** push the branch as often as needed; a branch without a PR starts no workflow. Open the PR once, when the batch reaches about 300 changed lines or ten changes, before the PR that closes a phase, or when the owner asks. Push all of it before opening, so the secret scan runs once.
+- **Never grouped:** features, milestone PRs, and changes to permissions, cryptography, authentication, personal-data storage, external services, dependencies, CI workflows or release configuration.
+- **Workflow triggers stay as they are:** the full check is already label-only, and the secret scan keeps running on docs-only PRs (no `paths-ignore`), because docs can leak secrets too.
 
 ## Milestone review
 

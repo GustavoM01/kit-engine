@@ -34,7 +34,7 @@ To change an answer, run `python tools/update_kit.py ../my-kit --data sync=none`
 
 ## Weekly check in each kit
 
-Every kit has `.github/workflows/kit-update.yml` (ADR 0025). Once a week it compares the kit's `_commit` with the engine's latest tag and, when the kit is behind, runs the same update as `make update` and opens a PR on branch `kit-update/<tag>`. It does nothing and fails the run, with the report in the job summary, when the update would delete files, changes a workflow file, or fails: update those kits by hand as above. Close a PR and keep its branch to skip that version. Each repository must allow GitHub Actions to create pull requests (Settings > Actions > General). Start it any time from the Actions tab (Run workflow).
+Every kit has `.github/workflows/kit-update.yml` (ADR 0027). Once a week it compares the kit's `_commit` with the engine's latest tag and, when the kit is behind, runs the same update as `make update` and opens a PR on branch `kit-update/<tag>`. It does nothing and fails the run, with the report in the job summary, when the update would delete files, changes a workflow file, or fails: update those kits by hand as above. Close a PR and keep its branch to skip that version. Each repository must allow GitHub Actions to create pull requests (Settings > Actions > General). Start it any time from the Actions tab (Run workflow).
 
 ## Many kits
 

@@ -1,6 +1,6 @@
 # Plan
 
-Tasks are small PRs verified with `make check` locally. The last PR of each phase carries the `milestone` label, which runs CI; a phase ends with that run green and its boxes ticked.
+Each task is one PR verified with `make check` locally; docs-only and small style or wording changes are grouped into one batch PR (`AGENTS.md`). The last PR of each phase carries the `milestone` label, which runs CI; a phase ends with that run green and its boxes ticked.
 
 ## Phase 0: Confirm decisions
 

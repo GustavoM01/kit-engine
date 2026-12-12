@@ -1,6 +1,6 @@
-# 0025: Weekly kit update check in every kit
+# 0027: Weekly kit update check in every kit
 
-**Status:** Accepted (2026-12-12). Amends ADR 0005 (kits now carry one workflow file), ADR 0008 (updates can also start from the kit) and ADR 0011 (one scheduled workflow).
+**Status:** Accepted (2026-12-12). Amends ADR 0005 (kits now carry one workflow file), ADR 0008 (updates can also start from the kit) and ADRs 0011 and 0025 (one scheduled workflow).
 
 ## Context
 Kits pull template versions with `make update`, run by hand from the engine. Nothing tells a project that a new version exists, so projects drift apart: Flutter versions had drifted between apps until ADR 0024 pinned one. The owner wants the engine to stay the single source of truth for versions without the engine writing into app repositories.

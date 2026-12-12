@@ -34,7 +34,7 @@ The standards every kit must carry. Templates in `base`, `nature/*`, `stack/*` a
 - **Exposure:** deployment files bind to private interfaces by default; nothing public unless chosen and recorded as an ADR.
 
 ## Developer experience
-- One task runner with the same verbs everywhere: `setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check` (runs all), `run`. `check` is what CI runs. The full check runs on milestone PRs (label `milestone`) and manual runs only, to stay within hosted-minute limits; a short secret scan runs on every PR; every PR passes `check` locally first.
+- One task runner with the same verbs everywhere: `setup`, `lint`, `typecheck`, `test`, `arch`, `security`, `check` (runs all), `run`. `check` is what CI runs. The full check runs on milestone PRs (label `milestone`) and manual runs only, to stay within hosted-minute limits; a short secret scan runs on every PR; every PR passes `check` locally first. Docs-only and small style or wording changes are grouped into one batch PR instead of one PR each.
 - Before release, test builds install on a real device without a cable and update in place (mobile: Wireless debugging, debug signing key); signing and pairing keys stay on the developer's computer.
 - Changes after the first plan are sized (small, feature, large); a feature or larger gets its requirement with acceptance criteria and a check of architecture, threat model and data inventory before code.
 - Apps: a deterministic trace check in `check` fails when a requirement is missing from the plan or, once its phase is closed, from the tests.

@@ -6,7 +6,7 @@ The project handles health, financial, children's or similarly sensitive data. E
 ## Rules
 - All personal-data rules: inventory, minimization, no personal data in logs, explicit backups, export and deletion, privacy statement.
 - **DPIA:** `docs/dpia.md` is completed before Phase 1 and reviewed with every change to data flows.
-- **Owner sign-off on the DPIA:** the project owner, a person, accepts the residual risk and signs the DPIA (name and date in its sign-off section) before Phase 1 starts, and again after every change to it. An agent drafts the DPIA and never signs it; an unsigned DPIA stays an item in `docs/open-questions.md`, and no special-category data is stored or sent until it is signed.
+- **Owner sign-off on the DPIA (pre-release check):** the project owner, a person, accepts the residual risk and signs the DPIA (name and date in its sign-off section) before the first release: before any build goes to someone other than the owner (a store, a test track, a shared install) and before any other person's special-category data is stored or sent. After that, again after every change to it. Until it is signed, the project is built and tried with the owner's own or made-up data only. An agent drafts the DPIA and never signs it; an unsigned DPIA stays an item in `docs/open-questions.md` and a task in the release phase of `docs/plan.md`.
 - Encryption at rest is required for all special-category data (beyond device or disk encryption where the platform allows).
 - **Fail closed:** the store is checked as really encrypted every time it is opened; if the encryption library is missing or the store is in plain form, the app refuses to open it and never falls back to an unencrypted store. A test proves the refusal.
 - Encryption uses a widely reviewed native library, not a less-reviewed pure-language implementation; no exception by ADR for this data. Every algorithm is tested against its published vectors (base standards, Cryptography).
@@ -23,7 +23,7 @@ The project handles health, financial, children's or similarly sensitive data. E
 |---|---|---|
 | Info disclosure | Sensitive records exposed at rest | App-level encryption at rest; keys in secure storage |
 | Info disclosure | Encryption silently off: a build without the encryption library, or a plain store, is opened | Store checked as encrypted at every open; refusal instead of fallback; test with a plain store |
-| Repudiation | Residual risk to people was never accepted by anyone | DPIA signed by the owner (name, date) before Phase 1 and after every change |
+| Repudiation | Residual risk to people was never accepted by anyone | DPIA signed by the owner (name, date) before the first release and after every later change; only the owner's own or made-up data before that |
 | Info disclosure | Bug or side channel in a less-reviewed crypto implementation | Widely reviewed native library; published test vectors in CI; no "audited" claim without a cited report |
 | Info disclosure | Data shared with SDKs or vendors | No third-party processing without DPIA and ADR |
 | Repudiation | Access to sensitive data not traceable | Access audit without content |

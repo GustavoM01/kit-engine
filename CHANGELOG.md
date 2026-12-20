@@ -8,6 +8,8 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+- Special-category data (`capability-data-special.md`): the owner's sign-off on the DPIA moves from "before Phase 1" to a pre-release check: before any build goes to someone other than the owner and before any other person's special-category data is stored or sent. The DPIA is still drafted before Phase 1, and an agent still never signs it. Until it is signed, only the owner's own or made-up data is used. Capability change: review `docs/threat-model.md`. Existing projects: keep the unsigned DPIA in `docs/open-questions.md` and add the sign-off to the release phase of `docs/plan.md` (ADR 0029).
+
 ## v0.13.0
 
 - Five rules from the HeyB review (ADR 0028). Capability changes: review `docs/threat-model.md`.

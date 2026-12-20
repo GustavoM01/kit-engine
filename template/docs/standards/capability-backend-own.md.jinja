@@ -8,6 +8,7 @@ The project runs its own backend service. A backend stack layer is added to the 
 - Deployment binds to private interfaces by default; public exposure is chosen and recorded in an ADR (0150 range).
 - Authorization is checked server-side for every request, deny by default. The client is never trusted.
 - Secrets live in the deployment's secret store, read only in the composition root.
+- **Named region:** the hosting ADR names the exact region (city or the provider's region code) for every place data is stored, backups included; a general area such as "Europe" is not a region.
 
 ## Requirements to include
 - Non-functional: availability target, data residency, backup and restore objective.

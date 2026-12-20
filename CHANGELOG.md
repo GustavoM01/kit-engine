@@ -8,6 +8,13 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+- Five rules from the HeyB review (ADR 0028). Capability changes: review `docs/threat-model.md`.
+  - Special-category data (`capability-data-special.md`): the encrypted store is checked at every open and the app refuses to open a plain one, with a test; the owner signs the DPIA (name, date) before Phase 1 and after every change, and an agent never signs it. Two new threat rows.
+  - Vendor backend (`capability-backend-baas.md`): the vendor ADR names the plan and confirms it includes what the threat model relies on (audit logs, backups); a missing feature is paid for or recorded as an accepted risk. A free plan stays allowed, with its gaps written down and an upgrade trigger named. The region is an exact one, never a general area such as "Europe"; also in `capability-backend-own.md`.
+  - External data (`capability-collection-external.md`): the source register records the identification each source asks for (user agent format, contact email, registration); the contact address comes from the owner.
+  - Every kit (`docs/standards/base.md` Supply chain): no deprecated or end-of-life dependency. Flutter (`stack-flutter.md`): encrypted databases use `sqlite3` 3.x with an encrypting build, not `sqlcipher_flutter_libs`.
+  - Existing projects: replace `sqlcipher_flutter_libs` where used, name region and plan in ADR 0150, add identification to ADR 0450, get the DPIA signed. New slot guidance in `docs/dpia.md` and ADRs 0150 and 0450 reaches new kits only.
+
 ## v0.12.0
 
 - New in every kit: `.github/workflows/kit-update.yml` (template-owned), a weekly check that compares the kit with the engine's latest release tag and, when behind, runs the safe update (dry run first; stops on deletions and on workflow changes) and opens a PR with the report, the threat-model notice and a changelog link. About a minute of CI a week; the only scheduled workflow (`docs/standards/base.md` CI usage, `AGENTS.md`). Existing projects: this update is done by hand with `make update` (it adds a workflow file); then enable "Allow GitHub Actions to create and approve pull requests" in the repository settings (ADR 0027).

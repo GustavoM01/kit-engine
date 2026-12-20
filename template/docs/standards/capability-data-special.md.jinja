@@ -6,7 +6,9 @@ The project handles health, financial, children's or similarly sensitive data. E
 ## Rules
 - All personal-data rules: inventory, minimization, no personal data in logs, explicit backups, export and deletion, privacy statement.
 - **DPIA:** `docs/dpia.md` is completed before Phase 1 and reviewed with every change to data flows.
+- **Owner sign-off on the DPIA:** the project owner, a person, accepts the residual risk and signs the DPIA (name and date in its sign-off section) before Phase 1 starts, and again after every change to it. An agent drafts the DPIA and never signs it; an unsigned DPIA stays an item in `docs/open-questions.md`, and no special-category data is stored or sent until it is signed.
 - Encryption at rest is required for all special-category data (beyond device or disk encryption where the platform allows).
+- **Fail closed:** the store is checked as really encrypted every time it is opened; if the encryption library is missing or the store is in plain form, the app refuses to open it and never falls back to an unencrypted store. A test proves the refusal.
 - Encryption uses a widely reviewed native library, not a less-reviewed pure-language implementation; no exception by ADR for this data. Every algorithm is tested against its published vectors (base standards, Cryptography).
 - Access to the data is authorized per record and audited (who, when, what kind; never the content).
 - Legal basis and consent recorded per kind of data; children's data needs age-appropriate design and guardian rules.
@@ -20,6 +22,8 @@ The project handles health, financial, children's or similarly sensitive data. E
 | STRIDE | Threat | Mitigation |
 |---|---|---|
 | Info disclosure | Sensitive records exposed at rest | App-level encryption at rest; keys in secure storage |
+| Info disclosure | Encryption silently off: a build without the encryption library, or a plain store, is opened | Store checked as encrypted at every open; refusal instead of fallback; test with a plain store |
+| Repudiation | Residual risk to people was never accepted by anyone | DPIA signed by the owner (name, date) before Phase 1 and after every change |
 | Info disclosure | Bug or side channel in a less-reviewed crypto implementation | Widely reviewed native library; published test vectors in CI; no "audited" claim without a cited report |
 | Info disclosure | Data shared with SDKs or vendors | No third-party processing without DPIA and ADR |
 | Repudiation | Access to sensitive data not traceable | Access audit without content |

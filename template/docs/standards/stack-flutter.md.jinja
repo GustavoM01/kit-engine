@@ -115,6 +115,7 @@ Confirm each in the dependencies ADR; each must add no permission unless an ADR 
 
 - `flutter_secure_storage`: tokens and keys in Keychain / Android Keystore-backed storage.
 - `path_provider`: app-private directories.
+- Encrypted local database, where the standards require encryption at rest: `sqlite3` 3.x (alone or under `drift`) with its build hook set to an encrypting build in `pubspec.yaml` (`hooks: user_defines: sqlite3: source: sqlcipher`, or `sqlite3mc`). Not `sqlcipher_flutter_libs`: it is deprecated and its last release (`0.7.0+eol`) contains no code.
 - Dev: `flutter_test`, `flutter_lints`.
 
 Prefer the Dart SDK and first-party packages. Audit plugins for merged permissions and native code before adding them.
@@ -122,6 +123,7 @@ Prefer the Dart SDK and first-party packages. Audit plugins for merged permissio
 ## OWASP MASVS items (release blocker)
 
 - **Storage:** secrets and keys only in Keychain (`first_unlock_this_device`, `ThisDeviceOnly`) or Keystore-backed storage; never exported or backed up. App data in app-private storage. Backups disabled.
+- **Encrypted database:** when the database must be encrypted, the storage adapter checks on every open that the encrypting build is really loaded (SQLCipher: `PRAGMA cipher_version` returns a value) and that the file is not plain SQLite (it does not start with `SQLite format 3`), and refuses to open otherwise. No fallback to an unencrypted database. A test opens a plain database and expects the refusal.
 - **Crypto:** vetted libraries and algorithms only; `Random.secure()` only; no hard-coded keys. Prefer libsodium through `sodium_libs` (bundles native libsodium for Android and iOS) or platform APIs over pure-Dart implementations such as the `cryptography` package, which has no public audit; follow base standards, Cryptography.
 - **Auth:** tokens in secure storage only; no embedded third-party API keys or secrets in the app.
 - **Network:** TLS only, certificate validation never disabled, no cleartext; no ATS exceptions.

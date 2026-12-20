@@ -4,7 +4,9 @@
 The project stores data with a third-party backend vendor. The vendor choice is ADR 0150.
 
 ## Rules
-- **Vendor ADR first:** vendor, data region, data processing agreement, export and deletion paths, exit plan, cost model. No vendor SDK is added before the ADR is accepted.
+- **Vendor ADR first:** vendor, plan, data region, data processing agreement, export and deletion paths, exit plan, cost model. No vendor SDK is added before the ADR is accepted.
+- **Named region:** the ADR names the exact region (city or the vendor's region code), chosen for the data residency requirement. A general area such as "Europe", "EU" or "nearest" is not a region: the vendor may place the project anywhere inside it, including countries outside the intended jurisdiction. The region is checked in the vendor console after the project is created, since most vendors cannot change it later.
+- **Plan matches the controls:** the ADR names the vendor plan and confirms, from the vendor's current documentation, that the plan includes every feature the threat model relies on: audit logs, backups and point-in-time restore, log retention, access controls such as MFA and roles. A feature the plan lacks is paid for, or recorded in `docs/threat-model.md` as a risk the owner accepted, with a compensating measure. A free or cheaper plan is allowed, during development and after release: this rule asks for the gaps to be written down and accepted, not for a paid plan. The ADR also says what would trigger an upgrade (for example the first real users' data, or revenue). Re-check when the plan or the vendor's pricing changes.
 - **Server-side security rules deny by default**; every collection or table has explicit, tested rules (rules tests run in CI).
 - **No admin or service keys in the app.** Only public client configuration ships; anything privileged runs server-side.
 - Vendor analytics, crash reporting and advertising features are disabled unless an ADR enables them.
@@ -22,6 +24,6 @@ The project stores data with a third-party backend vendor. The vendor choice is 
 |---|---|---|
 | Info disclosure | Permissive security rules expose other users' data | Deny-by-default rules with tests in CI; reviewed on every data-model change |
 | Elevation | Privileged key extracted from the app | No admin or service keys in the app; privileged work server-side |
-| Info disclosure | Vendor processes data beyond the purpose | DPA, region pinned, vendor analytics off, data inventory lists the vendor |
+| Info disclosure | Vendor processes data beyond the purpose | DPA, exact region named and checked in the console, vendor analytics off, data inventory lists the vendor |
 | DoS | Vendor outage or account suspension | Defined offline behaviour; export path; exit plan in ADR 0150 |
-| Repudiation | No record of privileged changes | Vendor audit logs enabled, without personal data in log content |
+| Repudiation | No record of privileged changes | Vendor audit logs enabled, without personal data in log content; if the plan has none, the gap is an accepted risk here with a compensating measure (few admins, MFA, changes only through reviewed migrations) |

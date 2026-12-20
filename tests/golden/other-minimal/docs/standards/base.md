@@ -37,6 +37,7 @@ Apply to every project. Nature, stack and capability standards add to these; the
 - SBOM produced in CI.
 - CI actions and container images pinned by commit SHA or digest.
 - Every new dependency is justified in the PR and in the dependencies ADR.
+- No deprecated, discontinued or end-of-life dependency: check the package's registry page and repository before adding it, and again at each release. One found later is replaced, or kept only with an ADR that states the risk and a removal date.
 
 ### CI hardening
 - Workflow token least-privilege (`permissions: contents: read` by default); `persist-credentials: false`.

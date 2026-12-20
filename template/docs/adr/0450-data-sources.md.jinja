@@ -6,7 +6,7 @@ Standards: `docs/standards/capability-collection-external.md`. A source is colle
 
 <!-- CUSTOMIZE:adr-sources
 Sections: ## Context, ## Decision, ## Alternatives, ## Consequences.
-In Decision, a table with one row per source: Source | Owner | What is collected | Access method (official API, feed, dataset, permitted page fetch) | Terms link and date read | Rate limit | Credentials | What is stored | Status (Allowed / To verify in Phase 0 / Not allowed).
+In Decision, a table with one row per source: Source | Owner | What is collected | Access method (official API, feed, dataset, permitted page fetch) | Terms link and date read | Rate limit | Credentials | Identification required (user agent format, contact email, registration) | What is stored | Status (Allowed / To verify in Phase 0 / Not allowed).
 Mark a source "To verify in Phase 0" unless its terms were actually read; list sources that are wanted but not allowed, with the fallback (link only, manual entry, licensed provider). Keep it under ~60 lines; do not repeat the standards file.
 -->
 (ADR not written yet.)

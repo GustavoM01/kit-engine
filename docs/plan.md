@@ -36,3 +36,9 @@
 
 Candidates: `nature/research`, `nature/data` + `stack/python-data`, `nature/planning`, `app_kind=backend` + `stack/python-backend`, `app_kind=web` + `stack/typescript-web`, `app_kind=multi` (composition of two stacks).
 **AC per entry:** answers file, CI combination, docs entry, one real kit generated from it.
+
+## Backlog
+
+Open items that are not a phase task yet. Remove an item when it is done.
+
+- [ ] **Weekly kit update check (ADR 0027) working in every app repo.** Owner only: in each app repository (beasy, cosmo, parapam, rekollu, hey-b, Sia) turn on Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests"; without it the weekly run fails when it tries to open its PR. Then check each repo's first Monday run: it either ends quietly (kit up to date) or opens a `kit-update/<tag>` PR. A run that stops on deletions or workflow changes is updated by hand with `make update` (`docs/updating.md`).

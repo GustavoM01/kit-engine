@@ -32,3 +32,4 @@ Engine ADRs live in `docs/adr/`. Never edit an Accepted ADR; supersede it with a
 | [0026](docs/adr/0026-grouped-small-prs.md) | Docs-only and small changes are grouped into one batch PR; workflow triggers unchanged, secret scan still on every PR | Accepted |
 | [0027](docs/adr/0027-weekly-kit-update-check.md) | Every kit runs a weekly pull-based check that opens a `copier update` PR when the engine has a newer tag (amends 0005, 0008, 0011, 0025) | Accepted |
 | [0028](docs/adr/0028-rules-from-heyb-review.md) | Five standing rules from the HeyB review: fail-closed encryption and no end-of-life dependencies, vendor plan matches the controls, exact named region, source identification in the register, owner-signed DPIA | Accepted |
+| [0029](docs/adr/0029-dpia-sign-off-before-release.md) | The owner signs the DPIA before the first release, not before Phase 1; only the owner's own or made-up data until then (amends 0028) | Accepted |

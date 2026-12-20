@@ -8,6 +8,8 @@ Template versions are git tags (`vMAJOR.MINOR.PATCH`). `copier update` moves a k
 
 ## Unreleased
 
+## v0.13.0
+
 - Five rules from the HeyB review (ADR 0028). Capability changes: review `docs/threat-model.md`.
   - Special-category data (`capability-data-special.md`): the encrypted store is checked at every open and the app refuses to open a plain one, with a test; the owner signs the DPIA (name, date) before Phase 1 and after every change, and an agent never signs it. Two new threat rows.
   - Vendor backend (`capability-backend-baas.md`): the vendor ADR names the plan and confirms it includes what the threat model relies on (audit logs, backups); a missing feature is paid for or recorded as an accepted risk. A free plan stays allowed, with its gaps written down and an upgrade trigger named. The region is an exact one, never a general area such as "Europe"; also in `capability-backend-own.md`.
